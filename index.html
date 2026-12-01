@@ -1051,10 +1051,17 @@
                                         <label class="block text-sm font-bold text-coklat-800">
                                             Kos Berubah Seunit (RM)
                                         </label>
-                                        <button type="button" id="btn-goto-var-list"
-                                            class="text-[11px] font-bold text-biru-800 hover:text-biru-900 bg-biru-100 hover:bg-biru-200 px-2 py-0.5 rounded-lg border border-biru-300 transition cursor-pointer">
-                                            Ubah di TPM 📦
-                                        </button>
+                                        <div class="flex items-center gap-1">
+                                            <button type="button" id="btn-pull-tab1-p3"
+                                                class="text-[11px] font-bold text-biru-900 hover:text-biru-950 bg-biru-100 hover:bg-biru-200 px-2 py-0.5 rounded-lg border border-biru-300 transition cursor-pointer"
+                                                title="Ambil Kos Produk Seunit dari Langkah 1">
+                                                Ambil Kos 🧁
+                                            </button>
+                                            <button type="button" id="btn-goto-var-list"
+                                                class="text-[11px] font-bold text-coklat-800 hover:text-coklat-900 bg-coklat-100 hover:bg-coklat-200 px-2 py-0.5 rounded-lg border border-coklat-300 transition cursor-pointer">
+                                                Ubah 📦
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="relative">
                                         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-coklat-700">RM</span>
@@ -2314,6 +2321,7 @@
                     document.getElementById('res-target-units').textContent = '—';
                     document.getElementById('res-target-exact').textContent = 'Harga perlu lebih tinggi dari kos';
                     document.getElementById('res-target-rm').textContent = '—';
+                    document.getElementById('p3-motivation-box').innerHTML = `☕ <strong>Perhatian:</strong> Harga Jualan Seunit (${formatRM(sellingPrice)}) mestilah lebih tinggi daripada Kos Berubah Seunit (${formatRM(varCost)}) untuk menjana keuntungan.`;
                     state.targetUnits = 0;
                     state.targetRM = 0;
                     return;
@@ -2321,7 +2329,7 @@
                     warningBox.classList.add('hidden');
                 }
 
-                if (cm > 0 && (fixedCost > 0 || targetProfit > 0)) {
+                if (sellingPrice > 0 && cm > 0 && (fixedCost > 0 || targetProfit > 0)) {
                     const exactUnits = (fixedCost + targetProfit) / cm;
                     const roundedUnits = Math.ceil(exactUnits);
                     const targetRM = roundedUnits * sellingPrice;
@@ -2371,7 +2379,14 @@
                     document.getElementById('p3-bar-var').style.width = '0%';
                     document.getElementById('p3-bar-fix').style.width = '0%';
                     document.getElementById('p3-bar-prof').style.width = '0%';
-                    document.getElementById('p3-motivation-box').innerHTML = `Tetapkan <strong>Sasaran Untung</strong> anda di sebelah kiri untuk melihat pelan jualan anda! 💪`;
+
+                    if (targetProfit > 0 && sellingPrice <= 0) {
+                        document.getElementById('p3-motivation-box').innerHTML = `💵 Sila masukkan <strong>Harga Jualan Seunit (RM)</strong> di sebelah kiri untuk mengira bilangan unit yang perlu dijual!`;
+                    } else if (sellingPrice > 0 && targetProfit <= 0 && fixedCost <= 0) {
+                        document.getElementById('p3-motivation-box').innerHTML = `🌟 Sila masukkan <strong>Sasaran Untung Bersih Diingini (RM)</strong> di sebelah kiri untuk melihat pelan jualan anda!`;
+                    } else {
+                        document.getElementById('p3-motivation-box').innerHTML = `Tetapkan <strong>Sasaran Untung</strong> dan <strong>Harga Jualan Seunit</strong> di sebelah kiri untuk melihat pelan jualan anda! 💪`;
+                    }
                 }
             }
 
@@ -2578,12 +2593,26 @@ Dikira menggunakan sistem iKIRA3 🧮`;
                     showToast(`Kos Seunit (${formatRM(state.calculatedUnitCost)}) berjaya ditambah ke senarai!`, '✨', 'biru');
                 });
 
+                const btnPullTab1P3 = document.getElementById('btn-pull-tab1-p3');
+                if (btnPullTab1P3) {
+                    btnPullTab1P3.addEventListener('click', () => {
+                        calculateTab1();
+                        if (state.calculatedUnitCost <= 0) {
+                            showToast('Tiada kiraan di Langkah 1 lagi. Sila isi senarai kos dahulu.', '🧁', 'krim');
+                            return;
+                        }
+                        applyUnitCostToVarList();
+                        showToast(`Kos Seunit (${formatRM(state.calculatedUnitCost)}) berjaya dimasukkan!`, '✨', 'biru');
+                    });
+                }
+
                 // 9. Input Tab 2 & Tab 3
                 document.getElementById('p2-selling-price').addEventListener('input', () => syncSharedInputs(2));
                 document.getElementById('p3-selling-price').addEventListener('input', () => syncSharedInputs(3));
                 document.getElementById('btn-goto-fixed-list').addEventListener('click', () => switchTab(2));
                 document.getElementById('btn-goto-var-list').addEventListener('click', () => switchTab(2));
                 document.getElementById('p3-target-profit').addEventListener('input', calculateTab3);
+                document.getElementById('p3-target-profit').addEventListener('change', calculateTab3);
 
                 // 10. Reset & Salin Ringkasan
                 document.getElementById('btn-reset-1').addEventListener('click', () => resetTab(1));
