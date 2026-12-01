@@ -256,6 +256,14 @@
                         <span>Log Masuk ke Dashboard</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
+
+                    <!-- Butang Sambung Sesi Terdahulu (Dipaparkan jika ada sesi lama) -->
+                    <div id="resume-session-wrapper" class="hidden pt-1">
+                        <button type="button" id="btn-resume-session"
+                            class="btn-cute btn-krim w-full py-2.5 px-4 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <span>⚡ Teruskan Sesi Sebelum Ini (<span id="resume-biz-name">Usahawan</span>)</span>
+                        </button>
+                    </div>
                 </form>
 
                 <p class="text-[11px] text-coklat-500 text-center mt-5">
@@ -2488,11 +2496,29 @@ Dikira menggunakan sistem iKIRA3 🧮`;
                     btnLogout.addEventListener('click', exitToLogin);
                 }
 
-                // 3. Semak sesi tersimpan jika ada
+                // 3. Papar skrin Log Masuk dahulu, dan tawarkan butang sambung jika ada sesi lama
                 try {
                     const savedProf = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || 'null');
                     if (savedProf && savedProf.name) {
-                        enterDashboard(savedProf);
+                        const resumeWrap = document.getElementById('resume-session-wrapper');
+                        const resumeName = document.getElementById('resume-biz-name');
+                        const bizInput = document.getElementById('login-business-name');
+                        const emailInput = document.getElementById('login-email');
+
+                        if (bizInput) bizInput.value = savedProf.name;
+                        if (emailInput && savedProf.email && savedProf.email !== 'Papan Pemuka Perniagaan') {
+                            emailInput.value = savedProf.email;
+                        }
+                        if (resumeName) resumeName.textContent = savedProf.name;
+                        if (resumeWrap) resumeWrap.classList.remove('hidden');
+
+                        const btnResume = document.getElementById('btn-resume-session');
+                        if (btnResume) {
+                            btnResume.addEventListener('click', () => {
+                                enterDashboard(savedProf);
+                                showToast(`Sesi disambung semula, ${savedProf.name}!`, '🎉', 'biru');
+                            });
+                        }
                     }
                 } catch (e) {}
 
