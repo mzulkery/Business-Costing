@@ -495,16 +495,10 @@
                     </div>
                 </div>
 
-                <!-- Penunjuk Produk Aktif -->
-                <div class="bg-gradient-to-r from-biru-50 to-coklat-50 border-2 border-biru-200 rounded-2xl px-4 py-2.5 flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-2xl">🏷️</span>
-                        <div>
-                            <p class="text-[11px] uppercase tracking-wider font-bold text-biru-700">Menu / Produk Aktif</p>
-                            <p id="header-product-name" class="font-display font-semibold text-coklat-900 text-sm sm:text-base truncate max-w-[180px]">
-                                Kek Batik Klasik
-                            </p>
-                        </div>
+                <div class="flex items-center gap-3 bg-biru-50/80 border border-biru-200 rounded-2xl px-4 py-2.5 shrink-0">
+                    <div class="text-left">
+                        <p class="text-[11px] font-bold text-coklat-600">Menu Aktif</p>
+                        <p id="header-product-name" class="font-display font-bold text-coklat-900 text-sm max-w-[160px] truncate">Produk / Servis Utama</p>
                     </div>
                     <div class="text-right pl-3 border-l border-coklat-200">
                         <p class="text-[11px] font-bold text-coklat-600">Kos Seunit</p>
@@ -575,9 +569,20 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btn-fill-sample-1" class="btn-cute btn-krim px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+                            <span>✨ Cuba Contoh</span>
+                        </button>
                         <button type="button" id="btn-reset-1" class="btn-cute btn-biru-lembut px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
                             <span>Kosongkan 🔄</span>
                         </button>
+                    </div>
+                </div>
+
+                <!-- Panduan Ringkas 3 Langkah untuk Beginner -->
+                <div class="mb-5 bg-white/90 border border-coklat-200 rounded-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-coklat-700">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-biru-100 text-biru-800 font-extrabold px-2 py-0.5 rounded-lg">💡 Tip Mudah</span>
+                        <span>Isi bahagian kiri satu persatu dari atas ke bawah. Ringkasan kos di sebelah kanan akan dikira secara automatik!</span>
                     </div>
                 </div>
 
@@ -587,15 +592,19 @@
 
                         <!-- Kad Pilihan Menu Produk (Dropdown + Tambah Menu) & Kuantiti -->
                         <div class="cute-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-coklat-600">
-                            <h3 class="font-display font-bold text-lg text-coklat-900 mb-4 flex items-center gap-2">
-                                <span class="bg-coklat-100 text-coklat-800 w-8 h-8 rounded-lg flex items-center justify-center text-base">📦</span>
-                                Pilih Menu Produk &amp; Kuantiti
-                            </h3>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-display font-bold text-lg text-coklat-900 flex items-center gap-2">
+                                    <span class="bg-coklat-100 text-coklat-800 w-8 h-8 rounded-lg flex items-center justify-center text-base">📦</span>
+                                    A. Pilih Produk &amp; Jumlah Pengeluaran
+                                </h3>
+                                <span class="text-[11px] font-bold text-coklat-600 bg-coklat-100 px-2.5 py-0.5 rounded-full">Wajib</span>
+                            </div>
+
                             <div class="space-y-4">
                                 <!-- Baris 1: Dropdown Nama Produk + Butang Aksi Teratur -->
                                 <div>
-                                    <label for="p1-product-select" class="block text-sm font-bold text-coklat-800 mb-1.5">
-                                        Nama Produk / Servis
+                                    <label for="p1-product-select" class="block text-xs sm:text-sm font-bold text-coklat-800 mb-1.5">
+                                        1. Nama Produk / Servis Anda
                                     </label>
                                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                                         <div class="relative flex-1 min-w-0">
@@ -622,40 +631,59 @@
                                     </div>
                                 </div>
 
-                                <!-- Baris 2: Jumlah Unit Pengeluaran & Kandungan Per Set/Unit -->
-                                <div class="pt-2 border-t border-dashed border-coklat-200 space-y-3">
-                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                                        <div>
-                                            <label for="p1-units" class="block text-sm font-bold text-coklat-800">
-                                                Jumlah Pengeluaran (1 Bulan)
-                                            </label>
-                                            <p class="text-[11px] text-coklat-600">Bilangan set/unit yang dihasilkan dalam sebulan.</p>
-                                        </div>
-                                        <div class="flex items-center rounded-xl border-2 border-coklat-300 bg-coklat-50/50 overflow-hidden w-full sm:w-44 h-11 shrink-0">
+                                <!-- Baris 2: Anggaran Pengeluaran Sebulan & Isi Kandungan Per Set -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                                    <div>
+                                        <label for="p1-units" class="block text-xs sm:text-sm font-bold text-coklat-800 mb-1.5">
+                                            2. Jumlah Pengeluaran (1 Bulan)
+                                        </label>
+                                        <div class="flex items-center rounded-xl border-2 border-coklat-200 bg-coklat-50/40 overflow-hidden h-11">
                                             <input type="number" id="p1-units" min="1" step="1" value="10"
-                                                placeholder="Cth: 20"
-                                                class="cute-input w-full h-full bg-transparent pl-3.5 pr-2 text-base font-bold text-coklat-900 focus:shadow-none">
-                                            <input type="text" id="p1-unit-label" maxlength="10" value="Set" placeholder="Set"
-                                                title="Klik untuk tukar unit (cth: Set, Pek, Kotak, Unit)"
-                                                class="w-16 h-full bg-coklat-200/80 hover:bg-coklat-200 focus:bg-biru-100 border-l border-coklat-300 px-1.5 text-xs font-extrabold text-coklat-900 text-center focus:outline-none">
+                                                class="cute-input w-full h-full bg-transparent pl-3.5 pr-2 text-sm font-extrabold text-coklat-900 focus:shadow-none">
+                                            <input type="text" id="p1-unit-label" maxlength="10" value="Set"
+                                                title="Klik untuk tukar unit jualan (cth: Set, Pek, Ketul)"
+                                                class="w-20 h-full bg-coklat-100 hover:bg-coklat-200 border-l border-coklat-200 px-2 text-xs font-extrabold text-coklat-900 text-center focus:outline-none">
                                         </div>
                                     </div>
 
-                                    <!-- Kandungan dalam 1 Set / Unit (cth: 5 ketul ayam) -->
-                                    <div class="bg-biru-50/50 border border-biru-200 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                                        <div>
-                                            <label for="p1-items-per-set" class="block text-xs font-bold text-biru-900">
-                                                Isi Kandungan Dalam 1 <span id="p1-unit-label-ref">Set</span>
-                                            </label>
-                                            <p class="text-[11px] text-coklat-600">Cth: 1 Set = 5 ketul ayam (jika tiada, kekalkan 1).</p>
-                                        </div>
-                                        <div class="flex items-center rounded-xl border border-biru-300 bg-white overflow-hidden w-full sm:w-44 h-10 shrink-0">
+                                    <div>
+                                        <label for="p1-items-per-set" class="block text-xs sm:text-sm font-bold text-coklat-800 mb-1.5">
+                                            3. Isi Dalam 1 <span id="p1-unit-label-ref">Set</span>
+                                        </label>
+                                        <div class="flex items-center rounded-xl border-2 border-biru-200 bg-biru-50/30 overflow-hidden h-11">
                                             <input type="number" id="p1-items-per-set" min="1" step="1" value="5"
-                                                placeholder="1"
-                                                class="cute-input w-full h-full bg-transparent pl-3 pr-2 text-sm font-bold text-biru-900 focus:shadow-none">
-                                            <input type="text" id="p1-sub-unit-label" maxlength="10" value="ketul" placeholder="ketul"
-                                                title="Klik untuk tukar label isi (cth: ketul, pcs, biji)"
-                                                class="w-16 h-full bg-biru-100 hover:bg-biru-200 focus:bg-biru-200 border-l border-biru-200 px-1.5 text-xs font-extrabold text-biru-900 text-center focus:outline-none">
+                                                class="cute-input w-full h-full bg-transparent pl-3.5 pr-2 text-sm font-extrabold text-biru-900 focus:shadow-none">
+                                            <input type="text" id="p1-sub-unit-label" maxlength="10" value="ketul"
+                                                title="Klik untuk tukar nama isi kandungan (cth: ketul, pcs, biji)"
+                                                class="w-20 h-full bg-biru-100 hover:bg-biru-200 border-l border-biru-200 px-2 text-xs font-extrabold text-biru-900 text-center focus:outline-none">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Baris 3: Pembahagian Kos Buruh & Overhed Ikut Bilangan Menu Kedai -->
+                                <div class="pt-3 border-t border-dashed border-coklat-200">
+                                    <div class="bg-gradient-to-r from-biru-50/80 to-coklat-50/80 border border-biru-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <div>
+                                            <label for="p1-menu-share-count" class="block text-xs font-bold text-biru-900 flex items-center gap-1.5">
+                                                <span>🍽️ Bilangan Menu di Kedai Anda</span>
+                                            </label>
+                                            <p class="text-[11px] text-coklat-700 mt-0.5">
+                                                Kos Buruh &amp; Overhed sebulan akan dibahagi sama rata (<strong id="p1-share-formula-text">÷ 1 menu</strong>) untuk menu ini.
+                                            </p>
+                                        </div>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <div class="flex items-center rounded-xl border-2 border-biru-300 bg-white overflow-hidden h-10 w-28">
+                                                <input type="number" id="p1-menu-share-count" min="1" step="1" value="1"
+                                                    class="cute-input w-full h-full bg-transparent pl-3 pr-1.5 text-sm font-extrabold text-biru-900 text-center focus:shadow-none">
+                                                <span class="px-2 h-full flex items-center bg-biru-100 border-l border-biru-200 text-[11px] font-bold text-biru-900">
+                                                    menu
+                                                </span>
+                                            </div>
+                                            <button type="button" id="btn-sync-menu-count"
+                                                title="Gunakan bilangan menu yang didaftarkan dalam senarai dropdown"
+                                                class="btn-cute btn-krim h-10 px-2.5 rounded-xl text-[11px] font-bold whitespace-nowrap cursor-pointer">
+                                                Ikut Senarai (<span id="dropdown-menu-count-label">1</span>)
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
@@ -664,23 +692,31 @@
 
                         <!-- 1. Kos Bahan Mentah (Senarai Item Sahaja) -->
                         <div class="cute-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-biru-600">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                                 <h3 class="font-display font-bold text-lg text-coklat-900 flex items-center gap-2">
                                     <span class="bg-biru-100 text-biru-800 w-8 h-8 rounded-lg flex items-center justify-center text-base">🥣</span>
-                                    1. Senarai Kos Bahan Mentah (RM)
+                                    B. Senarai Bahan Mentah (Sebulan)
                                 </h3>
-                                <span class="text-xs font-bold text-biru-900 bg-biru-100 px-3 py-1 rounded-xl border border-biru-300">
+                                <span class="text-xs font-extrabold text-biru-900 bg-biru-100 px-3 py-1 rounded-xl border border-biru-300">
                                     Jumlah: <span id="mat-list-subtotal">RM 0.00</span>
                                 </span>
                             </div>
-                            <p class="text-xs text-coklat-600 mb-3.5">Senaraikan setiap bahan mentah yang digunakan untuk menghasilkan jumlah unit di atas.</p>
+                            <p class="text-xs text-coklat-600 mb-3">Masukkan bahan mentah yang dibeli untuk pengeluaran sebulan (Unit/Kuantiti × Harga Seunit).</p>
+
+                            <!-- Header Lajur Kemas (Desktop) -->
+                            <div class="hidden sm:grid sm:grid-cols-12 gap-2 px-2.5 pb-1.5 text-[11px] font-bold text-coklat-600 uppercase tracking-wider">
+                                <div class="col-span-5">Nama Bahan</div>
+                                <div class="col-span-3 text-center">Unit &amp; Kuantiti</div>
+                                <div class="col-span-2 text-right">Harga Seunit</div>
+                                <div class="col-span-2 text-right">Jumlah</div>
+                            </div>
 
                             <div id="material-rows" class="space-y-2.5"></div>
 
-                            <div class="pt-3">
+                            <div class="pt-3.5">
                                 <button type="button" id="btn-add-mat"
-                                    class="btn-cute btn-biru-lembut px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
-                                    <i class="fa-solid fa-plus"></i> Tambah Bahan
+                                    class="btn-cute btn-biru-lembut px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                                    <i class="fa-solid fa-plus"></i> Tambah Bahan Mentah
                                 </button>
                             </div>
                         </div>
@@ -692,11 +728,16 @@
                                     <span class="bg-coklat-100 text-coklat-800 w-8 h-8 rounded-lg flex items-center justify-center text-base">👩‍🍳</span>
                                     2. Senarai Kos Buruh Langsung Sebulan (RM)
                                 </h3>
-                                <span class="text-xs font-bold text-coklat-900 bg-coklat-100 px-3 py-1 rounded-xl border border-coklat-300">
-                                    Jumlah Sebulan: <span id="lab-list-subtotal">RM 0.00</span>
-                                </span>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-xs font-bold text-coklat-800 bg-coklat-100 px-2.5 py-1 rounded-xl border border-coklat-300">
+                                        Jumlah Kedai: <span id="lab-list-subtotal">RM 0.00</span>
+                                    </span>
+                                    <span id="lab-share-badge" class="hidden text-xs font-extrabold text-biru-900 bg-biru-100 px-2.5 py-1 rounded-xl border border-biru-300">
+                                        Bahagian Menu (<span id="lab-share-div">÷1</span>): <span id="lab-share-subtotal">RM 0.00</span>
+                                    </span>
+                                </div>
                             </div>
-                            <p class="text-xs text-coklat-600 mb-3.5">Senaraikan upah kerja/pekerja untuk <strong>sebulan</strong> (boleh pilih Upah Sebulan RM atau Jam Sehari × Kadar Sejam × Hari Sebulan).</p>
+                            <p class="text-xs text-coklat-600 mb-3.5">Senaraikan upah kerja/pekerja untuk <strong>sebulan</strong> (akan dibahagi dengan bilangan menu kedai).</p>
 
                             <div id="labor-rows" class="space-y-2.5"></div>
 
@@ -708,25 +749,30 @@
                             </div>
                         </div>
 
-                        <!-- 3. Kos Overhed (Senarai Item Sahaja) -->
+                        <!-- 3. Kos Overhed Bulanan (Senarai Item) -->
                         <div class="cute-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-biru-400">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                                 <h3 class="font-display font-bold text-lg text-coklat-900 flex items-center gap-2">
                                     <span class="bg-biru-100 text-biru-800 w-8 h-8 rounded-lg flex items-center justify-center text-base">⚡</span>
-                                    3. Senarai Kos Overhed (RM)
+                                    3. Senarai Kos Overhed Bulanan (RM)
                                 </h3>
-                                <span class="text-xs font-bold text-biru-900 bg-biru-50 px-3 py-1 rounded-xl border border-biru-200">
-                                    Jumlah: <span id="ovh-list-subtotal">RM 0.00</span>
-                                </span>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-xs font-bold text-coklat-800 bg-coklat-100 px-2.5 py-1 rounded-xl border border-coklat-300">
+                                        Jumlah Kedai: <span id="ovh-list-subtotal">RM 0.00</span>
+                                    </span>
+                                    <span id="ovh-share-badge" class="hidden text-xs font-extrabold text-biru-900 bg-biru-100 px-2.5 py-1 rounded-xl border border-biru-300">
+                                        Bahagian Menu (<span id="ovh-share-div">÷1</span>): <span id="ovh-share-subtotal">RM 0.00</span>
+                                    </span>
+                                </div>
                             </div>
-                            <p class="text-xs text-coklat-600 mb-3.5">Senaraikan kos sampingan seperti elektrik, gas memasak, air, pembungkusan &amp; stiker.</p>
+                            <p class="text-xs text-coklat-600 mb-3.5">Senaraikan kos bil elektrik, air, gas, sewa kedai atau pembungkusan sebulan (dibahagi ikut bilangan menu &amp; dipautkan ke Kos Tetap di TPM).</p>
 
                             <div id="overhead-rows" class="space-y-2.5"></div>
 
                             <div class="pt-3">
                                 <button type="button" id="btn-add-ovh"
                                     class="btn-cute btn-biru-lembut px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
-                                    <i class="fa-solid fa-plus"></i> Tambah Overhed
+                                    <i class="fa-solid fa-plus"></i> Tambah Kos Overhed
                                 </button>
                             </div>
                         </div>
@@ -772,14 +818,14 @@
                                 <div class="flex justify-between items-center">
                                     <span class="text-coklat-700 flex items-center gap-2">
                                         <span class="w-2.5 h-2.5 rounded-full bg-coklat-600 inline-block"></span>
-                                        Jumlah Buruh Sebulan
+                                        <span>Bahagian Buruh <span id="res-lab-share-note" class="text-[11px] font-bold text-coklat-500"></span></span>
                                     </span>
                                     <span id="res-lab-total" class="font-bold text-coklat-900">RM 0.00</span>
                                 </div>
                                 <div class="flex justify-between items-center">
                                     <span class="text-coklat-700 flex items-center gap-2">
                                         <span class="w-2.5 h-2.5 rounded-full bg-biru-400 inline-block"></span>
-                                        Jumlah Overhed
+                                        <span>Bahagian Overhed <span id="res-ovh-share-note" class="text-[11px] font-bold text-biru-700"></span></span>
                                     </span>
                                     <span id="res-ovh-total" class="font-bold text-coklat-900">RM 0.00</span>
                                 </div>
@@ -792,9 +838,9 @@
                             <!-- Visual Bar Komposisi Kos -->
                             <div class="mb-2">
                                 <div class="w-full h-3.5 bg-coklat-100 rounded-full overflow-hidden flex p-0.5 border border-coklat-200">
-                                    <div id="bar-mat" class="bg-biru-600 h-full rounded-l-full transition-all duration-300" style="width: 33%"></div>
+                                    <div id="bar-mat" class="bg-biru-600 h-full transition-all duration-300" style="width: 34%"></div>
                                     <div id="bar-lab" class="bg-coklat-600 h-full transition-all duration-300" style="width: 33%"></div>
-                                    <div id="bar-ovh" class="bg-biru-400 h-full rounded-r-full transition-all duration-300" style="width: 34%"></div>
+                                    <div id="bar-ovh" class="bg-biru-400 h-full transition-all duration-300" style="width: 33%"></div>
                                 </div>
                             </div>
 
@@ -802,7 +848,7 @@
                             <div class="mt-5 space-y-3">
                                 <button type="button" id="btn-apply-to-next"
                                     class="btn-cute btn-biru w-full py-3.5 px-4 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center justify-center gap-2 text-center cursor-pointer">
-                                    <span>Guna Kos Seunit Ini ke TPM &amp; Sasaran Untung ✨</span>
+                                    <span>Guna Overhed &amp; Bahan ke TPM &amp; Untung ✨</span>
                                 </button>
 
                                 <div class="grid grid-cols-2 gap-2.5">
@@ -848,32 +894,28 @@
                     <div class="lg:col-span-6 space-y-5">
                         <div class="cute-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-coklat-600 space-y-5">
 
-                            <!-- 1. Senarai Kos Tetap Bulanan (Seperti Senarai Kos Overhed) -->
-                            <div class="bg-coklat-50/60 border-2 border-coklat-200 rounded-2xl p-4">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                                    <label class="text-sm font-display font-bold text-coklat-900 flex items-center gap-2">
-                                        <span class="bg-coklat-100 text-coklat-800 w-7 h-7 rounded-lg flex items-center justify-center text-sm border border-coklat-300">🏢</span>
-                                        1. Senarai Kos Tetap Bulanan (RM)
+                            <!-- 1. Kos Tetap Bulanan -->
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                    <label for="p2-fixed-cost" class="block text-sm font-bold text-coklat-800">
+                                        1. Kos Tetap Bulanan (RM)
                                     </label>
-                                    <span class="text-xs font-bold text-coklat-900 bg-coklat-100 px-3 py-1 rounded-xl border border-coklat-300">
-                                        Jumlah: <span id="fixed-list-subtotal">RM 0.00</span>
-                                    </span>
-                                </div>
-                                <p class="text-xs text-coklat-600 mb-3">Senaraikan kos tetap bulanan seperti sewa kedai/gerai, internet, lesen &amp; gaji tetap.</p>
-
-                                <div id="fixed-cost-rows" class="space-y-2.5"></div>
-
-                                <div class="pt-3">
-                                    <button type="button" id="btn-add-fixed"
-                                        class="btn-cute btn-krim px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
-                                        <i class="fa-solid fa-plus"></i> Tambah Kos Tetap
+                                    <button type="button" id="btn-pull-ovh-p2"
+                                        class="text-xs font-bold text-biru-800 hover:text-biru-900 bg-biru-100 hover:bg-biru-200 px-2.5 py-1 rounded-lg border border-biru-300 transition cursor-pointer shrink-0">
+                                        Ambil Kos Overhed ⚡
                                     </button>
+                                </div>
+                                <p class="text-xs text-coklat-600 mb-2">Diambil daripada jumlah Kos Overhed di Langkah 1 (sewa kedai, bil utiliti atau internet).</p>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-coklat-700">RM</span>
+                                    <input type="number" id="p2-fixed-cost" min="0" step="0.01" placeholder="0.00"
+                                        class="cute-input w-full rounded-xl border-2 border-coklat-300 bg-coklat-50/40 pl-11 pr-4 py-3 text-lg font-bold text-coklat-900">
                                 </div>
                             </div>
 
                             <!-- Harga Jualan Seunit -->
                             <div>
-                                <label class="block text-sm font-bold text-coklat-800 mb-1">
+                                <label for="p2-selling-price" class="block text-sm font-bold text-coklat-800 mb-1">
                                     2. Harga Jualan Seunit (RM)
                                 </label>
                                 <p class="text-xs text-coklat-600 mb-2">Harga yang ditawarkan kepada pelanggan untuk 1 unit produk/servis.</p>
@@ -885,31 +927,21 @@
                             </div>
 
                             <!-- Kos Berubah Seunit -->
-                            <div class="bg-biru-50/40 border-2 border-biru-200 rounded-2xl p-4">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                                    <label class="text-sm font-display font-bold text-coklat-900 flex items-center gap-2">
-                                        <span class="bg-biru-100 text-biru-800 w-7 h-7 rounded-lg flex items-center justify-center text-sm border border-biru-300">📦</span>
-                                        3. Senarai Kos Berubah Seunit (RM)
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                    <label for="p2-var-cost" class="block text-sm font-bold text-coklat-800">
+                                        3. Kos Berubah Seunit (RM)
                                     </label>
-                                    <span class="text-xs font-bold text-biru-900 bg-biru-100 px-3 py-1 rounded-xl border border-biru-300">
-                                        Jumlah: <span id="var-list-subtotal">RM 0.00</span>
-                                    </span>
-                                </div>
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                    <p class="text-xs text-coklat-600">Senaraikan kos berubah bagi setiap 1 unit produk (cth: Kos Produk Seunit, komisen, pembungkusan khas).</p>
                                     <button type="button" id="btn-pull-tab1"
                                         class="text-xs font-bold text-biru-800 hover:text-biru-900 bg-biru-100 hover:bg-biru-200 px-2.5 py-1 rounded-lg border border-biru-300 transition cursor-pointer shrink-0">
-                                        Ambil dari Langkah 1 🧁
+                                        Ambil Kos Bahan Mentah 🥣
                                     </button>
                                 </div>
-
-                                <div id="var-cost-rows" class="space-y-2.5"></div>
-
-                                <div class="pt-3">
-                                    <button type="button" id="btn-add-var"
-                                        class="btn-cute btn-biru-lembut px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
-                                        <i class="fa-solid fa-plus"></i> Tambah Kos Berubah
-                                    </button>
+                                <p class="text-xs text-coklat-600 mb-2">Diambil daripada kos seunit Senarai Kos Bahan Mentah di Langkah 1.</p>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-biru-700">RM</span>
+                                    <input type="number" id="p2-var-cost" min="0" step="0.01" placeholder="0.00"
+                                        class="cute-input w-full rounded-xl border-2 border-biru-300 bg-biru-50/30 pl-11 pr-4 py-3 text-lg font-bold text-coklat-900">
                                 </div>
                             </div>
 
@@ -950,7 +982,7 @@
 
                                 <!-- TPM RM -->
                                 <div class="bg-gradient-to-br from-coklat-700 to-coklat-600 rounded-2xl p-5 text-white shadow-md text-center">
-                                    <p class="text-xs font-bold text-coklat-200 uppercase">TPM (Nilai Jualan)</p>
+                                    <p class="text-xs font-bold text-coklat-200 uppercase">TPM (Nilai Jualan RM)</p>
                                     <div id="res-tpm-rm" class="font-display text-2xl sm:text-3xl font-bold my-2">
                                         RM 0.00
                                     </div>
@@ -960,28 +992,19 @@
                                 </div>
                             </div>
 
-                            <!-- Kad Margin Caruman Seunit -->
-                            <div class="bg-white rounded-2xl p-4 border border-coklat-200 mb-5">
+                            <!-- Margin Caruman Seunit -->
+                            <div class="bg-white rounded-2xl p-4 border border-coklat-200 mb-4">
                                 <div class="flex items-center justify-between mb-2">
-                                    <div>
-                                        <span class="text-sm font-bold text-coklat-900">Margin Caruman Seunit</span>
-                                        <p class="text-[11px] text-coklat-600">Baki setiap 1 jualan untuk bayar kos tetap</p>
-                                    </div>
-                                    <span id="res-p2-cm" class="font-display font-bold text-xl text-biru-800 bg-biru-50 px-3 py-1 rounded-xl border border-biru-200">
-                                        RM 0.00
-                                    </span>
+                                    <span class="text-xs sm:text-sm font-bold text-coklat-800">Margin Caruman Seunit</span>
+                                    <span id="res-p2-cm" class="font-display font-bold text-base text-biru-800">RM 0.00</span>
                                 </div>
-
-                                <!-- Visual Bar Biru & Coklat -->
-                                <div class="mt-3 pt-3 border-t border-coklat-100">
-                                    <div class="flex justify-between text-xs font-bold mb-1.5">
-                                        <span class="text-coklat-700">Kos Berubah (<span id="p2-var-pct">0%</span>)</span>
-                                        <span class="text-biru-700">Margin Caruman (<span id="p2-cm-pct">0%</span>)</span>
-                                    </div>
-                                    <div class="w-full h-4 bg-coklat-100 rounded-full overflow-hidden flex p-0.5 border border-coklat-200">
-                                        <div id="p2-bar-var" class="bg-coklat-500 h-full rounded-l-full transition-all duration-300" style="width: 0%"></div>
-                                        <div id="p2-bar-cm" class="bg-biru-600 h-full rounded-r-full transition-all duration-300" style="width: 0%"></div>
-                                    </div>
+                                <div class="w-full h-3.5 bg-coklat-100 rounded-full overflow-hidden flex p-0.5 border border-coklat-200 mb-2">
+                                    <div id="p2-bar-var" class="bg-coklat-500 h-full transition-all duration-300" style="width: 0%"></div>
+                                    <div id="p2-bar-cm" class="bg-biru-600 h-full transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                                <div class="flex justify-between text-[11px] font-bold text-coklat-600">
+                                    <span>Kos Berubah: <span id="p2-var-pct">0%</span></span>
+                                    <span class="text-biru-800">Margin Caruman: <span id="p2-cm-pct">0%</span></span>
                                 </div>
                             </div>
 
@@ -1035,7 +1058,7 @@
 
                             <!-- Sasaran Untung Diingini -->
                             <div class="bg-gradient-to-r from-biru-50 to-coklat-50 p-4 rounded-2xl border-2 border-biru-300">
-                                <label class="block text-base font-display font-bold text-biru-900 mb-1 flex items-center gap-2">
+                                <label for="p3-target-profit" class="block text-base font-display font-bold text-biru-900 mb-1 flex items-center gap-2">
                                     <span>🌟 Sasaran Untung Bersih Diingini (RM)</span>
                                 </label>
                                 <p class="text-xs text-coklat-700 mb-2.5">Masukkan jumlah keuntungan bersih yang disasarkan:</p>
@@ -1046,29 +1069,28 @@
                                 </div>
                             </div>
 
-                            <!-- Kos Tetap (Dipautkan dari Senarai Langkah 2) -->
+                            <!-- Kos Tetap (Dipautkan dengan Langkah 2) -->
                             <div>
                                 <div class="flex items-center justify-between mb-1">
-                                    <label class="block text-sm font-bold text-coklat-800">
-                                        Jumlah Kos Tetap Bulanan (RM)
+                                    <label for="p3-fixed-cost" class="block text-sm font-bold text-coklat-800">
+                                        Kos Tetap Bulanan (RM)
                                     </label>
-                                    <button type="button" id="btn-goto-fixed-list"
-                                        class="text-xs font-bold text-coklat-800 hover:text-coklat-900 bg-coklat-100 hover:bg-coklat-200 px-2.5 py-1 rounded-lg border border-coklat-300 transition cursor-pointer">
-                                        Ubah Senarai di TPM 🏢
+                                    <button type="button" id="btn-pull-ovh-p3"
+                                        class="text-[11px] font-bold text-biru-900 hover:text-biru-950 bg-biru-100 hover:bg-biru-200 px-2 py-0.5 rounded-lg border border-biru-300 transition cursor-pointer">
+                                        Ambil Overhed ⚡
                                     </button>
                                 </div>
                                 <div class="relative">
                                     <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-coklat-700">RM</span>
-                                    <input type="number" id="p3-fixed-cost" min="0" step="0.01" placeholder="0.00" readonly
-                                        class="cute-input w-full rounded-xl border-2 border-coklat-200 bg-coklat-50/70 pl-11 pr-4 py-2.5 text-base font-bold text-coklat-900 cursor-not-allowed">
+                                    <input type="number" id="p3-fixed-cost" min="0" step="0.01" placeholder="0.00"
+                                        class="cute-input w-full rounded-xl border-2 border-coklat-200 pl-11 pr-4 py-2.5 text-base font-bold text-coklat-900">
                                 </div>
-                                <p class="text-[11px] text-coklat-600 mt-1">Jumlah automatik daripada senarai Kos Tetap Bulanan di Langkah 2.</p>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <!-- Harga Jualan Seunit -->
                                 <div>
-                                    <label class="block text-sm font-bold text-coklat-800 mb-1">
+                                    <label for="p3-selling-price" class="block text-sm font-bold text-coklat-800 mb-1">
                                         Harga Jualan Seunit (RM)
                                     </label>
                                     <div class="relative">
@@ -1081,25 +1103,19 @@
                                 <!-- Kos Berubah Seunit -->
                                 <div>
                                     <div class="flex items-center justify-between mb-1">
-                                        <label class="block text-sm font-bold text-coklat-800">
+                                        <label for="p3-var-cost" class="block text-sm font-bold text-coklat-800">
                                             Kos Berubah Seunit (RM)
                                         </label>
-                                        <div class="flex items-center gap-1">
-                                            <button type="button" id="btn-pull-tab1-p3"
-                                                class="text-[11px] font-bold text-biru-900 hover:text-biru-950 bg-biru-100 hover:bg-biru-200 px-2 py-0.5 rounded-lg border border-biru-300 transition cursor-pointer"
-                                                title="Ambil Kos Produk Seunit dari Langkah 1">
-                                                Ambil Kos 🧁
-                                            </button>
-                                            <button type="button" id="btn-goto-var-list"
-                                                class="text-[11px] font-bold text-coklat-800 hover:text-coklat-900 bg-coklat-100 hover:bg-coklat-200 px-2 py-0.5 rounded-lg border border-coklat-300 transition cursor-pointer">
-                                                Ubah 📦
-                                            </button>
-                                        </div>
+                                        <button type="button" id="btn-pull-tab1-p3"
+                                            class="text-[11px] font-bold text-biru-900 hover:text-biru-950 bg-biru-100 hover:bg-biru-200 px-2 py-0.5 rounded-lg border border-biru-300 transition cursor-pointer"
+                                            title="Ambil Kos Bahan Mentah Seunit dari Langkah 1">
+                                            Ambil Bahan 🥣
+                                        </button>
                                     </div>
                                     <div class="relative">
                                         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-coklat-700">RM</span>
-                                        <input type="number" id="p3-var-cost" min="0" step="0.01" placeholder="0.00" readonly
-                                            class="cute-input w-full rounded-xl border-2 border-coklat-200 bg-coklat-50/70 pl-11 pr-4 py-2.5 text-base font-bold text-coklat-900 cursor-not-allowed">
+                                        <input type="number" id="p3-var-cost" min="0" step="0.01" placeholder="0.00"
+                                            class="cute-input w-full rounded-xl border-2 border-coklat-200 pl-11 pr-4 py-2.5 text-base font-bold text-coklat-900">
                                     </div>
                                 </div>
                             </div>
@@ -1251,6 +1267,7 @@
                 unitLabel: 'Set',
                 itemsPerSet: 5,
                 subUnitLabel: 'ketul',
+                menuShareCount: 1,
                 menus: [...DEFAULT_MENUS],
                 savedRecords: [],
                 materials: [
@@ -1263,13 +1280,9 @@
                 overheads: [
                     { id: 1, name: '', cost: '' }
                 ],
-                fixedCosts: [
-                    { id: 1, name: '', cost: '' }
-                ],
-                varCosts: [
-                    { id: 1, name: '', cost: '' }
-                ],
                 calculatedUnitCost: 0,
+                calculatedMatUnitCost: 0,
+                calculatedOvhTotal: 0,
                 calculatedFixedCost: 0,
                 calculatedVarCost: 0,
                 tpmUnits: 0,
@@ -1282,125 +1295,41 @@
             };
 
             // =================================================================
-            // FORMAT & NOTIFIKASI TOAST (BIRU & COKLAT)
+            // FUNGSI UTILITI, NOTIFIKASI, NAVIGASI & PENGURUSAN MENU
             // =================================================================
-            function formatRM(value) {
-                const num = isNaN(value) || !isFinite(value) ? 0 : value;
+            function formatRM(val) {
+                const num = Number(val);
+                if (!isFinite(num)) return 'RM 0.00';
                 return 'RM ' + num.toLocaleString('en-MY', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 });
             }
 
-            function showToast(message, emoji = '✨', theme = 'biru') {
+            function showToast(message, icon = '✨', theme = 'biru') {
                 const container = document.getElementById('toast-container');
                 if (!container) return;
 
                 const toast = document.createElement('div');
-                const styles = {
-                    biru: 'bg-biru-800 text-white border-biru-400',
-                    coklat: 'bg-coklat-800 text-coklat-50 border-coklat-400',
-                    krim: 'bg-coklat-100 text-coklat-900 border-coklat-400'
-                };
-
-                toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg border-b-4 font-bold text-sm transform transition-all duration-300 translate-y-4 opacity-0 ${styles[theme] || styles.biru}`;
-                toast.innerHTML = `<span class="text-xl">${emoji}</span><span>${message}</span>`;
-
+                const isCoklat = theme === 'coklat' || theme === 'krim';
+                toast.className = `pointer-events-auto rounded-2xl px-4 py-3 shadow-lg border-2 flex items-center gap-2.5 text-xs sm:text-sm font-bold tab-animate ${
+                    isCoklat
+                        ? 'bg-coklat-50 border-coklat-400 text-coklat-900'
+                        : 'bg-biru-50 border-biru-400 text-biru-900'
+                }`;
+                toast.innerHTML = `<span class="text-base shrink-0">${icon}</span><span class="flex-1">${escapeHtml(message)}</span>`;
                 container.appendChild(toast);
 
-                requestAnimationFrame(() => {
-                    toast.classList.remove('translate-y-4', 'opacity-0');
-                });
-
                 setTimeout(() => {
-                    toast.classList.add('translate-y-2', 'opacity-0');
-                    setTimeout(() => toast.remove(), 300);
-                }, 3000);
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.25s ease';
+                    setTimeout(() => toast.remove(), 260);
+                }, 2800);
             }
 
-            // =================================================================
-            // LOG MASUK & PERALIHAN KE DASHBOARD (100% PANTAS & DIJAMIN)
-            // =================================================================
-            function enterDashboard(profile) {
-                state.activeProfile = profile;
-                try {
-                    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
-                } catch (e) {}
-
-                // Kemas kini maklumat profil pada bar atas dashboard
-                const nameEl = document.getElementById('user-display-name');
-                const subEl = document.getElementById('user-sub-info');
-                const badgeEl = document.getElementById('auth-status-badge');
-                const avatarEl = document.getElementById('user-avatar-circle');
-
-                const bizName = profile.name || 'Usahawan iKIRA3';
-                if (nameEl) nameEl.textContent = bizName;
-                if (subEl) subEl.textContent = profile.email || 'Papan Pemuka Kiraan Perniagaan';
-                if (badgeEl) badgeEl.textContent = profile.mode === 'demo' ? 'Akses Segera ☕' : 'Akaun Aktif ✓';
-                if (avatarEl) avatarEl.textContent = bizName.charAt(0).toUpperCase();
-
-                loadUserStorageData();
-
-                // Tukar paparan dari skrin log masuk ke dashboard
-                const loginEl = document.getElementById('login-screen');
-                const dashEl = document.getElementById('dashboard-screen');
-
-                if (loginEl) loginEl.style.display = 'none';
-                if (dashEl) {
-                    dashEl.style.display = 'block';
-                    dashEl.classList.remove('tab-animate');
-                    void dashEl.offsetWidth;
-                    dashEl.classList.add('tab-animate');
-                }
-
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-
-            function exitToLogin() {
-                state.activeProfile = null;
-                try {
-                    localStorage.removeItem(PROFILE_STORAGE_KEY);
-                } catch (e) {}
-
-                const loginEl = document.getElementById('login-screen');
-                const dashEl = document.getElementById('dashboard-screen');
-
-                if (dashEl) dashEl.style.display = 'none';
-                if (loginEl) {
-                    loginEl.style.display = 'flex';
-                    loginEl.classList.remove('tab-animate');
-                    void loginEl.offsetWidth;
-                    loginEl.classList.add('tab-animate');
-                }
-
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                showToast('Anda telah log keluar dari sistem.', '👋', 'coklat');
-            }
-
-            // =================================================================
-            // PENGURUSAN STORAN MENU & REKOD TERSIMPAN
-            // =================================================================
-            function loadUserStorageData() {
-                try {
-                    const storedMenus = JSON.parse(localStorage.getItem(MENUS_STORAGE_KEY) || 'null');
-                    if (Array.isArray(storedMenus) && storedMenus.length > 0) {
-                        state.menus = storedMenus;
-                    } else {
-                        state.menus = [...DEFAULT_MENUS];
-                    }
-                } catch (e) {
-                    state.menus = [...DEFAULT_MENUS];
-                }
-
-                try {
-                    const storedRecords = JSON.parse(localStorage.getItem(RECORDS_STORAGE_KEY) || '[]');
-                    state.savedRecords = Array.isArray(storedRecords) ? storedRecords : [];
-                } catch (e) {
-                    state.savedRecords = [];
-                }
-
-                renderProductDropdown();
-                updateSavedCountBadge();
+            function updateSavedCountBadge() {
+                const badge = document.getElementById('saved-count-badge');
+                if (badge) badge.textContent = String(state.savedRecords.length);
             }
 
             function persistMenus() {
@@ -1416,55 +1345,62 @@
                 updateSavedCountBadge();
             }
 
-            function updateSavedCountBadge() {
-                const badge = document.getElementById('saved-count-badge');
-                if (badge) badge.textContent = state.savedRecords.length;
+            function loadStoredData() {
+                try {
+                    const storedMenus = JSON.parse(localStorage.getItem(MENUS_STORAGE_KEY) || 'null');
+                    if (Array.isArray(storedMenus) && storedMenus.length > 0) {
+                        state.menus = storedMenus;
+                    }
+                    const storedRecords = JSON.parse(localStorage.getItem(RECORDS_STORAGE_KEY) || 'null');
+                    if (Array.isArray(storedRecords)) {
+                        state.savedRecords = storedRecords;
+                    }
+                } catch (e) {}
+                updateSavedCountBadge();
             }
 
-            // =================================================================
-            // DROPDOWN MENU PRODUK & MODAL TAMBAH / PADAM MENU
-            // =================================================================
+            function syncProductNameUI(name) {
+                const cleanName = name || 'Produk / Servis Utama';
+                const headerName = document.getElementById('header-product-name');
+                const resLabel = document.getElementById('res-product-label');
+                if (headerName) headerName.textContent = cleanName;
+                if (resLabel) resLabel.textContent = cleanName;
+            }
+
             function renderProductDropdown() {
-                const selectEl = document.getElementById('p1-product-select');
-                if (!selectEl) return;
+                const select = document.getElementById('p1-product-select');
+                if (!select) return;
 
                 if (!state.menus || state.menus.length === 0) {
                     state.menus = [...DEFAULT_MENUS];
                 }
 
-                selectEl.innerHTML = '';
+                select.innerHTML = '';
                 state.menus.forEach(menu => {
                     const opt = document.createElement('option');
                     opt.value = menu.name;
                     opt.textContent = menu.category ? `${menu.name} (${menu.category})` : menu.name;
-                    selectEl.appendChild(opt);
+                    select.appendChild(opt);
                 });
 
-                const exists = state.menus.some(m => m.name === state.productName);
-                if (!exists) {
+                if (!state.menus.some(m => m.name === state.productName)) {
                     state.productName = state.menus[0].name;
                 }
-                selectEl.value = state.productName;
+                select.value = state.productName;
                 syncProductNameUI(state.productName);
-            }
 
-            function syncProductNameUI(name) {
-                const display = (name || '').trim() || 'Produk / Servis Utama';
-                const headerName = document.getElementById('header-product-name');
-                const resLabel = document.getElementById('res-product-label');
-                if (headerName) headerName.textContent = display;
-                if (resLabel) resLabel.textContent = display;
+                const countLabel = document.getElementById('dropdown-menu-count-label');
+                if (countLabel) countLabel.textContent = String(state.menus.length);
             }
 
             function saveNewMenu() {
                 const nameInput = document.getElementById('new-menu-name');
-                const catInput = document.getElementById('new-menu-category');
-                const name = (nameInput.value || '').trim();
-                const category = catInput ? catInput.value : '';
+                const catSelect = document.getElementById('new-menu-category');
+                const name = (nameInput?.value || '').trim();
+                const category = catSelect?.value || '';
 
                 if (!name) {
-                    showToast('Sila masukkan nama produk atau servis dahulu.', '📝', 'krim');
-                    nameInput.focus();
+                    showToast('Sila masukkan nama produk atau servis dahulu.', '✏️', 'coklat');
                     return;
                 }
 
@@ -1488,50 +1424,62 @@
 
             function deleteCurrentMenu() {
                 if (state.menus.length <= 1) {
-                    showToast('Sekurang-kurangnya satu menu perlu dikekalkan.', 'ℹ️', 'krim');
+                    showToast('Sekurang-kurangnya 1 menu perlu dikekalkan dalam senarai.', '☕', 'coklat');
                     return;
                 }
-                const currentName = state.productName;
-                state.menus = state.menus.filter(m => m.name !== currentName);
+                const removedName = state.productName;
+                state.menus = state.menus.filter(m => m.name !== removedName);
                 state.productName = state.menus[0].name;
                 persistMenus();
                 renderProductDropdown();
-                showToast(`Menu "${currentName}" telah dipadam.`, '🗑️', 'coklat');
+                showToast(`Menu "${removedName}" telah dipadam.`, '🗑️', 'coklat');
             }
 
-            // =================================================================
-            // NAVIGASI TAB UTAMA (1, 2, 3)
-            // =================================================================
+            function enterDashboard(profile) {
+                state.activeProfile = profile;
+                try {
+                    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+                } catch (e) {}
+
+                const nameEl = document.getElementById('user-display-name');
+                const subEl = document.getElementById('user-sub-info');
+                const avatarEl = document.getElementById('user-avatar-circle');
+
+                const bizName = (profile && profile.name) ? profile.name : 'Usahawan iKIRA3';
+                if (nameEl) nameEl.textContent = bizName;
+                if (subEl) subEl.textContent = (profile && profile.email) ? profile.email : 'Papan Pemuka Kiraan Perniagaan';
+                if (avatarEl) avatarEl.textContent = bizName.charAt(0).toUpperCase();
+
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('dashboard-screen').style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function exitToLogin() {
+                document.getElementById('dashboard-screen').style.display = 'none';
+                document.getElementById('login-screen').style.display = 'flex';
+                showToast('Anda telah log keluar dari papan pemuka.', '👋', 'coklat');
+            }
+
             function switchTab(tabNum) {
                 state.activeTab = tabNum;
-                [1, 2, 3].forEach(num => {
-                    const panel = document.getElementById(`panel-${num}`);
-                    const btn = document.getElementById(`tab-btn-${num}`);
-                    const badge = document.getElementById(`tab-badge-${num}`);
+                [1, 2, 3].forEach(n => {
+                    const panel = document.getElementById(`panel-${n}`);
+                    const btn = document.getElementById(`tab-btn-${n}`);
+                    const badge = document.getElementById(`tab-badge-${n}`);
+                    if (!panel || !btn || !badge) return;
 
-                    if (num === tabNum) {
-                        if (panel) {
-                            panel.classList.remove('hidden');
-                            panel.classList.remove('tab-animate');
-                            void panel.offsetWidth;
-                            panel.classList.add('tab-animate');
-                        }
-                        if (btn) {
-                            btn.className = 'btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white border-biru-600 shadow-[0_5px_0_#1E3A8A] cursor-pointer';
-                        }
-                        if (badge) {
-                            badge.className = 'w-11 h-11 rounded-xl bg-biru-600 text-white font-display font-bold text-xl flex items-center justify-center shrink-0 shadow-sm';
-                        }
+                    if (n === tabNum) {
+                        panel.classList.remove('hidden');
+                        btn.className = 'btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white border-biru-600 shadow-[0_5px_0_#1E3A8A] cursor-pointer';
+                        badge.className = 'w-11 h-11 rounded-xl bg-biru-600 text-white font-display font-bold text-xl flex items-center justify-center shrink-0 shadow-sm';
                     } else {
-                        if (panel) panel.classList.add('hidden');
-                        if (btn) {
-                            btn.className = 'btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white/90 border-coklat-200 shadow-[0_4px_0_#D6BC9C] hover:border-biru-400 cursor-pointer';
-                        }
-                        if (badge) {
-                            badge.className = 'w-11 h-11 rounded-xl bg-coklat-100 text-coklat-800 font-display font-bold text-xl flex items-center justify-center shrink-0';
-                        }
+                        panel.classList.add('hidden');
+                        btn.className = 'btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white/90 border-coklat-200 shadow-[0_4px_0_#D6BC9C] hover:border-biru-400 cursor-pointer';
+                        badge.className = 'w-11 h-11 rounded-xl bg-coklat-100 text-coklat-800 font-display font-bold text-xl flex items-center justify-center shrink-0';
                     }
                 });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
             // =================================================================
@@ -1541,8 +1489,10 @@
                 renderMaterialRows();
                 renderLaborRows();
                 renderOverheadRows();
-                renderFixedCostRows();
-                renderVarCostRows();
+            }
+
+            function renderOverheadRows() {
+                renderSimpleCostList('overhead-rows', 'overheads', 'Item kos overhed (cth: Elektrik / Gas / Sewa)', calculateTab1);
             }
 
             function renderMaterialRows() {
@@ -1557,28 +1507,30 @@
                     const unitLabel = item.unit !== undefined ? item.unit : 'Ktt';
 
                     const row = document.createElement('div');
-                    row.className = 'bg-biru-50/40 border border-biru-200 rounded-2xl p-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2';
+                    row.className = 'bg-biru-50/40 border border-biru-200 rounded-2xl p-2.5 sm:grid sm:grid-cols-12 sm:items-center flex flex-col gap-2';
                     row.innerHTML = `
-                        <input type="text" data-field="name" placeholder="Nama bahan #${index + 1} (cth: Tepung / Biji Kopi)"
-                            value="${escapeHtml(item.name)}"
-                            class="cute-input flex-1 min-w-0 rounded-xl border border-biru-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-coklat-900">
-                        <div class="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
-                            <div class="flex items-center rounded-xl border border-coklat-200 bg-white overflow-hidden w-28 shrink-0" title="Kuantiti & Unit (cth: Ktt, kg, g, ml, pek)">
-                                <input type="text" data-field="unit" maxlength="6" placeholder="Ktt"
-                                    value="${escapeHtml(unitLabel)}"
-                                    title="Klik untuk tukar unit (cth: Ktt, kg, g, L, pek)"
-                                    class="w-11 bg-coklat-100/80 hover:bg-coklat-100 focus:bg-biru-50 border-r border-coklat-200 px-1 py-2 text-[11px] font-extrabold text-coklat-800 text-center focus:outline-none">
-                                <input type="number" data-field="qty" min="0" step="any" placeholder="1"
-                                    value="${escapeHtml(item.qty)}"
-                                    class="cute-input w-full px-2 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right focus:shadow-none">
-                            </div>
-                            <div class="relative w-28 shrink-0" title="Harga Seunit (RM)">
-                                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-biru-700">RM</span>
-                                <input type="number" data-field="cost" min="0" step="0.01" placeholder="0.00"
-                                    value="${escapeHtml(item.cost)}"
-                                    class="cute-input w-full rounded-xl border border-biru-200 bg-white pl-8 pr-2.5 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right">
-                            </div>
-                            <span data-line-total class="text-xs font-extrabold text-biru-900 bg-biru-100 px-2.5 py-2 rounded-xl border border-biru-200 min-w-[78px] text-right shrink-0">
+                        <div class="sm:col-span-5">
+                            <input type="text" data-field="name" placeholder="Nama bahan #${index + 1} (cth: Ayam / Tepung)"
+                                value="${escapeHtml(item.name)}"
+                                class="cute-input w-full rounded-xl border border-biru-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-coklat-900">
+                        </div>
+                        <div class="sm:col-span-3 flex items-center rounded-xl border border-coklat-200 bg-white overflow-hidden" title="Unit & Kuantiti">
+                            <input type="text" data-field="unit" maxlength="6" placeholder="Ktt"
+                                value="${escapeHtml(unitLabel)}"
+                                title="Klik untuk tukar unit (cth: Ktt, kg, g, L, pek)"
+                                class="w-12 bg-coklat-100/90 hover:bg-coklat-200 focus:bg-biru-100 border-r border-coklat-200 px-1 py-2 text-[11px] font-extrabold text-coklat-800 text-center focus:outline-none">
+                            <input type="number" data-field="qty" min="0" step="any" placeholder="1"
+                                value="${escapeHtml(item.qty)}"
+                                class="cute-input w-full px-2 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right focus:shadow-none">
+                        </div>
+                        <div class="sm:col-span-2 relative" title="Harga Seunit (RM)">
+                            <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-biru-700">RM</span>
+                            <input type="number" data-field="cost" min="0" step="0.01" placeholder="0.00"
+                                value="${escapeHtml(item.cost)}"
+                                class="cute-input w-full rounded-xl border border-biru-200 bg-white pl-7 pr-2 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right">
+                        </div>
+                        <div class="sm:col-span-2 flex items-center justify-between sm:justify-end gap-1.5">
+                            <span data-line-total class="text-xs font-extrabold text-biru-900 bg-biru-100 px-2 py-2 rounded-xl border border-biru-200 flex-1 sm:flex-initial text-right truncate">
                                 ${formatRM(lineTotal)}
                             </span>
                             <button type="button" data-action="remove" title="Padam baris"
@@ -1786,36 +1738,23 @@
                 });
             }
 
-            function renderOverheadRows() {
-                renderSimpleCostList('overhead-rows', 'overheads', 'Item overhed (cth: Elektrik / Pembungkusan)', calculateTab1);
-            }
-
-            function renderFixedCostRows() {
-                renderSimpleCostList('fixed-cost-rows', 'fixedCosts', 'Kos tetap (cth: Sewa Kedai / Internet)', () => {
-                    calculateTab2();
-                    calculateTab3();
-                });
-            }
-
-            function renderVarCostRows() {
-                renderSimpleCostList('var-cost-rows', 'varCosts', 'Kos berubah seunit', () => {
-                    calculateTab2();
-                    calculateTab3();
-                });
-            }
-
             function calculateTab1() {
                 const units = Math.max(1, parseInt(document.getElementById('p1-units').value, 10) || 1);
                 const unitLabel = (document.getElementById('p1-unit-label')?.value || '').trim() || 'Set';
                 const itemsPerSet = Math.max(1, parseInt(document.getElementById('p1-items-per-set')?.value, 10) || 1);
                 const subUnitLabel = (document.getElementById('p1-sub-unit-label')?.value || '').trim() || 'ketul';
+                const menuShareCount = Math.max(1, parseInt(document.getElementById('p1-menu-share-count')?.value, 10) || 1);
 
                 state.unitLabel = unitLabel;
                 state.itemsPerSet = itemsPerSet;
                 state.subUnitLabel = subUnitLabel;
+                state.menuShareCount = menuShareCount;
 
                 const refEl = document.getElementById('p1-unit-label-ref');
                 if (refEl) refEl.textContent = unitLabel;
+
+                const shareFormulaEl = document.getElementById('p1-share-formula-text');
+                if (shareFormulaEl) shareFormulaEl.textContent = `÷ ${menuShareCount} menu`;
 
                 const matTotal = state.materials.reduce((sum, item) => {
                     const qty = Math.max(0, parseFloat(item.qty) || 0);
@@ -1823,24 +1762,55 @@
                     return sum + (qty * cost);
                 }, 0);
 
-                const labTotal = state.labors.reduce((sum, item) => sum + getLaborItemMonthlyCost(item), 0);
+                const rawLabTotal = state.labors.reduce((sum, item) => sum + getLaborItemMonthlyCost(item), 0);
+                const rawOvhTotal = state.overheads.reduce((sum, item) => sum + Math.max(0, parseFloat(item.cost) || 0), 0);
 
-                const ovhTotal = state.overheads.reduce((sum, item) => {
-                    return sum + Math.max(0, parseFloat(item.cost) || 0);
-                }, 0);
+                // Bahagikan kos buruh langsung & kos overhed dengan bilangan menu di kedai
+                const labTotal = rawLabTotal / menuShareCount;
+                const ovhTotal = rawOvhTotal / menuShareCount;
 
                 const grandTotal = matTotal + labTotal + ovhTotal;
                 const unitCost = grandTotal / units;
                 const subUnitCost = unitCost / itemsPerSet;
                 state.calculatedUnitCost = unitCost;
+                state.calculatedMatUnitCost = matTotal / units;
+                state.calculatedOvhTotal = ovhTotal;
 
                 document.getElementById('mat-list-subtotal').textContent = formatRM(matTotal);
-                document.getElementById('lab-list-subtotal').textContent = formatRM(labTotal);
-                document.getElementById('ovh-list-subtotal').textContent = formatRM(ovhTotal);
+                document.getElementById('lab-list-subtotal').textContent = formatRM(rawLabTotal);
+                const ovhSubEl = document.getElementById('ovh-list-subtotal');
+                if (ovhSubEl) ovhSubEl.textContent = formatRM(rawOvhTotal);
+
+                // Papar lencana bahagian menu jika menu > 1
+                const labShareBadge = document.getElementById('lab-share-badge');
+                const ovhShareBadge = document.getElementById('ovh-share-badge');
+                const labNote = document.getElementById('res-lab-share-note');
+                const ovhNote = document.getElementById('res-ovh-share-note');
+
+                if (menuShareCount > 1) {
+                    if (labShareBadge) {
+                        labShareBadge.classList.remove('hidden');
+                        document.getElementById('lab-share-div').textContent = `÷${menuShareCount}`;
+                        document.getElementById('lab-share-subtotal').textContent = formatRM(labTotal);
+                    }
+                    if (ovhShareBadge) {
+                        ovhShareBadge.classList.remove('hidden');
+                        document.getElementById('ovh-share-div').textContent = `÷${menuShareCount}`;
+                        document.getElementById('ovh-share-subtotal').textContent = formatRM(ovhTotal);
+                    }
+                    if (labNote) labNote.textContent = `(÷ ${menuShareCount} menu)`;
+                    if (ovhNote) ovhNote.textContent = `(÷ ${menuShareCount} menu)`;
+                } else {
+                    if (labShareBadge) labShareBadge.classList.add('hidden');
+                    if (ovhShareBadge) ovhShareBadge.classList.add('hidden');
+                    if (labNote) labNote.textContent = '';
+                    if (ovhNote) ovhNote.textContent = '';
+                }
 
                 document.getElementById('res-mat-total').textContent = formatRM(matTotal);
                 document.getElementById('res-lab-total').textContent = formatRM(labTotal);
-                document.getElementById('res-ovh-total').textContent = formatRM(ovhTotal);
+                const resOvhEl = document.getElementById('res-ovh-total');
+                if (resOvhEl) resOvhEl.textContent = formatRM(ovhTotal);
                 document.getElementById('res-total-prod-cost').textContent = formatRM(grandTotal);
                 document.getElementById('res-units-display').textContent = `${units.toLocaleString('en-MY')} ${unitLabel}`;
                 document.getElementById('res-unit-cost').textContent = formatRM(unitCost);
@@ -1868,12 +1838,30 @@
                     const pOvh = Math.max(0, 100 - pMat - pLab);
                     document.getElementById('bar-mat').style.width = `${pMat}%`;
                     document.getElementById('bar-lab').style.width = `${pLab}%`;
-                    document.getElementById('bar-ovh').style.width = `${pOvh}%`;
+                    const barOvh = document.getElementById('bar-ovh');
+                    if (barOvh) barOvh.style.width = `${pOvh}%`;
                 } else {
-                    document.getElementById('bar-mat').style.width = '33%';
+                    document.getElementById('bar-mat').style.width = '34%';
                     document.getElementById('bar-lab').style.width = '33%';
-                    document.getElementById('bar-ovh').style.width = '34%';
+                    const barOvh = document.getElementById('bar-ovh');
+                    if (barOvh) barOvh.style.width = '33%';
                 }
+
+                // Auto-fill Kos Tetap Bulanan (Overhed ÷ menu) & Kos Berubah Seunit (Bahan Mentah seunit) ke TPM & Sasaran Untung
+                const p2Fix = document.getElementById('p2-fixed-cost');
+                const p3Fix = document.getElementById('p3-fixed-cost');
+                const p2Var = document.getElementById('p2-var-cost');
+                const p3Var = document.getElementById('p3-var-cost');
+                const fixStr = ovhTotal > 0 ? ovhTotal.toFixed(2) : '';
+                const varStr = state.calculatedMatUnitCost > 0 ? state.calculatedMatUnitCost.toFixed(2) : '';
+
+                if (p2Fix) p2Fix.value = fixStr;
+                if (p3Fix) p3Fix.value = fixStr;
+                if (p2Var) p2Var.value = varStr;
+                if (p3Var) p3Var.value = varStr;
+
+                calculateTab2();
+                calculateTab3();
             }
 
             // =================================================================
@@ -1904,11 +1892,10 @@
                     unitLabel: state.unitLabel || 'Set',
                     itemsPerSet: state.itemsPerSet || 5,
                     subUnitLabel: state.subUnitLabel || 'ketul',
+                    menuShareCount: state.menuShareCount || 1,
                     materials: JSON.parse(JSON.stringify(state.materials)),
                     labors: JSON.parse(JSON.stringify(state.labors)),
                     overheads: JSON.parse(JSON.stringify(state.overheads)),
-                    fixedCosts: JSON.parse(JSON.stringify(state.fixedCosts)),
-                    varCosts: JSON.parse(JSON.stringify(state.varCosts)),
                     unitCost: state.calculatedUnitCost,
                     fixedCostTotal: state.calculatedFixedCost,
                     varCostTotal: state.calculatedVarCost,
@@ -2025,6 +2012,7 @@
                 if (document.getElementById('p1-unit-label')) document.getElementById('p1-unit-label').value = rec.unitLabel || 'Set';
                 if (document.getElementById('p1-items-per-set')) document.getElementById('p1-items-per-set').value = rec.itemsPerSet || 1;
                 if (document.getElementById('p1-sub-unit-label')) document.getElementById('p1-sub-unit-label').value = rec.subUnitLabel || 'ketul';
+                if (document.getElementById('p1-menu-share-count')) document.getElementById('p1-menu-share-count').value = rec.menuShareCount || 1;
                 state.materials = Array.isArray(rec.materials) && rec.materials.length
                     ? JSON.parse(JSON.stringify(rec.materials))
                     : [{ id: 1, name: '', qty: '1', unit: 'Ktt', cost: '' }];
@@ -2034,13 +2022,14 @@
                 state.overheads = Array.isArray(rec.overheads) && rec.overheads.length
                     ? JSON.parse(JSON.stringify(rec.overheads))
                     : [{ id: 1, name: '', cost: '' }];
-                state.fixedCosts = Array.isArray(rec.fixedCosts) && rec.fixedCosts.length
-                    ? JSON.parse(JSON.stringify(rec.fixedCosts))
-                    : [{ id: 1, name: '', cost: '' }];
-                state.varCosts = Array.isArray(rec.varCosts) && rec.varCosts.length
-                    ? JSON.parse(JSON.stringify(rec.varCosts))
-                    : [{ id: 1, name: '', cost: '' }];
 
+                const loadedFixed = rec.fixedCostTotal > 0 ? rec.fixedCostTotal : '';
+                const loadedVar = rec.varCostTotal > 0 ? rec.varCostTotal : '';
+
+                document.getElementById('p2-fixed-cost').value = loadedFixed;
+                document.getElementById('p3-fixed-cost').value = loadedFixed;
+                document.getElementById('p2-var-cost').value = loadedVar;
+                document.getElementById('p3-var-cost').value = loadedVar;
                 document.getElementById('p2-selling-price').value = rec.sellingPrice > 0 ? rec.sellingPrice : '';
                 document.getElementById('p3-selling-price').value = rec.sellingPrice > 0 ? rec.sellingPrice : '';
                 document.getElementById('p3-target-profit').value = rec.targetProfit > 0 ? rec.targetProfit : '';
@@ -2131,34 +2120,27 @@
 
             function syncSharedInputs(sourceTab) {
                 if (sourceTab === 2) {
+                    document.getElementById('p3-fixed-cost').value = document.getElementById('p2-fixed-cost').value;
                     document.getElementById('p3-selling-price').value = document.getElementById('p2-selling-price').value;
+                    document.getElementById('p3-var-cost').value = document.getElementById('p2-var-cost').value;
                 } else if (sourceTab === 3) {
+                    document.getElementById('p2-fixed-cost').value = document.getElementById('p3-fixed-cost').value;
                     document.getElementById('p2-selling-price').value = document.getElementById('p3-selling-price').value;
+                    document.getElementById('p2-var-cost').value = document.getElementById('p3-var-cost').value;
                 }
                 calculateTab2();
                 calculateTab3();
             }
 
             function calculateTab2() {
-                const fixedCost = state.fixedCosts.reduce((sum, item) => sum + Math.max(0, parseFloat(item.cost) || 0), 0);
+                const fixedCost = Math.max(0, parseFloat(document.getElementById('p2-fixed-cost').value) || 0);
                 state.calculatedFixedCost = fixedCost;
 
-                const fixedSubEl = document.getElementById('fixed-list-subtotal');
-                if (fixedSubEl) fixedSubEl.textContent = formatRM(fixedCost);
-
-                const p3FixedInput = document.getElementById('p3-fixed-cost');
-                if (p3FixedInput) p3FixedInput.value = fixedCost > 0 ? fixedCost.toFixed(2) : '';
-
-                const varCost = state.varCosts.reduce((sum, item) => sum + Math.max(0, parseFloat(item.cost) || 0), 0);
+                const varCost = Math.max(0, parseFloat(document.getElementById('p2-var-cost').value) || 0);
                 state.calculatedVarCost = varCost;
 
-                const varSubEl = document.getElementById('var-list-subtotal');
-                if (varSubEl) varSubEl.textContent = formatRM(varCost);
-
-                const p3VarInput = document.getElementById('p3-var-cost');
-                if (p3VarInput) p3VarInput.value = varCost > 0 ? varCost.toFixed(2) : '';
-
                 const sellingPrice = Math.max(0, parseFloat(document.getElementById('p2-selling-price').value) || 0);
+                const uLabel = state.unitLabel || 'Unit';
 
                 const warningBox = document.getElementById('p2-warning');
                 const cm = sellingPrice - varCost;
@@ -2200,19 +2182,19 @@
                     state.tpmUnits = roundedUnits;
                     state.tpmRM = tpmRM;
 
-                    document.getElementById('res-tpm-units').textContent = `${roundedUnits.toLocaleString('en-MY')} Unit`;
-                    document.getElementById('res-tpm-exact').textContent = `Tepat: ${exactUnits.toFixed(2)} unit (dibundarkan ke atas)`;
+                    document.getElementById('res-tpm-units').textContent = `${roundedUnits.toLocaleString('en-MY')} ${uLabel}`;
+                    document.getElementById('res-tpm-exact').textContent = `Tepat: ${exactUnits.toFixed(2)} ${uLabel.toLowerCase()} (dibundarkan ke atas)`;
                     document.getElementById('res-tpm-rm').textContent = formatRM(tpmRM);
 
-                    const prodTitle = state.productName ? `<strong>${state.productName}</strong>` : 'produk anda';
+                    const prodTitle = state.productName ? `<strong>${escapeHtml(state.productName)}</strong>` : 'produk anda';
                     document.getElementById('p2-story-box').innerHTML = `
-                        🎯 Anda perlu menjual sekurang-kurangnya <strong>${roundedUnits.toLocaleString('en-MY')} unit</strong> ${prodTitle} (bersamaan jualan <strong>${formatRM(tpmRM)}</strong>) untuk pulang modal. Jualan unit ke-${(roundedUnits + 1).toLocaleString('en-MY')} dan seterusnya adalah <strong>untung bersih</strong> anda!
+                        🎯 Anda perlu menjual sekurang-kurangnya <strong>${roundedUnits.toLocaleString('en-MY')} ${escapeHtml(uLabel)}</strong> ${prodTitle} (bersamaan jualan <strong>${formatRM(tpmRM)}</strong>) untuk pulang modal. Jualan ke-${(roundedUnits + 1).toLocaleString('en-MY')} dan seterusnya adalah <strong>untung bersih</strong> anda!
                     `;
                 } else {
                     state.tpmUnits = 0;
                     state.tpmRM = 0;
-                    document.getElementById('res-tpm-units').textContent = '0 Unit';
-                    document.getElementById('res-tpm-exact').textContent = 'Tepat: 0.00 unit';
+                    document.getElementById('res-tpm-units').textContent = `0 ${uLabel}`;
+                    document.getElementById('res-tpm-exact').textContent = `Tepat: 0.00 ${uLabel.toLowerCase()}`;
                     document.getElementById('res-tpm-rm').textContent = 'RM 0.00';
                     document.getElementById('p2-story-box').innerHTML = `Masukkan <strong>Kos Tetap</strong>, <strong>Harga Jualan</strong> dan <strong>Kos Berubah</strong> untuk melihat titik pulang modal anda! ✨`;
                 }
@@ -2223,6 +2205,7 @@
                 const fixedCost = state.calculatedFixedCost;
                 const sellingPrice = Math.max(0, parseFloat(document.getElementById('p3-selling-price').value) || 0);
                 const varCost = state.calculatedVarCost;
+                const uLabel = state.unitLabel || 'Unit';
 
                 const warningBox = document.getElementById('p3-warning');
                 const cm = sellingPrice - varCost;
@@ -2251,12 +2234,12 @@
                     state.targetUnits = roundedUnits;
                     state.targetRM = targetRM;
 
-                    document.getElementById('res-target-units').textContent = `${roundedUnits.toLocaleString('en-MY')} Unit`;
-                    document.getElementById('res-target-exact').textContent = `Tepat: ${exactUnits.toFixed(2)} unit (dibundarkan ke atas)`;
+                    document.getElementById('res-target-units').textContent = `${roundedUnits.toLocaleString('en-MY')} ${uLabel}`;
+                    document.getElementById('res-target-exact').textContent = `Tepat: ${exactUnits.toFixed(2)} ${uLabel.toLowerCase()} (dibundarkan ke atas)`;
                     document.getElementById('res-target-rm').textContent = formatRM(targetRM);
 
                     document.getElementById('p3-total-rev-badge').textContent = `Jumlah: ${formatRM(targetRM)}`;
-                    document.getElementById('p3-leg-units').textContent = roundedUnits.toLocaleString('en-MY');
+                    document.getElementById('p3-leg-units').textContent = `${roundedUnits.toLocaleString('en-MY')} ${uLabel.toLowerCase()}`;
                     document.getElementById('p3-leg-var').textContent = formatRM(totalVarCost);
                     document.getElementById('p3-leg-fix').textContent = formatRM(fixedCost);
                     document.getElementById('p3-leg-prof').textContent = formatRM(actualProfit);
@@ -2272,18 +2255,18 @@
                     }
 
                     const dailyUnits = Math.ceil(roundedUnits / 30);
-                    const prodTitle = state.productName ? `<strong>${state.productName}</strong>` : 'produk';
+                    const prodTitle = state.productName ? `<strong>${escapeHtml(state.productName)}</strong>` : 'produk';
                     document.getElementById('p3-motivation-box').innerHTML = `
-                        🌟 <strong>Hebat!</strong> Untuk raih untung bersih <strong>${formatRM(targetProfit)}</strong>, sasaran anda ialah <strong>${roundedUnits.toLocaleString('en-MY')} unit</strong> ${prodTitle}. Jika dibahagi 30 hari, anda cuma perlu jual sekitar <strong>${dailyUnits} unit sehari</strong> sahaja!
+                        🌟 <strong>Hebat!</strong> Untuk raih untung bersih <strong>${formatRM(targetProfit)}</strong>, sasaran anda ialah <strong>${roundedUnits.toLocaleString('en-MY')} ${escapeHtml(uLabel)}</strong> ${prodTitle}. Jika dibahagi 30 hari, anda cuma perlu jual sekitar <strong>${dailyUnits} ${escapeHtml(uLabel.toLowerCase())} sehari</strong> sahaja!
                     `;
                 } else {
                     state.targetUnits = 0;
                     state.targetRM = 0;
-                    document.getElementById('res-target-units').textContent = '0 Unit';
-                    document.getElementById('res-target-exact').textContent = 'Tepat: 0.00 unit';
+                    document.getElementById('res-target-units').textContent = `0 ${uLabel}`;
+                    document.getElementById('res-target-exact').textContent = `Tepat: 0.00 ${uLabel.toLowerCase()}`;
                     document.getElementById('res-target-rm').textContent = 'RM 0.00';
                     document.getElementById('p3-total-rev-badge').textContent = 'Jumlah: RM 0.00';
-                    document.getElementById('p3-leg-units').textContent = '0';
+                    document.getElementById('p3-leg-units').textContent = `0 ${uLabel.toLowerCase()}`;
                     document.getElementById('p3-leg-var').textContent = 'RM 0.00';
                     document.getElementById('p3-leg-fix').textContent = 'RM 0.00';
                     document.getElementById('p3-leg-prof').textContent = 'RM 0.00';
@@ -2307,6 +2290,8 @@
             function resetTab(tabNum) {
                 if (tabNum === 1) {
                     document.getElementById('p1-units').value = 10;
+                    const shareInput = document.getElementById('p1-menu-share-count');
+                    if (shareInput) shareInput.value = 1;
                     state.materials = [{ id: 1, name: '', qty: '1', unit: 'Ktt', cost: '' }, { id: 2, name: '', qty: '1', unit: 'Ktt', cost: '' }];
                     state.labors = [{ id: 1, name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' }];
                     state.overheads = [{ id: 1, name: '', cost: '' }];
@@ -2314,13 +2299,11 @@
                     calculateTab1();
                     showToast('Senarai kos produk telah dikosongkan.', '🔄', 'biru');
                 } else if (tabNum === 2) {
-                    state.fixedCosts = [{ id: 1, name: '', cost: '' }];
-                    state.varCosts = [{ id: 1, name: '', cost: '' }];
-                    renderFixedCostRows();
-                    renderVarCostRows();
+                    document.getElementById('p2-fixed-cost').value = '';
                     document.getElementById('p2-selling-price').value = '';
+                    document.getElementById('p2-var-cost').value = '';
                     syncSharedInputs(2);
-                    showToast('Senarai kos tetap, kos berubah & borang TPM telah dikosongkan.', '🔄', 'coklat');
+                    showToast('Borang TPM telah dikosongkan.', '🔄', 'coklat');
                 } else if (tabNum === 3) {
                     document.getElementById('p3-target-profit').value = '';
                     calculateTab3();
@@ -2371,6 +2354,7 @@ Dikira menggunakan sistem iKIRA3 🧮`;
             // SAMBUNGKAN SEMUA EVENT LISTENER APABILA DOM SEDIA
             // =================================================================
             document.addEventListener('DOMContentLoaded', () => {
+                loadStoredData();
                 renderProductDropdown();
                 renderAllItemLists();
                 calculateTab1();
@@ -2439,15 +2423,11 @@ Dikira menggunakan sistem iKIRA3 🧮`;
                     state.productName = e.target.value;
                     syncProductNameUI(e.target.value);
                 });
-                document.getElementById('p1-units').addEventListener('input', calculateTab1);
-                document.getElementById('p1-unit-label').addEventListener('input', calculateTab1);
-                document.getElementById('p1-items-per-set').addEventListener('input', calculateTab1);
-                document.getElementById('p1-sub-unit-label').addEventListener('input', calculateTab1);
 
                 document.getElementById('btn-open-add-menu').addEventListener('click', () => {
                     document.getElementById('new-menu-name').value = '';
                     document.getElementById('modal-add-menu').classList.remove('hidden');
-                    setTimeout(() => document.getElementById('new-menu-name').focus(), 80);
+                    setTimeout(() => document.getElementById('new-menu-name').focus(), 50);
                 });
                 document.getElementById('btn-close-add-menu').addEventListener('click', () => {
                     document.getElementById('modal-add-menu').classList.add('hidden');
@@ -2455,98 +2435,184 @@ Dikira menggunakan sistem iKIRA3 🧮`;
                 document.getElementById('btn-cancel-add-menu').addEventListener('click', () => {
                     document.getElementById('modal-add-menu').classList.add('hidden');
                 });
+                document.getElementById('new-menu-name').addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        saveNewMenu();
+                    }
+                });
                 document.getElementById('btn-save-new-menu').addEventListener('click', saveNewMenu);
                 document.getElementById('btn-delete-menu').addEventListener('click', deleteCurrentMenu);
 
-                // 7. Butang Tambah Item Kos
+                // 7. Input Kuantiti & Tambah Baris Bahan / Buruh
+                ['p1-units', 'p1-unit-label', 'p1-items-per-set', 'p1-sub-unit-label', 'p1-menu-share-count'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.addEventListener('input', calculateTab1);
+                });
+
+                const btnSyncMenuCount = document.getElementById('btn-sync-menu-count');
+                if (btnSyncMenuCount) {
+                    btnSyncMenuCount.addEventListener('click', () => {
+                        const totalMenus = Math.max(1, state.menus.length);
+                        const shareInput = document.getElementById('p1-menu-share-count');
+                        if (shareInput) {
+                            shareInput.value = totalMenus;
+                            calculateTab1();
+                            showToast(`Kos Buruh & Overhed dibahagikan dengan ${totalMenus} menu berdaftar!`, '🍽️', 'biru');
+                        }
+                    });
+                }
+
                 document.getElementById('btn-add-mat').addEventListener('click', () => {
-                    state.materials.push({ id: Date.now(), name: '', qty: '1', unit: 'Ktt', cost: '' });
+                    state.materials.push({ id: Date.now() + Math.random(), name: '', qty: '1', unit: 'Ktt', cost: '' });
                     renderMaterialRows();
+                    calculateTab1();
                 });
+
                 document.getElementById('btn-add-lab').addEventListener('click', () => {
-                    state.labors.push({ id: Date.now(), name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' });
+                    state.labors.push({ id: Date.now() + Math.random(), name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' });
                     renderLaborRows();
-                });
-                document.getElementById('btn-add-ovh').addEventListener('click', () => {
-                    state.overheads.push({ id: Date.now(), name: '', cost: '' });
-                    renderOverheadRows();
-                });
-                document.getElementById('btn-add-fixed').addEventListener('click', () => {
-                    state.fixedCosts.push({ id: Date.now(), name: '', cost: '' });
-                    renderFixedCostRows();
-                });
-                document.getElementById('btn-add-var').addEventListener('click', () => {
-                    state.varCosts.push({ id: Date.now(), name: '', cost: '' });
-                    renderVarCostRows();
+                    calculateTab1();
                 });
 
-                // 8. Pautan Kos Seunit ke Tab 2 & 3
-                function applyUnitCostToVarList() {
-                    const val = state.calculatedUnitCost.toFixed(2);
-                    const label = `Kos Produk Seunit (${state.productName || 'Produk'})`;
-                    const existingIdx = state.varCosts.findIndex(item =>
-                        (item.name || '').toLowerCase().includes('kos produk seunit')
-                    );
+                const btnAddOvh = document.getElementById('btn-add-ovh');
+                if (btnAddOvh) {
+                    btnAddOvh.addEventListener('click', () => {
+                        state.overheads.push({ id: Date.now() + Math.random(), name: '', cost: '' });
+                        renderOverheadRows();
+                        calculateTab1();
+                    });
+                }
 
-                    if (existingIdx !== -1) {
-                        state.varCosts[existingIdx].name = label;
-                        state.varCosts[existingIdx].cost = val;
-                    } else if (
-                        state.varCosts.length === 1 &&
-                        !(state.varCosts[0].name || '').trim() &&
-                        !(state.varCosts[0].cost || '').trim()
-                    ) {
-                        state.varCosts[0] = { id: Date.now(), name: label, cost: val };
-                    } else {
-                        state.varCosts.unshift({ id: Date.now(), name: label, cost: val });
+                // 8. Pautan Kos Bahan Mentah & Kos Overhed -> TPM & Sasaran Untung
+                function applyCostsToNextSteps() {
+                    if (state.calculatedMatUnitCost > 0) {
+                        const varVal = state.calculatedMatUnitCost.toFixed(2);
+                        document.getElementById('p2-var-cost').value = varVal;
+                        document.getElementById('p3-var-cost').value = varVal;
                     }
-                    renderVarCostRows();
+                    if (state.calculatedOvhTotal > 0) {
+                        const fixVal = state.calculatedOvhTotal.toFixed(2);
+                        document.getElementById('p2-fixed-cost').value = fixVal;
+                        document.getElementById('p3-fixed-cost').value = fixVal;
+                    }
                     calculateTab2();
                     calculateTab3();
                 }
 
-                document.getElementById('btn-apply-to-next').addEventListener('click', () => {
+                function applyOvhOnlyToFixedCost() {
                     calculateTab1();
-                    if (state.calculatedUnitCost <= 0) {
-                        showToast('Sila masukkan item kos bahan/buruh/overhed dahulu ya!', '🤔', 'krim');
+                    if (state.calculatedOvhTotal <= 0) {
+                        showToast('Tiada kos overhed di Langkah 1 lagi. Sila isi senarai overhed dahulu.', '⚡', 'krim');
                         return;
                     }
-                    applyUnitCostToVarList();
-                    showToast(`Kos Seunit (${formatRM(state.calculatedUnitCost)}) dimasukkan ke senarai Kos Berubah!`, '✨', 'biru');
+                    const fixVal = state.calculatedOvhTotal.toFixed(2);
+                    document.getElementById('p2-fixed-cost').value = fixVal;
+                    document.getElementById('p3-fixed-cost').value = fixVal;
+                    calculateTab2();
+                    calculateTab3();
+                    showToast(`Kos Overhed (${formatRM(state.calculatedOvhTotal)}) berjaya dimasukkan sebagai Kos Tetap!`, '⚡', 'biru');
+                }
+
+                document.getElementById('btn-apply-to-next').addEventListener('click', () => {
+                    calculateTab1();
+                    if (state.calculatedMatUnitCost <= 0 && state.calculatedOvhTotal <= 0) {
+                        showToast('Sila masukkan senarai bahan mentah atau kos overhed dahulu ya!', '🤔', 'krim');
+                        return;
+                    }
+                    applyCostsToNextSteps();
+                    showToast('Kos Overhed & Bahan Mentah dipindahkan ke TPM & Untung!', '✨', 'biru');
                     switchTab(2);
                 });
 
                 document.getElementById('btn-pull-tab1').addEventListener('click', () => {
-                    if (state.calculatedUnitCost <= 0) {
-                        showToast('Tiada kiraan di Langkah 1 lagi. Sila isi senarai kos dahulu.', '🧁', 'krim');
+                    calculateTab1();
+                    if (state.calculatedMatUnitCost <= 0) {
+                        showToast('Tiada kos bahan mentah di Langkah 1 lagi. Sila isi senarai bahan dahulu.', '🥣', 'krim');
                         return;
                     }
-                    applyUnitCostToVarList();
-                    showToast(`Kos Seunit (${formatRM(state.calculatedUnitCost)}) berjaya ditambah ke senarai!`, '✨', 'biru');
+                    const varVal = state.calculatedMatUnitCost.toFixed(2);
+                    document.getElementById('p2-var-cost').value = varVal;
+                    document.getElementById('p3-var-cost').value = varVal;
+                    calculateTab2();
+                    calculateTab3();
+                    showToast(`Kos Bahan Mentah Seunit (${formatRM(state.calculatedMatUnitCost)}) berjaya dimasukkan!`, '✨', 'biru');
                 });
+
+                const btnPullOvhP2 = document.getElementById('btn-pull-ovh-p2');
+                if (btnPullOvhP2) btnPullOvhP2.addEventListener('click', applyOvhOnlyToFixedCost);
+
+                const btnPullOvhP3 = document.getElementById('btn-pull-ovh-p3');
+                if (btnPullOvhP3) btnPullOvhP3.addEventListener('click', applyOvhOnlyToFixedCost);
 
                 const btnPullTab1P3 = document.getElementById('btn-pull-tab1-p3');
                 if (btnPullTab1P3) {
                     btnPullTab1P3.addEventListener('click', () => {
                         calculateTab1();
-                        if (state.calculatedUnitCost <= 0) {
-                            showToast('Tiada kiraan di Langkah 1 lagi. Sila isi senarai kos dahulu.', '🧁', 'krim');
+                        if (state.calculatedMatUnitCost <= 0) {
+                            showToast('Tiada kos bahan mentah di Langkah 1 lagi. Sila isi senarai bahan dahulu.', '🥣', 'krim');
                             return;
                         }
-                        applyUnitCostToVarList();
-                        showToast(`Kos Seunit (${formatRM(state.calculatedUnitCost)}) berjaya dimasukkan!`, '✨', 'biru');
+                        const varVal = state.calculatedMatUnitCost.toFixed(2);
+                        document.getElementById('p2-var-cost').value = varVal;
+                        document.getElementById('p3-var-cost').value = varVal;
+                        calculateTab2();
+                        calculateTab3();
+                        showToast(`Kos Bahan Mentah Seunit (${formatRM(state.calculatedMatUnitCost)}) berjaya dimasukkan!`, '✨', 'biru');
                     });
                 }
 
                 // 9. Input Tab 2 & Tab 3
+                document.getElementById('p2-fixed-cost').addEventListener('input', () => syncSharedInputs(2));
                 document.getElementById('p2-selling-price').addEventListener('input', () => syncSharedInputs(2));
+                document.getElementById('p2-var-cost').addEventListener('input', () => syncSharedInputs(2));
+                document.getElementById('p3-fixed-cost').addEventListener('input', () => syncSharedInputs(3));
                 document.getElementById('p3-selling-price').addEventListener('input', () => syncSharedInputs(3));
-                document.getElementById('btn-goto-fixed-list').addEventListener('click', () => switchTab(2));
-                document.getElementById('btn-goto-var-list').addEventListener('click', () => switchTab(2));
+                document.getElementById('p3-var-cost').addEventListener('input', () => syncSharedInputs(3));
                 document.getElementById('p3-target-profit').addEventListener('input', calculateTab3);
                 document.getElementById('p3-target-profit').addEventListener('change', calculateTab3);
 
                 // 10. Reset & Salin Ringkasan
+                const btnFillSample = document.getElementById('btn-fill-sample-1');
+                if (btnFillSample) {
+                    btnFillSample.addEventListener('click', () => {
+                        state.productName = 'Set Ayam Goreng Rangup (5 Ketul)';
+                        if (!state.menus.some(m => m.name === state.productName)) {
+                            state.menus.push({ id: 'sample-1', name: state.productName, category: 'Makanan & Minuman ☕' });
+                            persistMenus();
+                        }
+                        renderProductDropdown();
+                        document.getElementById('p1-units').value = 300;
+                        document.getElementById('p1-unit-label').value = 'Set';
+                        document.getElementById('p1-items-per-set').value = 5;
+                        document.getElementById('p1-sub-unit-label').value = 'ketul';
+                        const shareInput = document.getElementById('p1-menu-share-count');
+                        if (shareInput) shareInput.value = 4;
+                        state.materials = [
+                            { id: 101, name: 'Ayam Potong Segar', qty: '150', unit: 'ekor', cost: '14.50' },
+                            { id: 102, name: 'Tepung Goreng & Rempah', qty: '25', unit: 'kg', cost: '6.80' },
+                            { id: 103, name: 'Minyak Masak & Sos', qty: '15', unit: 'botol', cost: '13.00' }
+                        ];
+                        state.labors = [
+                            { id: 201, name: 'Tukang Goreng & Bungkus', mode: 'direct', cost: '1500', hours: '', rate: '', days: '26' }
+                        ];
+                        state.overheads = [
+                            { id: 301, name: 'Sewa Tapak / Kedai', cost: '800' },
+                            { id: 302, name: 'Bil Elektrik, Air & Gas', cost: '250' },
+                            { id: 303, name: 'Kotak & Pembungkusan Set', cost: '150' }
+                        ];
+                        renderAllItemLists();
+                        calculateTab1();
+                        document.getElementById('p2-fixed-cost').value = state.calculatedOvhTotal.toFixed(2);
+                        document.getElementById('p2-selling-price').value = '16.00';
+                        document.getElementById('p2-var-cost').value = state.calculatedMatUnitCost.toFixed(2);
+                        syncSharedInputs(2);
+                        document.getElementById('p3-target-profit').value = '2500';
+                        calculateTab3();
+                        showToast('Contoh kiraan Set Ayam Goreng dimuatkan!', '✨', 'biru');
+                    });
+                }
+
                 document.getElementById('btn-reset-1').addEventListener('click', () => resetTab(1));
                 document.getElementById('btn-reset-2').addEventListener('click', () => resetTab(2));
                 document.getElementById('btn-reset-3').addEventListener('click', () => resetTab(3));
