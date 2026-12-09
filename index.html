@@ -201,13 +201,31 @@
                         Selamat Datang! 👋
                     </h2>
                     <p class="text-xs sm:text-sm text-coklat-600 mt-1">
-                        Log masuk untuk membuka dashboard kiraan dan rekod perniagaan anda.
+                        Log masuk atau daftar akaun awan untuk menyimpan menu dan rekod perniagaan anda.
                     </p>
                 </div>
 
-                <!-- Borang Log Masuk -->
+                <!-- Tab Mod Log Masuk / Daftar Akaun Baharu -->
+                <div class="grid grid-cols-2 gap-2 p-1.5 bg-coklat-100 rounded-2xl border border-coklat-200 mb-4">
+                    <button type="button" id="auth-tab-login"
+                        class="py-2 px-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-biru-600 text-white shadow-sm transition cursor-pointer">
+                        🔐 Log Masuk
+                    </button>
+                    <button type="button" id="auth-tab-register"
+                        class="py-2 px-3 rounded-xl font-display font-bold text-xs sm:text-sm text-coklat-800 hover:bg-white/60 transition cursor-pointer">
+                        ✨ Daftar Akaun Baharu
+                    </button>
+                </div>
+
+                <!-- Mesej Ralat / Status Firebase Auth -->
+                <div id="auth-error-box" class="hidden mb-3.5 bg-coklat-100 border-2 border-coklat-400 rounded-2xl p-3 text-xs font-bold text-coklat-900 flex items-start gap-2">
+                    <span class="text-base shrink-0">⚠️</span>
+                    <span id="auth-error-text" class="flex-1"></span>
+                </div>
+
+                <!-- Borang Log Masuk / Daftar -->
                 <form id="login-form" class="space-y-4">
-                    <div>
+                    <div id="business-name-field" class="hidden">
                         <label for="login-business-name" class="block text-xs font-bold text-coklat-800 mb-1.5">
                             Nama Anda / Nama Perniagaan
                         </label>
@@ -224,28 +242,33 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
                             <label for="login-email" class="block text-xs font-bold text-coklat-800 mb-1.5">
-                                Emel / ID Pengguna
+                                Alamat Emel
                             </label>
                             <div class="relative">
                                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-biru-600">
                                     <i class="fa-solid fa-envelope text-sm"></i>
                                 </span>
-                                <input type="text" id="login-email"
+                                <input type="email" id="login-email" required
                                     placeholder="cth: aisyah@bisnes.my"
                                     class="cute-input w-full rounded-2xl border-2 border-biru-200 bg-biru-50/40 pl-10 pr-4 py-3 text-sm font-semibold text-coklat-900">
                             </div>
                         </div>
 
                         <div>
-                            <label for="login-password" class="block text-xs font-bold text-coklat-800 mb-1.5">
-                                Kata Laluan
-                            </label>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="login-password" class="block text-xs font-bold text-coklat-800">
+                                    Kata Laluan
+                                </label>
+                                <button type="button" id="btn-forgot-password" class="text-[11px] font-bold text-biru-700 hover:underline cursor-pointer">
+                                    Lupa kata laluan?
+                                </button>
+                            </div>
                             <div class="relative">
                                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-coklat-600">
                                     <i class="fa-solid fa-lock text-sm"></i>
                                 </span>
-                                <input type="password" id="login-password"
-                                    placeholder="••••••••"
+                                <input type="password" id="login-password" required minlength="6"
+                                    placeholder="Min. 6 aksara"
                                     class="cute-input w-full rounded-2xl border-2 border-coklat-200 bg-coklat-50/50 pl-10 pr-4 py-3 text-sm font-semibold text-coklat-900">
                             </div>
                         </div>
@@ -253,21 +276,14 @@
 
                     <button type="submit" id="btn-submit-login"
                         class="btn-cute btn-biru w-full py-3.5 px-5 rounded-2xl font-display font-bold text-base flex items-center justify-center gap-2 mt-2 cursor-pointer">
-                        <span>Log Masuk ke Dashboard</span>
+                        <span id="btn-submit-login-text">Log Masuk ke Dashboard</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
-
-                    <!-- Butang Sambung Sesi Terdahulu (Dipaparkan jika ada sesi lama) -->
-                    <div id="resume-session-wrapper" class="hidden pt-1">
-                        <button type="button" id="btn-resume-session"
-                            class="btn-cute btn-krim w-full py-2.5 px-4 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
-                            <span>⚡ Teruskan Sesi Sebelum Ini (<span id="resume-biz-name">Usahawan</span>)</span>
-                        </button>
-                    </div>
                 </form>
 
-                <p class="text-[11px] text-coklat-500 text-center mt-5">
-                    Semua menu produk dan rekod kiraan disimpan terus dalam pelayar peranti ini.
+                <p class="text-[11px] text-coklat-500 text-center mt-5 flex items-center justify-center gap-1.5">
+                    <span>☁️</span>
+                    <span>Disambungkan ke pangkalan data awan selamat — akses rekod anda dari mana-mana peranti.</span>
                 </p>
             </div>
         </div>
@@ -444,7 +460,7 @@
                         <div class="flex items-center gap-1.5">
                             <span id="user-display-name" class="font-display font-bold text-sm text-coklat-900">Usahawan iKIRA3</span>
                             <span id="auth-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-biru-100 text-biru-800 border border-biru-300">
-                                Sesi Aktif
+                                ☁️ Cloud Aktif
                             </span>
                         </div>
                         <p id="user-sub-info" class="text-[11px] text-coklat-600 truncate max-w-[220px] sm:max-w-xs">
@@ -1246,1286 +1262,1523 @@
     </div> <!-- Tamat #dashboard-screen -->
 
     <!-- =================================================================== -->
-    <!-- SKRIP JAVASCRIPT TULEN (100% PANTAS & TANPA SEKATAN LUARAN)         -->
+    <!-- SKRIP INTEGRASI FIREBASE AUTH & CLOUD FIRESTORE (iKIRA3)            -->
     <!-- =================================================================== -->
-    <script>
-        (function () {
-            'use strict';
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            updateProfile,
+            sendPasswordResetEmail,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            deleteDoc,
+            collection,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-            const PROFILE_STORAGE_KEY = 'ikira3_bluebrown_profile_v1';
-            const RECORDS_STORAGE_KEY = 'ikira3_bluebrown_records_v1';
-            const MENUS_STORAGE_KEY = 'ikira3_bluebrown_menus_v1';
+        const firebaseConfig = {
+            apiKey: "AIzaSyDYFwLRBRJR1pf-jp5tKKjrriteiwApsLA",
+            authDomain: "ikira3.firebaseapp.com",
+            projectId: "ikira3",
+            storageBucket: "ikira3.firebasestorage.app",
+            messagingSenderId: "966563180900",
+            appId: "1:966563180900:web:f4b624fa8d79620b7b4a71",
+            measurementId: "G-NB8S5ZKY7Z"
+        };
 
-            const DEFAULT_MENUS = [
-                { id: 'def-1', name: 'Produk / Servis Utama', category: '' }
-            ];
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
-            const state = {
-                activeTab: 1,
-                activeProfile: null,
-                productName: 'Produk / Servis Utama',
-                unitLabel: 'Set',
-                itemsPerSet: 5,
-                subUnitLabel: 'ketul',
-                menuShareCount: 1,
-                menus: [...DEFAULT_MENUS],
-                savedRecords: [],
-                materials: [
-                    { id: 1, name: '', qty: '1', unit: 'Ktt', cost: '' },
-                    { id: 2, name: '', qty: '1', unit: 'Ktt', cost: '' }
-                ],
-                labors: [
-                    { id: 1, name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' }
-                ],
-                overheads: [
-                    { id: 1, name: '', cost: '' }
-                ],
-                calculatedUnitCost: 0,
-                calculatedMatUnitCost: 0,
-                calculatedOvhTotal: 0,
-                calculatedFixedCost: 0,
-                calculatedVarCost: 0,
-                tpmUnits: 0,
-                tpmRM: 0,
-                targetUnits: 0,
-                targetRM: 0,
-                pendingDeleteId: null,
-                editingRecordId: null,
-                editingFullRecordId: null
-            };
+        const DEFAULT_MENUS = [
+            { id: 'def-1', name: 'Produk / Servis Utama', category: '' }
+        ];
 
-            // =================================================================
-            // FUNGSI UTILITI, NOTIFIKASI, NAVIGASI & PENGURUSAN MENU
-            // =================================================================
-            function formatRM(val) {
-                const num = Number(val);
-                if (!isFinite(num)) return 'RM 0.00';
-                return 'RM ' + num.toLocaleString('en-MY', {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
+        const state = {
+            activeTab: 1,
+            authMode: 'login', // 'login' atau 'register'
+            currentUser: null,
+            unsubscribeMenus: null,
+            unsubscribeRecords: null,
+            productName: 'Produk / Servis Utama',
+            unitLabel: 'Set',
+            itemsPerSet: 5,
+            subUnitLabel: 'ketul',
+            menuShareCount: 1,
+            menus: [...DEFAULT_MENUS],
+            savedRecords: [],
+            materials: [
+                { id: 1, name: '', qty: '1', unit: 'Ktt', cost: '' },
+                { id: 2, name: '', qty: '1', unit: 'Ktt', cost: '' }
+            ],
+            labors: [
+                { id: 1, name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' }
+            ],
+            overheads: [
+                { id: 1, name: '', cost: '' }
+            ],
+            calculatedUnitCost: 0,
+            calculatedMatUnitCost: 0,
+            calculatedOvhTotal: 0,
+            calculatedFixedCost: 0,
+            calculatedVarCost: 0,
+            tpmUnits: 0,
+            tpmRM: 0,
+            targetUnits: 0,
+            targetRM: 0,
+            pendingDeleteId: null,
+            editingRecordId: null,
+            editingFullRecordId: null
+        };
+
+        // =================================================================
+        // FUNGSI UTILITI, NOTIFIKASI, NAVIGASI & CLOUD FIRESTORE
+        // =================================================================
+        function formatRM(val) {
+            const num = Number(val);
+            if (!isFinite(num)) return 'RM 0.00';
+            return 'RM ' + num.toLocaleString('en-MY', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showToast(message, icon = '✨', theme = 'biru') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const isCoklat = theme === 'coklat' || theme === 'krim';
+            toast.className = `pointer-events-auto rounded-2xl px-4 py-3 shadow-lg border-2 flex items-center gap-2.5 text-xs sm:text-sm font-bold tab-animate ${
+                isCoklat
+                    ? 'bg-coklat-50 border-coklat-400 text-coklat-900'
+                    : 'bg-biru-50 border-biru-400 text-biru-900'
+            }`;
+            toast.innerHTML = `<span class="text-base shrink-0">${icon}</span><span class="flex-1">${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 3000);
+        }
+
+        function showAuthError(msg) {
+            const box = document.getElementById('auth-error-box');
+            const text = document.getElementById('auth-error-text');
+            if (!box || !text) return;
+            if (!msg) {
+                box.classList.add('hidden');
+                text.textContent = '';
+            } else {
+                text.textContent = msg;
+                box.classList.remove('hidden');
+            }
+        }
+
+        function translateFirebaseError(code) {
+            switch (code) {
+                case 'auth/invalid-email':
+                    return 'Format alamat emel tidak sah. Sila semak semula.';
+                case 'auth/user-not-found':
+                case 'auth/wrong-password':
+                case 'auth/invalid-credential':
+                    return 'Emel atau kata laluan tidak tepat. Jika pengguna baharu, klik "Daftar Akaun Baharu".';
+                case 'auth/email-already-in-use':
+                    return 'Emel ini sudah didaftarkan. Sila klik tab "Log Masuk".';
+                case 'auth/weak-password':
+                    return 'Kata laluan terlalu lemah. Gunakan sekurang-kurangnya 6 aksara.';
+                case 'auth/too-many-requests':
+                    return 'Terlalu banyak cubaan log masuk. Sila tunggu sebentar dan cuba lagi.';
+                case 'auth/unauthorized-domain':
+                    return 'Domain laman web ini belum didaftarkan di Firebase Authentication > Settings > Authorized domains.';
+                case 'auth/network-request-failed':
+                    return 'Tiada sambungan internet. Sila semak rangkaian anda.';
+                default:
+                    return 'Ralat pengesahan (' + code + '). Sila cuba sebentar lagi.';
+            }
+        }
+
+        function updateSavedCountBadge() {
+            const badge = document.getElementById('saved-count-badge');
+            if (badge) badge.textContent = String(state.savedRecords.length);
+        }
+
+        function syncUserDataListeners(user) {
+            if (state.unsubscribeMenus) {
+                state.unsubscribeMenus();
+                state.unsubscribeMenus = null;
+            }
+            if (state.unsubscribeRecords) {
+                state.unsubscribeRecords();
+                state.unsubscribeRecords = null;
+            }
+            if (!user) return;
+
+            const uid = user.uid;
+
+            // 1. Dengar perubahan Senarai Menu di Cloud Firestore (/users/{uid}/menus)
+            const menusCol = collection(db, 'users', uid, 'menus');
+            state.unsubscribeMenus = onSnapshot(menusCol, (snapshot) => {
+                const loadedMenus = [];
+                snapshot.forEach((docSnap) => {
+                    loadedMenus.push({ id: docSnap.id, ...docSnap.data() });
                 });
-            }
-
-            function showToast(message, icon = '✨', theme = 'biru') {
-                const container = document.getElementById('toast-container');
-                if (!container) return;
-
-                const toast = document.createElement('div');
-                const isCoklat = theme === 'coklat' || theme === 'krim';
-                toast.className = `pointer-events-auto rounded-2xl px-4 py-3 shadow-lg border-2 flex items-center gap-2.5 text-xs sm:text-sm font-bold tab-animate ${
-                    isCoklat
-                        ? 'bg-coklat-50 border-coklat-400 text-coklat-900'
-                        : 'bg-biru-50 border-biru-400 text-biru-900'
-                }`;
-                toast.innerHTML = `<span class="text-base shrink-0">${icon}</span><span class="flex-1">${escapeHtml(message)}</span>`;
-                container.appendChild(toast);
-
-                setTimeout(() => {
-                    toast.style.opacity = '0';
-                    toast.style.transition = 'opacity 0.25s ease';
-                    setTimeout(() => toast.remove(), 260);
-                }, 2800);
-            }
-
-            function updateSavedCountBadge() {
-                const badge = document.getElementById('saved-count-badge');
-                if (badge) badge.textContent = String(state.savedRecords.length);
-            }
-
-            function persistMenus() {
-                try {
-                    localStorage.setItem(MENUS_STORAGE_KEY, JSON.stringify(state.menus));
-                } catch (e) {}
-            }
-
-            function persistRecords() {
-                try {
-                    localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(state.savedRecords));
-                } catch (e) {}
-                updateSavedCountBadge();
-            }
-
-            function loadStoredData() {
-                try {
-                    const storedMenus = JSON.parse(localStorage.getItem(MENUS_STORAGE_KEY) || 'null');
-                    if (Array.isArray(storedMenus) && storedMenus.length > 0) {
-                        state.menus = storedMenus;
-                    }
-                    const storedRecords = JSON.parse(localStorage.getItem(RECORDS_STORAGE_KEY) || 'null');
-                    if (Array.isArray(storedRecords)) {
-                        state.savedRecords = storedRecords;
-                    }
-                } catch (e) {}
-                updateSavedCountBadge();
-            }
-
-            function syncProductNameUI(name) {
-                const cleanName = name || 'Produk / Servis Utama';
-                const headerName = document.getElementById('header-product-name');
-                const resLabel = document.getElementById('res-product-label');
-                if (headerName) headerName.textContent = cleanName;
-                if (resLabel) resLabel.textContent = cleanName;
-            }
-
-            function renderProductDropdown() {
-                const select = document.getElementById('p1-product-select');
-                if (!select) return;
-
-                if (!state.menus || state.menus.length === 0) {
+                if (loadedMenus.length > 0) {
+                    loadedMenus.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                    state.menus = loadedMenus;
+                } else {
                     state.menus = [...DEFAULT_MENUS];
                 }
+                renderProductDropdown();
+            }, (error) => {
+                console.error('Firestore menus error:', error);
+                showToast('Gagal menyegerak senarai menu awan. Semak Firestore Rules.', '⚠️', 'coklat');
+            });
 
-                select.innerHTML = '';
-                state.menus.forEach(menu => {
-                    const opt = document.createElement('option');
-                    opt.value = menu.name;
-                    opt.textContent = menu.category ? `${menu.name} (${menu.category})` : menu.name;
-                    select.appendChild(opt);
+            // 2. Dengar perubahan Rekod Kiraan di Cloud Firestore (/users/{uid}/records)
+            const recordsCol = collection(db, 'users', uid, 'records');
+            state.unsubscribeRecords = onSnapshot(recordsCol, (snapshot) => {
+                const loadedRecs = [];
+                snapshot.forEach((docSnap) => {
+                    loadedRecs.push({ id: docSnap.id, ...docSnap.data() });
                 });
+                loadedRecs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                state.savedRecords = loadedRecs;
+                updateSavedCountBadge();
 
-                if (!state.menus.some(m => m.name === state.productName)) {
-                    state.productName = state.menus[0].name;
+                const modalRecords = document.getElementById('modal-records');
+                if (modalRecords && !modalRecords.classList.contains('hidden')) {
+                    renderSavedRecordsList();
                 }
-                select.value = state.productName;
-                syncProductNameUI(state.productName);
+            }, (error) => {
+                console.error('Firestore records error:', error);
+                showToast('Gagal memuatkan rekod awan. Semak Firestore Rules.', '⚠️', 'coklat');
+            });
+        }
 
-                const countLabel = document.getElementById('dropdown-menu-count-label');
-                if (countLabel) countLabel.textContent = String(state.menus.length);
+        function syncProductNameUI(name) {
+            const cleanName = name || 'Produk / Servis Utama';
+            const headerName = document.getElementById('header-product-name');
+            const resLabel = document.getElementById('res-product-label');
+            if (headerName) headerName.textContent = cleanName;
+            if (resLabel) resLabel.textContent = cleanName;
+        }
+
+        function renderProductDropdown() {
+            const select = document.getElementById('p1-product-select');
+            if (!select) return;
+
+            if (!state.menus || state.menus.length === 0) {
+                state.menus = [...DEFAULT_MENUS];
             }
 
-            function saveNewMenu() {
-                const nameInput = document.getElementById('new-menu-name');
-                const catSelect = document.getElementById('new-menu-category');
-                const name = (nameInput?.value || '').trim();
-                const category = catSelect?.value || '';
+            select.innerHTML = '';
+            state.menus.forEach(menu => {
+                const opt = document.createElement('option');
+                opt.value = menu.name;
+                opt.textContent = menu.category ? `${menu.name} (${menu.category})` : menu.name;
+                select.appendChild(opt);
+            });
 
-                if (!name) {
-                    showToast('Sila masukkan nama produk atau servis dahulu.', '✏️', 'coklat');
-                    return;
-                }
+            if (!state.menus.some(m => m.name === state.productName)) {
+                state.productName = state.menus[0].name;
+            }
+            select.value = state.productName;
+            syncProductNameUI(state.productName);
 
-                const existing = state.menus.find(m => m.name.toLowerCase() === name.toLowerCase());
-                if (existing) {
-                    state.productName = existing.name;
-                } else {
-                    state.menus.push({
-                        id: 'menu-' + Date.now(),
-                        name: name,
-                        category: category
-                    });
-                    state.productName = name;
-                    persistMenus();
-                }
+            const countLabel = document.getElementById('dropdown-menu-count-label');
+            if (countLabel) countLabel.textContent = String(state.menus.length);
+        }
 
+        async function saveNewMenu() {
+            const nameInput = document.getElementById('new-menu-name');
+            const catSelect = document.getElementById('new-menu-category');
+            const name = (nameInput?.value || '').trim();
+            const category = catSelect?.value || '';
+
+            if (!name) {
+                showToast('Sila masukkan nama produk atau servis dahulu.', '✏️', 'coklat');
+                return;
+            }
+
+            const existing = state.menus.find(m => m.name.toLowerCase() === name.toLowerCase());
+            if (existing) {
+                state.productName = existing.name;
                 renderProductDropdown();
                 document.getElementById('modal-add-menu').classList.add('hidden');
-                showToast(`Menu "${state.productName}" berjaya ditambah!`, '🧁', 'biru');
+                showToast(`Menu "${state.productName}" dipilih!`, '🧁', 'biru');
+                return;
             }
 
-            function deleteCurrentMenu() {
-                if (state.menus.length <= 1) {
-                    showToast('Sekurang-kurangnya 1 menu perlu dikekalkan dalam senarai.', '☕', 'coklat');
-                    return;
+            const newId = 'menu-' + Date.now();
+            const newMenuObj = {
+                id: newId,
+                name: name,
+                category: category,
+                createdAt: Date.now()
+            };
+
+            state.productName = name;
+            document.getElementById('modal-add-menu').classList.add('hidden');
+
+            if (state.currentUser) {
+                try {
+                    await setDoc(doc(db, 'users', state.currentUser.uid, 'menus', newId), newMenuObj);
+                    showToast(`Menu "${name}" disimpan ke awan!`, '☁️', 'biru');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Ralat menyimpan menu ke awan.', '⚠️', 'coklat');
                 }
-                const removedName = state.productName;
-                state.menus = state.menus.filter(m => m.name !== removedName);
-                state.productName = state.menus[0].name;
-                persistMenus();
+            }
+        }
+
+        async function deleteCurrentMenu() {
+            if (state.menus.length <= 1) {
+                showToast('Sekurang-kurangnya 1 menu perlu dikekalkan dalam senarai.', '☕', 'coklat');
+                return;
+            }
+            const targetMenu = state.menus.find(m => m.name === state.productName);
+            if (!targetMenu) return;
+
+            const removedName = targetMenu.name;
+            const remaining = state.menus.filter(m => m.id !== targetMenu.id);
+            state.productName = remaining[0]?.name || 'Produk / Servis Utama';
+
+            if (state.currentUser && targetMenu.id !== 'def-1') {
+                try {
+                    await deleteDoc(doc(db, 'users', state.currentUser.uid, 'menus', targetMenu.id));
+                    showToast(`Menu "${removedName}" telah dipadam dari awan.`, '🗑️', 'coklat');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Ralat memadam menu.', '⚠️', 'coklat');
+                }
+            } else {
+                state.menus = remaining;
                 renderProductDropdown();
                 showToast(`Menu "${removedName}" telah dipadam.`, '🗑️', 'coklat');
             }
+        }
 
-            function enterDashboard(profile) {
-                state.activeProfile = profile;
-                try {
-                    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
-                } catch (e) {}
+        function enterDashboard(user) {
+            state.currentUser = user;
+            const bizName = user.displayName || (user.email ? user.email.split('@')[0] : 'Usahawan iKIRA3');
 
-                const nameEl = document.getElementById('user-display-name');
-                const subEl = document.getElementById('user-sub-info');
-                const avatarEl = document.getElementById('user-avatar-circle');
+            const nameEl = document.getElementById('user-display-name');
+            const subEl = document.getElementById('user-sub-info');
+            const avatarEl = document.getElementById('user-avatar-circle');
 
-                const bizName = (profile && profile.name) ? profile.name : 'Usahawan iKIRA3';
-                if (nameEl) nameEl.textContent = bizName;
-                if (subEl) subEl.textContent = (profile && profile.email) ? profile.email : 'Papan Pemuka Kiraan Perniagaan';
-                if (avatarEl) avatarEl.textContent = bizName.charAt(0).toUpperCase();
+            if (nameEl) nameEl.textContent = bizName;
+            if (subEl) subEl.textContent = user.email || 'Akaun Awan iKIRA3';
+            if (avatarEl) avatarEl.textContent = bizName.charAt(0).toUpperCase();
 
-                document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('dashboard-screen').style.display = 'block';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('dashboard-screen').style.display = 'block';
+            syncUserDataListeners(user);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function exitToLogin() {
+            try {
+                if (state.unsubscribeMenus) {
+                    state.unsubscribeMenus();
+                    state.unsubscribeMenus = null;
+                }
+                if (state.unsubscribeRecords) {
+                    state.unsubscribeRecords();
+                    state.unsubscribeRecords = null;
+                }
+                await signOut(auth);
+                showToast('Anda telah log keluar dari akaun.', '👋', 'coklat');
+            } catch (err) {
+                console.error(err);
             }
+        }
 
-            function exitToLogin() {
-                document.getElementById('dashboard-screen').style.display = 'none';
-                document.getElementById('login-screen').style.display = 'flex';
-                showToast('Anda telah log keluar dari papan pemuka.', '👋', 'coklat');
-            }
+        function switchTab(tabNum) {
+            state.activeTab = tabNum;
+            [1, 2, 3].forEach(n => {
+                const panel = document.getElementById(`panel-${n}`);
+                const btn = document.getElementById(`tab-btn-${n}`);
+                const badge = document.getElementById(`tab-badge-${n}`);
+                if (!panel || !btn || !badge) return;
 
-            function switchTab(tabNum) {
-                state.activeTab = tabNum;
-                [1, 2, 3].forEach(n => {
-                    const panel = document.getElementById(`panel-${n}`);
-                    const btn = document.getElementById(`tab-btn-${n}`);
-                    const badge = document.getElementById(`tab-badge-${n}`);
-                    if (!panel || !btn || !badge) return;
+                if (n === tabNum) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white border-biru-600 shadow-[0_5px_0_#1E3A8A] cursor-pointer';
+                    badge.className = 'w-11 h-11 rounded-xl bg-biru-600 text-white font-display font-bold text-xl flex items-center justify-center shrink-0 shadow-sm';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white/90 border-coklat-200 shadow-[0_4px_0_#D6BC9C] hover:border-biru-400 cursor-pointer';
+                    badge.className = 'w-11 h-11 rounded-xl bg-coklat-100 text-coklat-800 font-display font-bold text-xl flex items-center justify-center shrink-0';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-                    if (n === tabNum) {
-                        panel.classList.remove('hidden');
-                        btn.className = 'btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white border-biru-600 shadow-[0_5px_0_#1E3A8A] cursor-pointer';
-                        badge.className = 'w-11 h-11 rounded-xl bg-biru-600 text-white font-display font-bold text-xl flex items-center justify-center shrink-0 shadow-sm';
-                    } else {
-                        panel.classList.add('hidden');
-                        btn.className = 'btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white/90 border-coklat-200 shadow-[0_4px_0_#D6BC9C] hover:border-biru-400 cursor-pointer';
-                        badge.className = 'w-11 h-11 rounded-xl bg-coklat-100 text-coklat-800 font-display font-bold text-xl flex items-center justify-center shrink-0';
-                    }
+        // =================================================================
+        // MODUL 1: PAPARAN BARIS ITEM & KIRAAN KOS PRODUK SEUNIT
+        // =================================================================
+        function renderAllItemLists() {
+            renderMaterialRows();
+            renderLaborRows();
+            renderOverheadRows();
+        }
+
+        function renderOverheadRows() {
+            renderSimpleCostList('overhead-rows', 'overheads', 'Item kos overhed (cth: Elektrik / Gas / Sewa)', calculateTab1);
+        }
+
+        function renderMaterialRows() {
+            const container = document.getElementById('material-rows');
+            if (!container) return;
+            container.innerHTML = '';
+
+            state.materials.forEach((item, index) => {
+                const qty = Math.max(0, parseFloat(item.qty) || 0);
+                const unitCost = Math.max(0, parseFloat(item.cost) || 0);
+                const lineTotal = qty * unitCost;
+                const unitLabel = item.unit !== undefined ? item.unit : 'Ktt';
+
+                const row = document.createElement('div');
+                row.className = 'bg-biru-50/40 border border-biru-200 rounded-2xl p-2.5 sm:grid sm:grid-cols-12 sm:items-center flex flex-col gap-2';
+                row.innerHTML = `
+                    <div class="sm:col-span-5">
+                        <input type="text" data-field="name" placeholder="Nama bahan #${index + 1} (cth: Ayam / Tepung)"
+                            value="${escapeHtml(item.name)}"
+                            class="cute-input w-full rounded-xl border border-biru-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-coklat-900">
+                    </div>
+                    <div class="sm:col-span-3 flex items-center rounded-xl border border-coklat-200 bg-white overflow-hidden" title="Unit & Kuantiti">
+                        <input type="text" data-field="unit" maxlength="6" placeholder="Ktt"
+                            value="${escapeHtml(unitLabel)}"
+                            title="Klik untuk tukar unit (cth: Ktt, kg, g, L, pek)"
+                            class="w-12 bg-coklat-100/90 hover:bg-coklat-200 focus:bg-biru-100 border-r border-coklat-200 px-1 py-2 text-[11px] font-extrabold text-coklat-800 text-center focus:outline-none">
+                        <input type="number" data-field="qty" min="0" step="any" placeholder="1"
+                            value="${escapeHtml(item.qty)}"
+                            class="cute-input w-full px-2 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right focus:shadow-none">
+                    </div>
+                    <div class="sm:col-span-2 relative" title="Harga Seunit (RM)">
+                        <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-biru-700">RM</span>
+                        <input type="number" data-field="cost" min="0" step="0.01" placeholder="0.00"
+                            value="${escapeHtml(item.cost)}"
+                            class="cute-input w-full rounded-xl border border-biru-200 bg-white pl-7 pr-2 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right">
+                    </div>
+                    <div class="sm:col-span-2 flex items-center justify-between sm:justify-end gap-1.5">
+                        <span data-line-total class="text-xs font-extrabold text-biru-900 bg-biru-100 px-2 py-2 rounded-xl border border-biru-200 flex-1 sm:flex-initial text-right truncate">
+                            ${formatRM(lineTotal)}
+                        </span>
+                        <button type="button" data-action="remove" title="Padam baris"
+                            class="w-8 h-8 rounded-xl bg-white hover:bg-coklat-100 text-coklat-600 hover:text-coklat-900 border border-coklat-200 flex items-center justify-center shrink-0 cursor-pointer">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+
+                row.querySelector('[data-field="name"]').addEventListener('input', (e) => {
+                    item.name = e.target.value;
                 });
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                row.querySelector('[data-field="unit"]').addEventListener('input', (e) => {
+                    item.unit = e.target.value;
+                });
+                row.querySelector('[data-field="qty"]').addEventListener('input', (e) => {
+                    item.qty = e.target.value;
+                    const q = Math.max(0, parseFloat(item.qty) || 0);
+                    const c = Math.max(0, parseFloat(item.cost) || 0);
+                    row.querySelector('[data-line-total]').textContent = formatRM(q * c);
+                    calculateTab1();
+                });
+                row.querySelector('[data-field="cost"]').addEventListener('input', (e) => {
+                    item.cost = e.target.value;
+                    const q = Math.max(0, parseFloat(item.qty) || 0);
+                    const c = Math.max(0, parseFloat(item.cost) || 0);
+                    row.querySelector('[data-line-total]').textContent = formatRM(q * c);
+                    calculateTab1();
+                });
+                row.querySelector('[data-action="remove"]').addEventListener('click', () => {
+                    if (state.materials.length > 1) {
+                        state.materials = state.materials.filter(m => m.id !== item.id);
+                    } else {
+                        item.name = '';
+                        item.qty = '1';
+                        item.unit = 'Ktt';
+                        item.cost = '';
+                    }
+                    renderMaterialRows();
+                    calculateTab1();
+                });
+
+                container.appendChild(row);
+            });
+        }
+
+        function getLaborItemMonthlyCost(item) {
+            if (item.mode === 'hourly') {
+                const hrs = Math.max(0, parseFloat(item.hours) || 0);
+                const rate = Math.max(0, parseFloat(item.rate) || 0);
+                const days = Math.max(0, parseFloat(item.days) || 0);
+                return hrs * rate * days;
             }
+            return Math.max(0, parseFloat(item.cost) || 0);
+        }
 
-            // =================================================================
-            // RENDER SENARAI ITEM DINAMIK & PENGIRAAN LANGKAH 1
-            // =================================================================
-            function renderAllItemLists() {
-                renderMaterialRows();
-                renderLaborRows();
-                renderOverheadRows();
-            }
+        function renderLaborRows() {
+            const container = document.getElementById('labor-rows');
+            if (!container) return;
+            container.innerHTML = '';
 
-            function renderOverheadRows() {
-                renderSimpleCostList('overhead-rows', 'overheads', 'Item kos overhed (cth: Elektrik / Gas / Sewa)', calculateTab1);
-            }
+            state.labors.forEach((item, index) => {
+                const rowTotal = getLaborItemMonthlyCost(item);
+                const row = document.createElement('div');
+                row.className = 'bg-coklat-50/60 border border-coklat-200 rounded-2xl p-3 space-y-2';
 
-            function renderMaterialRows() {
-                const container = document.getElementById('material-rows');
-                if (!container) return;
-                container.innerHTML = '';
-
-                state.materials.forEach((item, index) => {
-                    const qty = Math.max(0, parseFloat(item.qty) || 0);
-                    const unitCost = Math.max(0, parseFloat(item.cost) || 0);
-                    const lineTotal = qty * unitCost;
-                    const unitLabel = item.unit !== undefined ? item.unit : 'Ktt';
-
-                    const row = document.createElement('div');
-                    row.className = 'bg-biru-50/40 border border-biru-200 rounded-2xl p-2.5 sm:grid sm:grid-cols-12 sm:items-center flex flex-col gap-2';
-                    row.innerHTML = `
-                        <div class="sm:col-span-5">
-                            <input type="text" data-field="name" placeholder="Nama bahan #${index + 1} (cth: Ayam / Tepung)"
-                                value="${escapeHtml(item.name)}"
-                                class="cute-input w-full rounded-xl border border-biru-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-coklat-900">
-                        </div>
-                        <div class="sm:col-span-3 flex items-center rounded-xl border border-coklat-200 bg-white overflow-hidden" title="Unit & Kuantiti">
-                            <input type="text" data-field="unit" maxlength="6" placeholder="Ktt"
-                                value="${escapeHtml(unitLabel)}"
-                                title="Klik untuk tukar unit (cth: Ktt, kg, g, L, pek)"
-                                class="w-12 bg-coklat-100/90 hover:bg-coklat-200 focus:bg-biru-100 border-r border-coklat-200 px-1 py-2 text-[11px] font-extrabold text-coklat-800 text-center focus:outline-none">
-                            <input type="number" data-field="qty" min="0" step="any" placeholder="1"
-                                value="${escapeHtml(item.qty)}"
-                                class="cute-input w-full px-2 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right focus:shadow-none">
-                        </div>
-                        <div class="sm:col-span-2 relative" title="Harga Seunit (RM)">
-                            <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-biru-700">RM</span>
-                            <input type="number" data-field="cost" min="0" step="0.01" placeholder="0.00"
-                                value="${escapeHtml(item.cost)}"
-                                class="cute-input w-full rounded-xl border border-biru-200 bg-white pl-7 pr-2 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right">
-                        </div>
-                        <div class="sm:col-span-2 flex items-center justify-between sm:justify-end gap-1.5">
-                            <span data-line-total class="text-xs font-extrabold text-biru-900 bg-biru-100 px-2 py-2 rounded-xl border border-biru-200 flex-1 sm:flex-initial text-right truncate">
-                                ${formatRM(lineTotal)}
+                row.innerHTML = `
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <input type="text" data-field="name" placeholder="Nama pekerja / tukang #${index + 1}"
+                            value="${escapeHtml(item.name)}"
+                            class="cute-input flex-1 min-w-0 rounded-xl border border-coklat-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-coklat-900">
+                        <div class="flex items-center gap-1.5">
+                            <select data-field="mode" class="cute-input rounded-xl border border-coklat-300 bg-white px-2.5 py-2 text-xs font-bold text-coklat-900 cursor-pointer">
+                                <option value="direct" ${item.mode === 'direct' ? 'selected' : ''}>💵 Upah Sebulan (RM)</option>
+                                <option value="hourly" ${item.mode === 'hourly' ? 'selected' : ''}>⏱️ Jam × Kadar × Hari</option>
+                            </select>
+                            <span data-line-total class="text-xs font-extrabold text-coklat-900 bg-coklat-100 px-2.5 py-2 rounded-xl border border-coklat-300 min-w-[84px] text-right shrink-0">
+                                ${formatRM(rowTotal)}
                             </span>
                             <button type="button" data-action="remove" title="Padam baris"
                                 class="w-8 h-8 rounded-xl bg-white hover:bg-coklat-100 text-coklat-600 hover:text-coklat-900 border border-coklat-200 flex items-center justify-center shrink-0 cursor-pointer">
                                 <i class="fa-solid fa-trash-can text-xs"></i>
                             </button>
                         </div>
-                    `;
+                    </div>
+                    <div data-mode-inputs></div>
+                `;
 
-                    row.querySelector('[data-field="name"]').addEventListener('input', (e) => {
-                        item.name = e.target.value;
-                    });
-                    row.querySelector('[data-field="unit"]').addEventListener('input', (e) => {
-                        item.unit = e.target.value;
-                    });
-                    row.querySelector('[data-field="qty"]').addEventListener('input', (e) => {
-                        item.qty = e.target.value;
-                        const q = Math.max(0, parseFloat(item.qty) || 0);
-                        const c = Math.max(0, parseFloat(item.cost) || 0);
-                        row.querySelector('[data-line-total]').textContent = formatRM(q * c);
-                        calculateTab1();
-                    });
-                    row.querySelector('[data-field="cost"]').addEventListener('input', (e) => {
-                        item.cost = e.target.value;
-                        const q = Math.max(0, parseFloat(item.qty) || 0);
-                        const c = Math.max(0, parseFloat(item.cost) || 0);
-                        row.querySelector('[data-line-total]').textContent = formatRM(q * c);
-                        calculateTab1();
-                    });
-                    row.querySelector('[data-action="remove"]').addEventListener('click', () => {
-                        if (state.materials.length > 1) {
-                            state.materials = state.materials.filter(m => m.id !== item.id);
-                        } else {
-                            item.name = '';
-                            item.qty = '1';
-                            item.unit = 'Ktt';
-                            item.cost = '';
-                        }
-                        renderMaterialRows();
-                        calculateTab1();
-                    });
-
-                    container.appendChild(row);
-                });
-            }
-
-            function getLaborItemMonthlyCost(item) {
+                const modeInputsDiv = row.querySelector('[data-mode-inputs]');
                 if (item.mode === 'hourly') {
-                    const hrs = Math.max(0, parseFloat(item.hours) || 0);
-                    const rate = Math.max(0, parseFloat(item.rate) || 0);
-                    const days = Math.max(0, parseFloat(item.days) || 0);
-                    return hrs * rate * days;
-                }
-                return Math.max(0, parseFloat(item.cost) || 0);
-            }
-
-            function renderLaborRows() {
-                const container = document.getElementById('labor-rows');
-                if (!container) return;
-                container.innerHTML = '';
-
-                state.labors.forEach((item, index) => {
-                    const rowTotal = getLaborItemMonthlyCost(item);
-                    const row = document.createElement('div');
-                    row.className = 'bg-coklat-50/60 border border-coklat-200 rounded-2xl p-3 space-y-2';
-
-                    row.innerHTML = `
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                            <input type="text" data-field="name" placeholder="Nama pekerja / tukang #${index + 1}"
-                                value="${escapeHtml(item.name)}"
-                                class="cute-input flex-1 min-w-0 rounded-xl border border-coklat-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-coklat-900">
-                            <div class="flex items-center gap-1.5">
-                                <select data-field="mode" class="cute-input rounded-xl border border-coklat-300 bg-white px-2.5 py-2 text-xs font-bold text-coklat-900 cursor-pointer">
-                                    <option value="direct" ${item.mode === 'direct' ? 'selected' : ''}>💵 Upah Sebulan (RM)</option>
-                                    <option value="hourly" ${item.mode === 'hourly' ? 'selected' : ''}>⏱️ Jam × Kadar × Hari</option>
-                                </select>
-                                <span data-line-total class="text-xs font-extrabold text-coklat-900 bg-coklat-100 px-2.5 py-2 rounded-xl border border-coklat-300 min-w-[84px] text-right shrink-0">
-                                    ${formatRM(rowTotal)}
-                                </span>
-                                <button type="button" data-action="remove" title="Padam baris"
-                                    class="w-8 h-8 rounded-xl bg-white hover:bg-coklat-100 text-coklat-600 hover:text-coklat-900 border border-coklat-200 flex items-center justify-center shrink-0 cursor-pointer">
-                                    <i class="fa-solid fa-trash-can text-xs"></i>
-                                </button>
+                    modeInputsDiv.innerHTML = `
+                        <div class="grid grid-cols-3 gap-2 pt-1">
+                            <div class="relative">
+                                <span class="block text-[10px] font-bold text-coklat-700 mb-0.5">Jam Sehari</span>
+                                <input type="number" data-field="hours" min="0" step="0.5" placeholder="8"
+                                    value="${escapeHtml(item.hours)}"
+                                    class="cute-input w-full rounded-xl border border-coklat-200 bg-white px-2.5 py-1.5 text-xs font-bold text-coklat-900">
+                            </div>
+                            <div class="relative">
+                                <span class="block text-[10px] font-bold text-coklat-700 mb-0.5">Kadar Sejam (RM)</span>
+                                <input type="number" data-field="rate" min="0" step="0.1" placeholder="8.00"
+                                    value="${escapeHtml(item.rate)}"
+                                    class="cute-input w-full rounded-xl border border-coklat-200 bg-white px-2.5 py-1.5 text-xs font-bold text-coklat-900">
+                            </div>
+                            <div class="relative">
+                                <span class="block text-[10px] font-bold text-coklat-700 mb-0.5">Hari Sebulan</span>
+                                <input type="number" data-field="days" min="1" max="31" step="1" placeholder="26"
+                                    value="${escapeHtml(item.days || '26')}"
+                                    class="cute-input w-full rounded-xl border border-coklat-200 bg-white px-2.5 py-1.5 text-xs font-bold text-coklat-900">
                             </div>
                         </div>
-                        <div data-mode-inputs></div>
                     `;
-
-                    const modeInputsDiv = row.querySelector('[data-mode-inputs]');
-                    if (item.mode === 'hourly') {
-                        modeInputsDiv.innerHTML = `
-                            <div class="grid grid-cols-3 gap-2 pt-1">
-                                <div class="relative">
-                                    <span class="block text-[10px] font-bold text-coklat-700 mb-0.5">Jam Sehari</span>
-                                    <input type="number" data-field="hours" min="0" step="0.5" placeholder="8"
-                                        value="${escapeHtml(item.hours)}"
-                                        class="cute-input w-full rounded-xl border border-coklat-200 bg-white px-2.5 py-1.5 text-xs font-bold text-coklat-900">
-                                </div>
-                                <div class="relative">
-                                    <span class="block text-[10px] font-bold text-coklat-700 mb-0.5">Kadar Sejam (RM)</span>
-                                    <input type="number" data-field="rate" min="0" step="0.1" placeholder="8.00"
-                                        value="${escapeHtml(item.rate)}"
-                                        class="cute-input w-full rounded-xl border border-coklat-200 bg-white px-2.5 py-1.5 text-xs font-bold text-coklat-900">
-                                </div>
-                                <div class="relative">
-                                    <span class="block text-[10px] font-bold text-coklat-700 mb-0.5">Hari Sebulan</span>
-                                    <input type="number" data-field="days" min="1" max="31" step="1" placeholder="26"
-                                        value="${escapeHtml(item.days || '26')}"
-                                        class="cute-input w-full rounded-xl border border-coklat-200 bg-white px-2.5 py-1.5 text-xs font-bold text-coklat-900">
-                                </div>
-                            </div>
-                        `;
-                        ['hours', 'rate', 'days'].forEach(f => {
-                            modeInputsDiv.querySelector(`[data-field="${f}"]`).addEventListener('input', (e) => {
-                                item[f] = e.target.value;
-                                row.querySelector('[data-line-total]').textContent = formatRM(getLaborItemMonthlyCost(item));
-                                calculateTab1();
-                            });
-                        });
-                    } else {
-                        modeInputsDiv.innerHTML = `
-                            <div class="relative pt-1">
-                                <span class="absolute left-3 top-1/2 -translate-y-1/2 mt-0.5 text-xs font-bold text-coklat-700">RM</span>
-                                <input type="number" data-field="cost" min="0" step="0.01" placeholder="Jumlah upah / gaji sebulan (RM)"
-                                    value="${escapeHtml(item.cost)}"
-                                    class="cute-input w-full rounded-xl border border-coklat-200 bg-white pl-10 pr-3 py-1.5 text-xs sm:text-sm font-bold text-coklat-900">
-                            </div>
-                        `;
-                        modeInputsDiv.querySelector('[data-field="cost"]').addEventListener('input', (e) => {
-                            item.cost = e.target.value;
+                    ['hours', 'rate', 'days'].forEach(f => {
+                        modeInputsDiv.querySelector(`[data-field="${f}"]`).addEventListener('input', (e) => {
+                            item[f] = e.target.value;
                             row.querySelector('[data-line-total]').textContent = formatRM(getLaborItemMonthlyCost(item));
                             calculateTab1();
                         });
-                    }
-
-                    row.querySelector('[data-field="name"]').addEventListener('input', (e) => {
-                        item.name = e.target.value;
                     });
-                    row.querySelector('[data-field="mode"]').addEventListener('change', (e) => {
-                        item.mode = e.target.value;
-                        renderLaborRows();
-                        calculateTab1();
-                    });
-                    row.querySelector('[data-action="remove"]').addEventListener('click', () => {
-                        if (state.labors.length > 1) {
-                            state.labors = state.labors.filter(l => l.id !== item.id);
-                        } else {
-                            item.name = '';
-                            item.cost = '';
-                            item.hours = '';
-                            item.rate = '';
-                            item.days = '26';
-                        }
-                        renderLaborRows();
-                        calculateTab1();
-                    });
-
-                    container.appendChild(row);
-                });
-            }
-
-            function renderSimpleCostList(containerId, listKey, placeholderText, onUpdate) {
-                const container = document.getElementById(containerId);
-                if (!container) return;
-                container.innerHTML = '';
-
-                state[listKey].forEach((item, index) => {
-                    const row = document.createElement('div');
-                    row.className = 'flex items-center gap-2';
-                    row.innerHTML = `
-                        <input type="text" data-field="name" placeholder="${placeholderText} #${index + 1}"
-                            value="${escapeHtml(item.name)}"
-                            class="cute-input flex-1 min-w-0 rounded-xl border border-coklat-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-coklat-900">
-                        <div class="relative w-32 shrink-0">
-                            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-biru-700">RM</span>
-                            <input type="number" data-field="cost" min="0" step="0.01" placeholder="0.00"
+                } else {
+                    modeInputsDiv.innerHTML = `
+                        <div class="relative pt-1">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 mt-0.5 text-xs font-bold text-coklat-700">RM</span>
+                            <input type="number" data-field="cost" min="0" step="0.01" placeholder="Jumlah upah / gaji sebulan (RM)"
                                 value="${escapeHtml(item.cost)}"
-                                class="cute-input w-full rounded-xl border border-biru-200 bg-white pl-9 pr-2.5 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right">
+                                class="cute-input w-full rounded-xl border border-coklat-200 bg-white pl-10 pr-3 py-1.5 text-xs sm:text-sm font-bold text-coklat-900">
                         </div>
-                        <button type="button" data-action="remove" title="Padam baris"
-                            class="w-8 h-8 rounded-xl bg-white hover:bg-coklat-100 text-coklat-600 hover:text-coklat-900 border border-coklat-200 flex items-center justify-center shrink-0 cursor-pointer">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
-                        </button>
                     `;
-
-                    row.querySelector('[data-field="name"]').addEventListener('input', (e) => {
-                        item.name = e.target.value;
-                    });
-                    row.querySelector('[data-field="cost"]').addEventListener('input', (e) => {
+                    modeInputsDiv.querySelector('[data-field="cost"]').addEventListener('input', (e) => {
                         item.cost = e.target.value;
-                        onUpdate();
-                    });
-                    row.querySelector('[data-action="remove"]').addEventListener('click', () => {
-                        if (state[listKey].length > 1) {
-                            state[listKey] = state[listKey].filter(x => x.id !== item.id);
-                        } else {
-                            item.name = '';
-                            item.cost = '';
-                        }
-                        renderSimpleCostList(containerId, listKey, placeholderText, onUpdate);
-                        onUpdate();
-                    });
-
-                    container.appendChild(row);
-                });
-            }
-
-            function calculateTab1() {
-                const units = Math.max(1, parseInt(document.getElementById('p1-units').value, 10) || 1);
-                const unitLabel = (document.getElementById('p1-unit-label')?.value || '').trim() || 'Set';
-                const itemsPerSet = Math.max(1, parseInt(document.getElementById('p1-items-per-set')?.value, 10) || 1);
-                const subUnitLabel = (document.getElementById('p1-sub-unit-label')?.value || '').trim() || 'ketul';
-                const menuShareCount = Math.max(1, parseInt(document.getElementById('p1-menu-share-count')?.value, 10) || 1);
-
-                state.unitLabel = unitLabel;
-                state.itemsPerSet = itemsPerSet;
-                state.subUnitLabel = subUnitLabel;
-                state.menuShareCount = menuShareCount;
-
-                const refEl = document.getElementById('p1-unit-label-ref');
-                if (refEl) refEl.textContent = unitLabel;
-
-                const shareFormulaEl = document.getElementById('p1-share-formula-text');
-                if (shareFormulaEl) shareFormulaEl.textContent = `÷ ${menuShareCount} menu`;
-
-                const matTotal = state.materials.reduce((sum, item) => {
-                    const qty = Math.max(0, parseFloat(item.qty) || 0);
-                    const cost = Math.max(0, parseFloat(item.cost) || 0);
-                    return sum + (qty * cost);
-                }, 0);
-
-                const rawLabTotal = state.labors.reduce((sum, item) => sum + getLaborItemMonthlyCost(item), 0);
-                const rawOvhTotal = state.overheads.reduce((sum, item) => sum + Math.max(0, parseFloat(item.cost) || 0), 0);
-
-                // Bahagikan kos buruh langsung & kos overhed dengan bilangan menu di kedai
-                const labTotal = rawLabTotal / menuShareCount;
-                const ovhTotal = rawOvhTotal / menuShareCount;
-
-                const grandTotal = matTotal + labTotal + ovhTotal;
-                const unitCost = grandTotal / units;
-                const subUnitCost = unitCost / itemsPerSet;
-                state.calculatedUnitCost = unitCost;
-                state.calculatedMatUnitCost = matTotal / units;
-                state.calculatedOvhTotal = ovhTotal;
-
-                document.getElementById('mat-list-subtotal').textContent = formatRM(matTotal);
-                document.getElementById('lab-list-subtotal').textContent = formatRM(rawLabTotal);
-                const ovhSubEl = document.getElementById('ovh-list-subtotal');
-                if (ovhSubEl) ovhSubEl.textContent = formatRM(rawOvhTotal);
-
-                // Papar lencana bahagian menu jika menu > 1
-                const labShareBadge = document.getElementById('lab-share-badge');
-                const ovhShareBadge = document.getElementById('ovh-share-badge');
-                const labNote = document.getElementById('res-lab-share-note');
-                const ovhNote = document.getElementById('res-ovh-share-note');
-
-                if (menuShareCount > 1) {
-                    if (labShareBadge) {
-                        labShareBadge.classList.remove('hidden');
-                        document.getElementById('lab-share-div').textContent = `÷${menuShareCount}`;
-                        document.getElementById('lab-share-subtotal').textContent = formatRM(labTotal);
-                    }
-                    if (ovhShareBadge) {
-                        ovhShareBadge.classList.remove('hidden');
-                        document.getElementById('ovh-share-div').textContent = `÷${menuShareCount}`;
-                        document.getElementById('ovh-share-subtotal').textContent = formatRM(ovhTotal);
-                    }
-                    if (labNote) labNote.textContent = `(÷ ${menuShareCount} menu)`;
-                    if (ovhNote) ovhNote.textContent = `(÷ ${menuShareCount} menu)`;
-                } else {
-                    if (labShareBadge) labShareBadge.classList.add('hidden');
-                    if (ovhShareBadge) ovhShareBadge.classList.add('hidden');
-                    if (labNote) labNote.textContent = '';
-                    if (ovhNote) ovhNote.textContent = '';
-                }
-
-                document.getElementById('res-mat-total').textContent = formatRM(matTotal);
-                document.getElementById('res-lab-total').textContent = formatRM(labTotal);
-                const resOvhEl = document.getElementById('res-ovh-total');
-                if (resOvhEl) resOvhEl.textContent = formatRM(ovhTotal);
-                document.getElementById('res-total-prod-cost').textContent = formatRM(grandTotal);
-                document.getElementById('res-units-display').textContent = `${units.toLocaleString('en-MY')} ${unitLabel}`;
-                document.getElementById('res-unit-cost').textContent = formatRM(unitCost);
-                document.getElementById('header-unit-cost').textContent = `${formatRM(unitCost)} / ${unitLabel}`;
-
-                const titleUnitEl = document.getElementById('res-unit-type-title');
-                const subUnitEl = document.getElementById('res-unit-type-sub');
-                const badgeEl = document.getElementById('res-sub-unit-badge');
-                const badgeTextEl = document.getElementById('res-sub-unit-text');
-
-                if (titleUnitEl) titleUnitEl.textContent = unitLabel;
-                if (subUnitEl) subUnitEl.textContent = unitLabel;
-                if (badgeEl && badgeTextEl) {
-                    if (itemsPerSet > 1) {
-                        badgeEl.classList.remove('hidden');
-                        badgeTextEl.textContent = `1 ${unitLabel} = ${itemsPerSet} ${subUnitLabel} • Kos 1 ${subUnitLabel}: ${formatRM(subUnitCost)}`;
-                    } else {
-                        badgeEl.classList.add('hidden');
-                    }
-                }
-
-                if (grandTotal > 0) {
-                    const pMat = (matTotal / grandTotal) * 100;
-                    const pLab = (labTotal / grandTotal) * 100;
-                    const pOvh = Math.max(0, 100 - pMat - pLab);
-                    document.getElementById('bar-mat').style.width = `${pMat}%`;
-                    document.getElementById('bar-lab').style.width = `${pLab}%`;
-                    const barOvh = document.getElementById('bar-ovh');
-                    if (barOvh) barOvh.style.width = `${pOvh}%`;
-                } else {
-                    document.getElementById('bar-mat').style.width = '34%';
-                    document.getElementById('bar-lab').style.width = '33%';
-                    const barOvh = document.getElementById('bar-ovh');
-                    if (barOvh) barOvh.style.width = '33%';
-                }
-
-                // Auto-fill Kos Tetap Bulanan (Overhed ÷ menu) & Kos Berubah Seunit (Bahan Mentah seunit) ke TPM & Sasaran Untung
-                const p2Fix = document.getElementById('p2-fixed-cost');
-                const p3Fix = document.getElementById('p3-fixed-cost');
-                const p2Var = document.getElementById('p2-var-cost');
-                const p3Var = document.getElementById('p3-var-cost');
-                const fixStr = ovhTotal > 0 ? ovhTotal.toFixed(2) : '';
-                const varStr = state.calculatedMatUnitCost > 0 ? state.calculatedMatUnitCost.toFixed(2) : '';
-
-                if (p2Fix) p2Fix.value = fixStr;
-                if (p3Fix) p3Fix.value = fixStr;
-                if (p2Var) p2Var.value = varStr;
-                if (p3Var) p3Var.value = varStr;
-
-                calculateTab2();
-                calculateTab3();
-            }
-
-            // =================================================================
-            // SIMPAN, MUATKAN, EDIT & PADAM REKOD TERSIMPAN
-            // =================================================================
-            function escapeHtml(str) {
-                return String(str || '')
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;');
-            }
-
-            function saveCurrentRecord() {
-                calculateTab1();
-                calculateTab2();
-                calculateTab3();
-
-                const units = Math.max(1, parseInt(document.getElementById('p1-units').value, 10) || 1);
-                const sellingPrice = Math.max(0, parseFloat(document.getElementById('p2-selling-price').value) || 0);
-                const targetProfit = Math.max(0, parseFloat(document.getElementById('p3-target-profit').value) || 0);
-
-                const recordPayload = {
-                    id: state.editingFullRecordId || ('rec-' + Date.now()),
-                    productName: state.productName || 'Produk / Servis Utama',
-                    savedAt: new Date().toLocaleString('ms-MY', { dateStyle: 'medium', timeStyle: 'short' }),
-                    units: units,
-                    unitLabel: state.unitLabel || 'Set',
-                    itemsPerSet: state.itemsPerSet || 5,
-                    subUnitLabel: state.subUnitLabel || 'ketul',
-                    menuShareCount: state.menuShareCount || 1,
-                    materials: JSON.parse(JSON.stringify(state.materials)),
-                    labors: JSON.parse(JSON.stringify(state.labors)),
-                    overheads: JSON.parse(JSON.stringify(state.overheads)),
-                    unitCost: state.calculatedUnitCost,
-                    fixedCostTotal: state.calculatedFixedCost,
-                    varCostTotal: state.calculatedVarCost,
-                    sellingPrice: sellingPrice,
-                    targetProfit: targetProfit,
-                    tpmUnits: state.tpmUnits,
-                    tpmRM: state.tpmRM,
-                    targetUnits: state.targetUnits,
-                    targetRM: state.targetRM
-                };
-
-                if (state.editingFullRecordId) {
-                    const idx = state.savedRecords.findIndex(r => r.id === state.editingFullRecordId);
-                    if (idx !== -1) {
-                        state.savedRecords[idx] = recordPayload;
-                    } else {
-                        state.savedRecords.unshift(recordPayload);
-                    }
-                    state.editingFullRecordId = null;
-                    persistRecords();
-                    showToast(`Rekod "${recordPayload.productName}" berjaya dikemas kini!`, '✅', 'biru');
-                } else {
-                    state.savedRecords.unshift(recordPayload);
-                    persistRecords();
-                    showToast(`Rekod "${recordPayload.productName}" berjaya disimpan!`, '💾', 'biru');
-                }
-            }
-
-            function renderSavedRecordsList() {
-                const container = document.getElementById('saved-records-list');
-                if (!container) return;
-
-                if (!state.savedRecords || state.savedRecords.length === 0) {
-                    container.innerHTML = `
-                        <div class="text-center py-10 px-4 bg-coklat-50/70 rounded-2xl border-2 border-dashed border-coklat-300">
-                            <div class="text-4xl mb-2">📭</div>
-                            <h4 class="font-display font-bold text-base text-coklat-900">Tiada Rekod Tersimpan Lagi</h4>
-                            <p class="text-xs text-coklat-600 mt-1">Tekan butang <strong>"💾 Simpan Rekod"</strong> selepas membuat kiraan untuk menyimpannya di sini.</p>
-                        </div>
-                    `;
-                    return;
-                }
-
-                container.innerHTML = '';
-                state.savedRecords.forEach(rec => {
-                    const card = document.createElement('div');
-                    card.className = 'bg-white border-2 border-coklat-200 hover:border-biru-300 rounded-2xl p-4 transition shadow-sm';
-                    card.innerHTML = `
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <h4 class="font-display font-bold text-base text-coklat-900 truncate">${escapeHtml(rec.productName)}</h4>
-                                    <span class="text-[11px] font-bold bg-coklat-100 text-coklat-700 px-2 py-0.5 rounded-full">${escapeHtml(rec.savedAt || '')}</span>
-                                </div>
-                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5 text-xs">
-                                    <div class="bg-biru-50 px-2.5 py-1.5 rounded-xl border border-biru-100">
-                                        <span class="block text-[10px] text-biru-700 font-bold">Kos Seunit</span>
-                                        <span class="font-extrabold text-biru-900">${formatRM(rec.unitCost)}</span>
-                                    </div>
-                                    <div class="bg-coklat-50 px-2.5 py-1.5 rounded-xl border border-coklat-200">
-                                        <span class="block text-[10px] text-coklat-700 font-bold">Harga Jual</span>
-                                        <span class="font-extrabold text-coklat-900">${formatRM(rec.sellingPrice)}</span>
-                                    </div>
-                                    <div class="bg-biru-50 px-2.5 py-1.5 rounded-xl border border-biru-100">
-                                        <span class="block text-[10px] text-biru-700 font-bold">TPM</span>
-                                        <span class="font-extrabold text-biru-900">${rec.tpmUnits || 0} Unit</span>
-                                    </div>
-                                    <div class="bg-coklat-50 px-2.5 py-1.5 rounded-xl border border-coklat-200">
-                                        <span class="block text-[10px] text-coklat-700 font-bold">Sasaran (${formatRM(rec.targetProfit)})</span>
-                                        <span class="font-extrabold text-coklat-900">${rec.targetUnits || 0} Unit</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="flex sm:flex-col items-center justify-end gap-1.5 shrink-0">
-                                <button type="button" data-action="load" class="btn-cute btn-biru px-3 py-1.5 rounded-xl font-bold text-xs w-full cursor-pointer">
-                                    Muatkan 📥
-                                </button>
-                                <div class="flex items-center gap-1.5 w-full">
-                                    <button type="button" data-action="edit" class="btn-cute btn-biru-lembut px-2.5 py-1.5 rounded-xl font-bold text-xs flex-1 cursor-pointer">
-                                        ✏️ Edit
-                                    </button>
-                                    <button type="button" data-action="delete" class="btn-cute btn-krim px-2.5 py-1.5 rounded-xl font-bold text-xs cursor-pointer" title="Padam Rekod">
-                                        🗑️
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-
-                    card.querySelector('[data-action="load"]').addEventListener('click', () => loadSavedRecord(rec.id));
-                    card.querySelector('[data-action="edit"]').addEventListener('click', () => openEditRecordModal(rec.id));
-                    card.querySelector('[data-action="delete"]').addEventListener('click', () => {
-                        state.pendingDeleteId = rec.id;
-                        document.getElementById('modal-confirm-delete').classList.remove('hidden');
-                    });
-
-                    container.appendChild(card);
-                });
-            }
-
-            function loadSavedRecord(recordId) {
-                const rec = state.savedRecords.find(r => r.id === recordId);
-                if (!rec) return;
-
-                if (!state.menus.some(m => m.name === rec.productName)) {
-                    state.menus.push({ id: 'menu-' + Date.now(), name: rec.productName, category: '' });
-                    persistMenus();
-                }
-                state.productName = rec.productName;
-                renderProductDropdown();
-
-                document.getElementById('p1-units').value = rec.units || 10;
-                if (document.getElementById('p1-unit-label')) document.getElementById('p1-unit-label').value = rec.unitLabel || 'Set';
-                if (document.getElementById('p1-items-per-set')) document.getElementById('p1-items-per-set').value = rec.itemsPerSet || 1;
-                if (document.getElementById('p1-sub-unit-label')) document.getElementById('p1-sub-unit-label').value = rec.subUnitLabel || 'ketul';
-                if (document.getElementById('p1-menu-share-count')) document.getElementById('p1-menu-share-count').value = rec.menuShareCount || 1;
-                state.materials = Array.isArray(rec.materials) && rec.materials.length
-                    ? JSON.parse(JSON.stringify(rec.materials))
-                    : [{ id: 1, name: '', qty: '1', unit: 'Ktt', cost: '' }];
-                state.labors = Array.isArray(rec.labors) && rec.labors.length
-                    ? JSON.parse(JSON.stringify(rec.labors))
-                    : [{ id: 1, name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' }];
-                state.overheads = Array.isArray(rec.overheads) && rec.overheads.length
-                    ? JSON.parse(JSON.stringify(rec.overheads))
-                    : [{ id: 1, name: '', cost: '' }];
-
-                const loadedFixed = rec.fixedCostTotal > 0 ? rec.fixedCostTotal : '';
-                const loadedVar = rec.varCostTotal > 0 ? rec.varCostTotal : '';
-
-                document.getElementById('p2-fixed-cost').value = loadedFixed;
-                document.getElementById('p3-fixed-cost').value = loadedFixed;
-                document.getElementById('p2-var-cost').value = loadedVar;
-                document.getElementById('p3-var-cost').value = loadedVar;
-                document.getElementById('p2-selling-price').value = rec.sellingPrice > 0 ? rec.sellingPrice : '';
-                document.getElementById('p3-selling-price').value = rec.sellingPrice > 0 ? rec.sellingPrice : '';
-                document.getElementById('p3-target-profit').value = rec.targetProfit > 0 ? rec.targetProfit : '';
-
-                renderAllItemLists();
-                calculateTab1();
-                calculateTab2();
-                calculateTab3();
-
-                document.getElementById('modal-records').classList.add('hidden');
-                showToast(`Rekod "${rec.productName}" berjaya dimuatkan!`, '📂', 'biru');
-            }
-
-            function openEditRecordModal(recordId) {
-                const rec = state.savedRecords.find(r => r.id === recordId);
-                if (!rec) return;
-
-                state.editingRecordId = recordId;
-                document.getElementById('edit-rec-name').value = rec.productName || '';
-                document.getElementById('edit-rec-units').value = rec.units || 1;
-                document.getElementById('edit-rec-price').value = rec.sellingPrice || 0;
-                document.getElementById('edit-rec-profit').value = rec.targetProfit || 0;
-
-                document.getElementById('modal-records').classList.add('hidden');
-                document.getElementById('modal-edit-record').classList.remove('hidden');
-            }
-
-            function saveEditedRecord() {
-                const rec = state.savedRecords.find(r => r.id === state.editingRecordId);
-                if (!rec) return;
-
-                const newName = (document.getElementById('edit-rec-name').value || '').trim() || rec.productName;
-                const newUnits = Math.max(1, parseInt(document.getElementById('edit-rec-units').value, 10) || 1);
-                const newPrice = Math.max(0, parseFloat(document.getElementById('edit-rec-price').value) || 0);
-                const newProfit = Math.max(0, parseFloat(document.getElementById('edit-rec-profit').value) || 0);
-
-                // Kira semula kos seunit berdasarkan jumlah kos asal & unit baharu
-                const origUnits = Math.max(1, rec.units || 1);
-                const totalBatchCost = (rec.unitCost || 0) * origUnits;
-                const newUnitCost = totalBatchCost / newUnits;
-
-                const varCost = rec.varCostTotal || 0;
-                const fixedCost = rec.fixedCostTotal || 0;
-                const cm = newPrice - varCost;
-
-                let newTpmUnits = 0;
-                let newTpmRM = 0;
-                let newTargetUnits = 0;
-                let newTargetRM = 0;
-
-                if (cm > 0 && fixedCost > 0) {
-                    newTpmUnits = Math.ceil(fixedCost / cm);
-                    newTpmRM = newTpmUnits * newPrice;
-                }
-                if (newPrice > 0 && cm > 0 && (fixedCost > 0 || newProfit > 0)) {
-                    newTargetUnits = Math.ceil((fixedCost + newProfit) / cm);
-                    newTargetRM = newTargetUnits * newPrice;
-                }
-
-                rec.productName = newName;
-                rec.units = newUnits;
-                rec.unitCost = newUnitCost;
-                rec.sellingPrice = newPrice;
-                rec.targetProfit = newProfit;
-                rec.tpmUnits = newTpmUnits;
-                rec.tpmRM = newTpmRM;
-                rec.targetUnits = newTargetUnits;
-                rec.targetRM = newTargetRM;
-                rec.savedAt = new Date().toLocaleString('ms-MY', { dateStyle: 'medium', timeStyle: 'short' });
-
-                persistRecords();
-                state.editingRecordId = null;
-                document.getElementById('modal-edit-record').classList.add('hidden');
-                renderSavedRecordsList();
-                document.getElementById('modal-records').classList.remove('hidden');
-                showToast(`Rekod "${newName}" berjaya dikemas kini!`, '✏️', 'biru');
-            }
-
-            function confirmDeleteRecord() {
-                if (!state.pendingDeleteId) return;
-                state.savedRecords = state.savedRecords.filter(r => r.id !== state.pendingDeleteId);
-                state.pendingDeleteId = null;
-                persistRecords();
-                document.getElementById('modal-confirm-delete').classList.add('hidden');
-                renderSavedRecordsList();
-                showToast('Rekod telah dipadam.', '🗑️', 'coklat');
-            }
-
-            function syncSharedInputs(sourceTab) {
-                if (sourceTab === 2) {
-                    document.getElementById('p3-fixed-cost').value = document.getElementById('p2-fixed-cost').value;
-                    document.getElementById('p3-selling-price').value = document.getElementById('p2-selling-price').value;
-                    document.getElementById('p3-var-cost').value = document.getElementById('p2-var-cost').value;
-                } else if (sourceTab === 3) {
-                    document.getElementById('p2-fixed-cost').value = document.getElementById('p3-fixed-cost').value;
-                    document.getElementById('p2-selling-price').value = document.getElementById('p3-selling-price').value;
-                    document.getElementById('p2-var-cost').value = document.getElementById('p3-var-cost').value;
-                }
-                calculateTab2();
-                calculateTab3();
-            }
-
-            function calculateTab2() {
-                const fixedCost = Math.max(0, parseFloat(document.getElementById('p2-fixed-cost').value) || 0);
-                state.calculatedFixedCost = fixedCost;
-
-                const varCost = Math.max(0, parseFloat(document.getElementById('p2-var-cost').value) || 0);
-                state.calculatedVarCost = varCost;
-
-                const sellingPrice = Math.max(0, parseFloat(document.getElementById('p2-selling-price').value) || 0);
-                const uLabel = state.unitLabel || 'Unit';
-
-                const warningBox = document.getElementById('p2-warning');
-                const cm = sellingPrice - varCost;
-
-                document.getElementById('res-p2-cm').textContent = formatRM(cm);
-
-                if (sellingPrice > 0) {
-                    const varPct = Math.min(100, Math.max(0, (varCost / sellingPrice) * 100));
-                    const cmPct = Math.max(0, 100 - varPct);
-                    document.getElementById('p2-var-pct').textContent = `${varPct.toFixed(0)}%`;
-                    document.getElementById('p2-cm-pct').textContent = `${cmPct.toFixed(0)}%`;
-                    document.getElementById('p2-bar-var').style.width = `${varPct}%`;
-                    document.getElementById('p2-bar-cm').style.width = `${cmPct}%`;
-                } else {
-                    document.getElementById('p2-var-pct').textContent = '0%';
-                    document.getElementById('p2-cm-pct').textContent = '0%';
-                    document.getElementById('p2-bar-var').style.width = '0%';
-                    document.getElementById('p2-bar-cm').style.width = '0%';
-                }
-
-                if (sellingPrice > 0 && cm <= 0) {
-                    warningBox.classList.remove('hidden');
-                    document.getElementById('res-tpm-units').textContent = '—';
-                    document.getElementById('res-tpm-exact').textContent = 'Harga perlu lebih tinggi dari kos';
-                    document.getElementById('res-tpm-rm').textContent = '—';
-                    document.getElementById('p2-story-box').innerHTML = `☕ <strong>Perhatian:</strong> Setiap unit yang dijual sekarang tidak menghasilkan baki untuk tampung kos tetap.`;
-                    state.tpmUnits = 0;
-                    state.tpmRM = 0;
-                    return;
-                } else {
-                    warningBox.classList.add('hidden');
-                }
-
-                if (cm > 0 && fixedCost > 0) {
-                    const exactUnits = fixedCost / cm;
-                    const roundedUnits = Math.ceil(exactUnits);
-                    const tpmRM = roundedUnits * sellingPrice;
-
-                    state.tpmUnits = roundedUnits;
-                    state.tpmRM = tpmRM;
-
-                    document.getElementById('res-tpm-units').textContent = `${roundedUnits.toLocaleString('en-MY')} ${uLabel}`;
-                    document.getElementById('res-tpm-exact').textContent = `Tepat: ${exactUnits.toFixed(2)} ${uLabel.toLowerCase()} (dibundarkan ke atas)`;
-                    document.getElementById('res-tpm-rm').textContent = formatRM(tpmRM);
-
-                    const prodTitle = state.productName ? `<strong>${escapeHtml(state.productName)}</strong>` : 'produk anda';
-                    document.getElementById('p2-story-box').innerHTML = `
-                        🎯 Anda perlu menjual sekurang-kurangnya <strong>${roundedUnits.toLocaleString('en-MY')} ${escapeHtml(uLabel)}</strong> ${prodTitle} (bersamaan jualan <strong>${formatRM(tpmRM)}</strong>) untuk pulang modal. Jualan ke-${(roundedUnits + 1).toLocaleString('en-MY')} dan seterusnya adalah <strong>untung bersih</strong> anda!
-                    `;
-                } else {
-                    state.tpmUnits = 0;
-                    state.tpmRM = 0;
-                    document.getElementById('res-tpm-units').textContent = `0 ${uLabel}`;
-                    document.getElementById('res-tpm-exact').textContent = `Tepat: 0.00 ${uLabel.toLowerCase()}`;
-                    document.getElementById('res-tpm-rm').textContent = 'RM 0.00';
-                    document.getElementById('p2-story-box').innerHTML = `Masukkan <strong>Kos Tetap</strong>, <strong>Harga Jualan</strong> dan <strong>Kos Berubah</strong> untuk melihat titik pulang modal anda! ✨`;
-                }
-            }
-
-            function calculateTab3() {
-                const targetProfit = Math.max(0, parseFloat(document.getElementById('p3-target-profit').value) || 0);
-                const fixedCost = state.calculatedFixedCost;
-                const sellingPrice = Math.max(0, parseFloat(document.getElementById('p3-selling-price').value) || 0);
-                const varCost = state.calculatedVarCost;
-                const uLabel = state.unitLabel || 'Unit';
-
-                const warningBox = document.getElementById('p3-warning');
-                const cm = sellingPrice - varCost;
-
-                if (sellingPrice > 0 && cm <= 0) {
-                    warningBox.classList.remove('hidden');
-                    document.getElementById('res-target-units').textContent = '—';
-                    document.getElementById('res-target-exact').textContent = 'Harga perlu lebih tinggi dari kos';
-                    document.getElementById('res-target-rm').textContent = '—';
-                    document.getElementById('p3-motivation-box').innerHTML = `☕ <strong>Perhatian:</strong> Harga Jualan Seunit (${formatRM(sellingPrice)}) mestilah lebih tinggi daripada Kos Berubah Seunit (${formatRM(varCost)}) untuk menjana keuntungan.`;
-                    state.targetUnits = 0;
-                    state.targetRM = 0;
-                    return;
-                } else {
-                    warningBox.classList.add('hidden');
-                }
-
-                if (sellingPrice > 0 && cm > 0 && (fixedCost > 0 || targetProfit > 0)) {
-                    const exactUnits = (fixedCost + targetProfit) / cm;
-                    const roundedUnits = Math.ceil(exactUnits);
-                    const targetRM = roundedUnits * sellingPrice;
-
-                    const totalVarCost = roundedUnits * varCost;
-                    const actualProfit = targetRM - totalVarCost - fixedCost;
-
-                    state.targetUnits = roundedUnits;
-                    state.targetRM = targetRM;
-
-                    document.getElementById('res-target-units').textContent = `${roundedUnits.toLocaleString('en-MY')} ${uLabel}`;
-                    document.getElementById('res-target-exact').textContent = `Tepat: ${exactUnits.toFixed(2)} ${uLabel.toLowerCase()} (dibundarkan ke atas)`;
-                    document.getElementById('res-target-rm').textContent = formatRM(targetRM);
-
-                    document.getElementById('p3-total-rev-badge').textContent = `Jumlah: ${formatRM(targetRM)}`;
-                    document.getElementById('p3-leg-units').textContent = `${roundedUnits.toLocaleString('en-MY')} ${uLabel.toLowerCase()}`;
-                    document.getElementById('p3-leg-var').textContent = formatRM(totalVarCost);
-                    document.getElementById('p3-leg-fix').textContent = formatRM(fixedCost);
-                    document.getElementById('p3-leg-prof').textContent = formatRM(actualProfit);
-
-                    if (targetRM > 0) {
-                        const pVar = (totalVarCost / targetRM) * 100;
-                        const pFix = (fixedCost / targetRM) * 100;
-                        const pProf = Math.max(0, 100 - pVar - pFix);
-
-                        document.getElementById('p3-bar-var').style.width = `${pVar}%`;
-                        document.getElementById('p3-bar-fix').style.width = `${pFix}%`;
-                        document.getElementById('p3-bar-prof').style.width = `${pProf}%`;
-                    }
-
-                    const dailyUnits = Math.ceil(roundedUnits / 30);
-                    const prodTitle = state.productName ? `<strong>${escapeHtml(state.productName)}</strong>` : 'produk';
-                    document.getElementById('p3-motivation-box').innerHTML = `
-                        🌟 <strong>Hebat!</strong> Untuk raih untung bersih <strong>${formatRM(targetProfit)}</strong>, sasaran anda ialah <strong>${roundedUnits.toLocaleString('en-MY')} ${escapeHtml(uLabel)}</strong> ${prodTitle}. Jika dibahagi 30 hari, anda cuma perlu jual sekitar <strong>${dailyUnits} ${escapeHtml(uLabel.toLowerCase())} sehari</strong> sahaja!
-                    `;
-                } else {
-                    state.targetUnits = 0;
-                    state.targetRM = 0;
-                    document.getElementById('res-target-units').textContent = `0 ${uLabel}`;
-                    document.getElementById('res-target-exact').textContent = `Tepat: 0.00 ${uLabel.toLowerCase()}`;
-                    document.getElementById('res-target-rm').textContent = 'RM 0.00';
-                    document.getElementById('p3-total-rev-badge').textContent = 'Jumlah: RM 0.00';
-                    document.getElementById('p3-leg-units').textContent = `0 ${uLabel.toLowerCase()}`;
-                    document.getElementById('p3-leg-var').textContent = 'RM 0.00';
-                    document.getElementById('p3-leg-fix').textContent = 'RM 0.00';
-                    document.getElementById('p3-leg-prof').textContent = 'RM 0.00';
-                    document.getElementById('p3-bar-var').style.width = '0%';
-                    document.getElementById('p3-bar-fix').style.width = '0%';
-                    document.getElementById('p3-bar-prof').style.width = '0%';
-
-                    if (targetProfit > 0 && sellingPrice <= 0) {
-                        document.getElementById('p3-motivation-box').innerHTML = `💵 Sila masukkan <strong>Harga Jualan Seunit (RM)</strong> di sebelah kiri untuk mengira bilangan unit yang perlu dijual!`;
-                    } else if (sellingPrice > 0 && targetProfit <= 0 && fixedCost <= 0) {
-                        document.getElementById('p3-motivation-box').innerHTML = `🌟 Sila masukkan <strong>Sasaran Untung Bersih Diingini (RM)</strong> di sebelah kiri untuk melihat pelan jualan anda!`;
-                    } else {
-                        document.getElementById('p3-motivation-box').innerHTML = `Tetapkan <strong>Sasaran Untung</strong> dan <strong>Harga Jualan Seunit</strong> di sebelah kiri untuk melihat pelan jualan anda! 💪`;
-                    }
-                }
-            }
-
-            // =================================================================
-            // CONTOH KIRAAN & RESET
-            // =================================================================
-            function resetTab(tabNum) {
-                if (tabNum === 1) {
-                    document.getElementById('p1-units').value = 10;
-                    const shareInput = document.getElementById('p1-menu-share-count');
-                    if (shareInput) shareInput.value = 1;
-                    state.materials = [{ id: 1, name: '', qty: '1', unit: 'Ktt', cost: '' }, { id: 2, name: '', qty: '1', unit: 'Ktt', cost: '' }];
-                    state.labors = [{ id: 1, name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' }];
-                    state.overheads = [{ id: 1, name: '', cost: '' }];
-                    renderAllItemLists();
-                    calculateTab1();
-                    showToast('Senarai kos produk telah dikosongkan.', '🔄', 'biru');
-                } else if (tabNum === 2) {
-                    document.getElementById('p2-fixed-cost').value = '';
-                    document.getElementById('p2-selling-price').value = '';
-                    document.getElementById('p2-var-cost').value = '';
-                    syncSharedInputs(2);
-                    showToast('Borang TPM telah dikosongkan.', '🔄', 'coklat');
-                } else if (tabNum === 3) {
-                    document.getElementById('p3-target-profit').value = '';
-                    calculateTab3();
-                    showToast('Sasaran untung telah dikosongkan.', '🔄', 'biru');
-                }
-            }
-
-            function copySummaryReport() {
-                const prod = state.productName || 'Produk / Servis Saya';
-                const unitCost = formatRM(state.calculatedUnitCost);
-                const sellingPrice = formatRM(parseFloat(document.getElementById('p3-selling-price').value) || 0);
-                const fixedCost = formatRM(state.calculatedFixedCost);
-                const targetProfit = formatRM(parseFloat(document.getElementById('p3-target-profit').value) || 0);
-
-                const summaryText =
-`📊 RINGKASAN KIRAAN iKIRA3
-🏷️ Produk: ${prod}
----------------------------------
-1️⃣ Kos Produk Seunit: ${unitCost}
-💵 Harga Jualan Seunit: ${sellingPrice}
-🏢 Kos Tetap Bulanan: ${fixedCost}
----------------------------------
-2️⃣ Titik Pulang Modal (TPM):
-   • ${state.tpmUnits} unit (${formatRM(state.tpmRM)})
----------------------------------
-3️⃣ Sasaran Untung (${targetProfit}):
-   • Perlu Jual: ${state.targetUnits} unit (${formatRM(state.targetRM)})
----------------------------------
-Dikira menggunakan sistem iKIRA3 🧮`;
-
-                const tempArea = document.createElement('textarea');
-                tempArea.value = summaryText;
-                tempArea.style.position = 'fixed';
-                tempArea.style.left = '-9999px';
-                document.body.appendChild(tempArea);
-                tempArea.select();
-
-                try {
-                    document.execCommand('copy');
-                    showToast('Ringkasan kiraan berjaya disalin!', '📋', 'biru');
-                } catch (err) {
-                    showToast('Maaf, gagal menyalin teks.', '☕', 'coklat');
-                }
-                document.body.removeChild(tempArea);
-            }
-
-            // =================================================================
-            // SAMBUNGKAN SEMUA EVENT LISTENER APABILA DOM SEDIA
-            // =================================================================
-            document.addEventListener('DOMContentLoaded', () => {
-                loadStoredData();
-                renderProductDropdown();
-                renderAllItemLists();
-                calculateTab1();
-                calculateTab2();
-                calculateTab3();
-
-                // 1. Borang Log Masuk Utama
-                const loginForm = document.getElementById('login-form');
-                if (loginForm) {
-                    loginForm.addEventListener('submit', (e) => {
-                        e.preventDefault();
-                        const bizName = document.getElementById('login-business-name').value.trim() || 'Usahawan iKIRA3';
-                        const email = document.getElementById('login-email').value.trim() || 'Papan Pemuka Perniagaan';
-                        enterDashboard({
-                            name: bizName,
-                            email: email,
-                            mode: 'account'
-                        });
-                        showToast(`Selamat datang ke dashboard, ${bizName}!`, '🎉', 'biru');
+                        row.querySelector('[data-line-total]').textContent = formatRM(getLaborItemMonthlyCost(item));
+                        calculateTab1();
                     });
                 }
 
-                // 2. Butang Log Keluar
-                const btnLogout = document.getElementById('btn-logout');
-                if (btnLogout) {
-                    btnLogout.addEventListener('click', exitToLogin);
-                }
-
-                // 3. Papar skrin Log Masuk dahulu, dan tawarkan butang sambung jika ada sesi lama
-                try {
-                    const savedProf = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || 'null');
-                    if (savedProf && savedProf.name) {
-                        const resumeWrap = document.getElementById('resume-session-wrapper');
-                        const resumeName = document.getElementById('resume-biz-name');
-                        const bizInput = document.getElementById('login-business-name');
-                        const emailInput = document.getElementById('login-email');
-
-                        if (bizInput) bizInput.value = savedProf.name;
-                        if (emailInput && savedProf.email && savedProf.email !== 'Papan Pemuka Perniagaan') {
-                            emailInput.value = savedProf.email;
-                        }
-                        if (resumeName) resumeName.textContent = savedProf.name;
-                        if (resumeWrap) resumeWrap.classList.remove('hidden');
-
-                        const btnResume = document.getElementById('btn-resume-session');
-                        if (btnResume) {
-                            btnResume.addEventListener('click', () => {
-                                enterDashboard(savedProf);
-                                showToast(`Sesi disambung semula, ${savedProf.name}!`, '🎉', 'biru');
-                            });
-                        }
-                    }
-                } catch (e) {}
-
-                // 5. Navigasi Tab
-                document.getElementById('tab-btn-1').addEventListener('click', () => switchTab(1));
-                document.getElementById('tab-btn-2').addEventListener('click', () => switchTab(2));
-                document.getElementById('tab-btn-3').addEventListener('click', () => switchTab(3));
-                document.getElementById('btn-goto-tab2').addEventListener('click', () => switchTab(2));
-                document.getElementById('btn-back-tab1').addEventListener('click', () => switchTab(1));
-                document.getElementById('btn-goto-tab3').addEventListener('click', () => switchTab(3));
-                document.getElementById('btn-back-tab2').addEventListener('click', () => switchTab(2));
-
-                // 6. Dropdown Produk & Modal Tambah Menu
-                document.getElementById('p1-product-select').addEventListener('change', (e) => {
-                    state.productName = e.target.value;
-                    syncProductNameUI(e.target.value);
+                row.querySelector('[data-field="name"]').addEventListener('input', (e) => {
+                    item.name = e.target.value;
                 });
-
-                document.getElementById('btn-open-add-menu').addEventListener('click', () => {
-                    document.getElementById('new-menu-name').value = '';
-                    document.getElementById('modal-add-menu').classList.remove('hidden');
-                    setTimeout(() => document.getElementById('new-menu-name').focus(), 50);
-                });
-                document.getElementById('btn-close-add-menu').addEventListener('click', () => {
-                    document.getElementById('modal-add-menu').classList.add('hidden');
-                });
-                document.getElementById('btn-cancel-add-menu').addEventListener('click', () => {
-                    document.getElementById('modal-add-menu').classList.add('hidden');
-                });
-                document.getElementById('new-menu-name').addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        saveNewMenu();
-                    }
-                });
-                document.getElementById('btn-save-new-menu').addEventListener('click', saveNewMenu);
-                document.getElementById('btn-delete-menu').addEventListener('click', deleteCurrentMenu);
-
-                // 7. Input Kuantiti & Tambah Baris Bahan / Buruh
-                ['p1-units', 'p1-unit-label', 'p1-items-per-set', 'p1-sub-unit-label', 'p1-menu-share-count'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.addEventListener('input', calculateTab1);
-                });
-
-                const btnSyncMenuCount = document.getElementById('btn-sync-menu-count');
-                if (btnSyncMenuCount) {
-                    btnSyncMenuCount.addEventListener('click', () => {
-                        const totalMenus = Math.max(1, state.menus.length);
-                        const shareInput = document.getElementById('p1-menu-share-count');
-                        if (shareInput) {
-                            shareInput.value = totalMenus;
-                            calculateTab1();
-                            showToast(`Kos Buruh & Overhed dibahagikan dengan ${totalMenus} menu berdaftar!`, '🍽️', 'biru');
-                        }
-                    });
-                }
-
-                document.getElementById('btn-add-mat').addEventListener('click', () => {
-                    state.materials.push({ id: Date.now() + Math.random(), name: '', qty: '1', unit: 'Ktt', cost: '' });
-                    renderMaterialRows();
+                row.querySelector('[data-field="mode"]').addEventListener('change', (e) => {
+                    item.mode = e.target.value;
+                    renderLaborRows();
                     calculateTab1();
                 });
-
-                document.getElementById('btn-add-lab').addEventListener('click', () => {
-                    state.labors.push({ id: Date.now() + Math.random(), name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' });
+                row.querySelector('[data-action="remove"]').addEventListener('click', () => {
+                    if (state.labors.length > 1) {
+                        state.labors = state.labors.filter(l => l.id !== item.id);
+                    } else {
+                        item.name = '';
+                        item.cost = '';
+                        item.hours = '';
+                        item.rate = '';
+                        item.days = '26';
+                    }
                     renderLaborRows();
                     calculateTab1();
                 });
 
-                const btnAddOvh = document.getElementById('btn-add-ovh');
-                if (btnAddOvh) {
-                    btnAddOvh.addEventListener('click', () => {
-                        state.overheads.push({ id: Date.now() + Math.random(), name: '', cost: '' });
-                        renderOverheadRows();
-                        calculateTab1();
-                    });
+                container.appendChild(row);
+            });
+        }
+
+        function renderSimpleCostList(containerId, listKey, placeholderText, onUpdate) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+
+            state[listKey].forEach((item, index) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2';
+                row.innerHTML = `
+                    <input type="text" data-field="name" placeholder="${placeholderText} #${index + 1}"
+                        value="${escapeHtml(item.name)}"
+                        class="cute-input flex-1 min-w-0 rounded-xl border border-coklat-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-coklat-900">
+                    <div class="relative w-32 shrink-0">
+                        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-biru-700">RM</span>
+                        <input type="number" data-field="cost" min="0" step="0.01" placeholder="0.00"
+                            value="${escapeHtml(item.cost)}"
+                            class="cute-input w-full rounded-xl border border-biru-200 bg-white pl-9 pr-2.5 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right">
+                    </div>
+                    <button type="button" data-action="remove" title="Padam baris"
+                        class="w-8 h-8 rounded-xl bg-white hover:bg-coklat-100 text-coklat-600 hover:text-coklat-900 border border-coklat-200 flex items-center justify-center shrink-0 cursor-pointer">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                `;
+
+                row.querySelector('[data-field="name"]').addEventListener('input', (e) => {
+                    item.name = e.target.value;
+                });
+                row.querySelector('[data-field="cost"]').addEventListener('input', (e) => {
+                    item.cost = e.target.value;
+                    onUpdate();
+                });
+                row.querySelector('[data-action="remove"]').addEventListener('click', () => {
+                    if (state[listKey].length > 1) {
+                        state[listKey] = state[listKey].filter(x => x.id !== item.id);
+                    } else {
+                        item.name = '';
+                        item.cost = '';
+                    }
+                    renderSimpleCostList(containerId, listKey, placeholderText, onUpdate);
+                    onUpdate();
+                });
+
+                container.appendChild(row);
+            });
+        }
+
+        function calculateTab1() {
+            const units = Math.max(1, parseInt(document.getElementById('p1-units').value, 10) || 1);
+            const unitLabel = (document.getElementById('p1-unit-label')?.value || '').trim() || 'Set';
+            const itemsPerSet = Math.max(1, parseInt(document.getElementById('p1-items-per-set')?.value, 10) || 1);
+            const subUnitLabel = (document.getElementById('p1-sub-unit-label')?.value || '').trim() || 'ketul';
+            const menuShareCount = Math.max(1, parseInt(document.getElementById('p1-menu-share-count')?.value, 10) || 1);
+
+            state.unitLabel = unitLabel;
+            state.itemsPerSet = itemsPerSet;
+            state.subUnitLabel = subUnitLabel;
+            state.menuShareCount = menuShareCount;
+
+            const refEl = document.getElementById('p1-unit-label-ref');
+            if (refEl) refEl.textContent = unitLabel;
+
+            const shareFormulaEl = document.getElementById('p1-share-formula-text');
+            if (shareFormulaEl) shareFormulaEl.textContent = `÷ ${menuShareCount} menu`;
+
+            const matTotal = state.materials.reduce((sum, item) => {
+                const qty = Math.max(0, parseFloat(item.qty) || 0);
+                const cost = Math.max(0, parseFloat(item.cost) || 0);
+                return sum + (qty * cost);
+            }, 0);
+
+            const rawLabTotal = state.labors.reduce((sum, item) => sum + getLaborItemMonthlyCost(item), 0);
+            const rawOvhTotal = state.overheads.reduce((sum, item) => sum + Math.max(0, parseFloat(item.cost) || 0), 0);
+
+            const labTotal = rawLabTotal / menuShareCount;
+            const ovhTotal = rawOvhTotal / menuShareCount;
+
+            const grandTotal = matTotal + labTotal + ovhTotal;
+            const unitCost = grandTotal / units;
+            const subUnitCost = unitCost / itemsPerSet;
+            state.calculatedUnitCost = unitCost;
+            state.calculatedMatUnitCost = matTotal / units;
+            state.calculatedOvhTotal = ovhTotal;
+
+            document.getElementById('mat-list-subtotal').textContent = formatRM(matTotal);
+            document.getElementById('lab-list-subtotal').textContent = formatRM(rawLabTotal);
+            const ovhSubEl = document.getElementById('ovh-list-subtotal');
+            if (ovhSubEl) ovhSubEl.textContent = formatRM(rawOvhTotal);
+
+            const labShareBadge = document.getElementById('lab-share-badge');
+            const ovhShareBadge = document.getElementById('ovh-share-badge');
+            const labNote = document.getElementById('res-lab-share-note');
+            const ovhNote = document.getElementById('res-ovh-share-note');
+
+            if (menuShareCount > 1) {
+                if (labShareBadge) {
+                    labShareBadge.classList.remove('hidden');
+                    document.getElementById('lab-share-div').textContent = `÷${menuShareCount}`;
+                    document.getElementById('lab-share-subtotal').textContent = formatRM(labTotal);
+                }
+                if (ovhShareBadge) {
+                    ovhShareBadge.classList.remove('hidden');
+                    document.getElementById('ovh-share-div').textContent = `÷${menuShareCount}`;
+                    document.getElementById('ovh-share-subtotal').textContent = formatRM(ovhTotal);
+                }
+                if (labNote) labNote.textContent = `(÷ ${menuShareCount} menu)`;
+                if (ovhNote) ovhNote.textContent = `(÷ ${menuShareCount} menu)`;
+            } else {
+                if (labShareBadge) labShareBadge.classList.add('hidden');
+                if (ovhShareBadge) ovhShareBadge.classList.add('hidden');
+                if (labNote) labNote.textContent = '';
+                if (ovhNote) ovhNote.textContent = '';
+            }
+
+            document.getElementById('res-mat-total').textContent = formatRM(matTotal);
+            document.getElementById('res-lab-total').textContent = formatRM(labTotal);
+            const resOvhEl = document.getElementById('res-ovh-total');
+            if (resOvhEl) resOvhEl.textContent = formatRM(ovhTotal);
+            document.getElementById('res-total-prod-cost').textContent = formatRM(grandTotal);
+            document.getElementById('res-units-display').textContent = `${units.toLocaleString('en-MY')} ${unitLabel}`;
+            document.getElementById('res-unit-cost').textContent = formatRM(unitCost);
+            document.getElementById('header-unit-cost').textContent = `${formatRM(unitCost)} / ${unitLabel}`;
+
+            const titleUnitEl = document.getElementById('res-unit-type-title');
+            const subUnitEl = document.getElementById('res-unit-type-sub');
+            const badgeEl = document.getElementById('res-sub-unit-badge');
+            const badgeTextEl = document.getElementById('res-sub-unit-text');
+
+            if (titleUnitEl) titleUnitEl.textContent = unitLabel;
+            if (subUnitEl) subUnitEl.textContent = unitLabel;
+            if (badgeEl && badgeTextEl) {
+                if (itemsPerSet > 1) {
+                    badgeEl.classList.remove('hidden');
+                    badgeTextEl.textContent = `1 ${unitLabel} = ${itemsPerSet} ${subUnitLabel} • Kos 1 ${subUnitLabel}: ${formatRM(subUnitCost)}`;
+                } else {
+                    badgeEl.classList.add('hidden');
+                }
+            }
+
+            if (grandTotal > 0) {
+                const pMat = (matTotal / grandTotal) * 100;
+                const pLab = (labTotal / grandTotal) * 100;
+                const pOvh = Math.max(0, 100 - pMat - pLab);
+                document.getElementById('bar-mat').style.width = `${pMat}%`;
+                document.getElementById('bar-lab').style.width = `${pLab}%`;
+                const barOvh = document.getElementById('bar-ovh');
+                if (barOvh) barOvh.style.width = `${pOvh}%`;
+            } else {
+                document.getElementById('bar-mat').style.width = '34%';
+                document.getElementById('bar-lab').style.width = '33%';
+                const barOvh = document.getElementById('bar-ovh');
+                if (barOvh) barOvh.style.width = '33%';
+            }
+
+            const p2Fix = document.getElementById('p2-fixed-cost');
+            const p3Fix = document.getElementById('p3-fixed-cost');
+            const p2Var = document.getElementById('p2-var-cost');
+            const p3Var = document.getElementById('p3-var-cost');
+            const fixStr = ovhTotal > 0 ? ovhTotal.toFixed(2) : '';
+            const varStr = state.calculatedMatUnitCost > 0 ? state.calculatedMatUnitCost.toFixed(2) : '';
+
+            if (p2Fix) p2Fix.value = fixStr;
+            if (p3Fix) p3Fix.value = fixStr;
+            if (p2Var) p2Var.value = varStr;
+            if (p3Var) p3Var.value = varStr;
+
+            calculateTab2();
+            calculateTab3();
+        }
+
+        // =================================================================
+        // SIMPAN, MUATKAN, EDIT & PADAM REKOD TERSIMPAN (CLOUD FIRESTORE)
+        // =================================================================
+        async function saveCurrentRecord() {
+            if (!state.currentUser) {
+                showToast('Sila log masuk dahulu untuk menyimpan rekod ke awan.', '🔐', 'coklat');
+                return;
+            }
+
+            calculateTab1();
+            calculateTab2();
+            calculateTab3();
+
+            const units = Math.max(1, parseInt(document.getElementById('p1-units').value, 10) || 1);
+            const sellingPrice = Math.max(0, parseFloat(document.getElementById('p2-selling-price').value) || 0);
+            const targetProfit = Math.max(0, parseFloat(document.getElementById('p3-target-profit').value) || 0);
+            const isUpdate = Boolean(state.editingFullRecordId);
+            const recordId = state.editingFullRecordId || ('rec-' + Date.now());
+
+            const recordPayload = {
+                id: recordId,
+                productName: state.productName || 'Produk / Servis Utama',
+                savedAt: new Date().toLocaleString('ms-MY', { dateStyle: 'medium', timeStyle: 'short' }),
+                timestamp: Date.now(),
+                units: units,
+                unitLabel: state.unitLabel || 'Set',
+                itemsPerSet: state.itemsPerSet || 5,
+                subUnitLabel: state.subUnitLabel || 'ketul',
+                menuShareCount: state.menuShareCount || 1,
+                materials: JSON.parse(JSON.stringify(state.materials)),
+                labors: JSON.parse(JSON.stringify(state.labors)),
+                overheads: JSON.parse(JSON.stringify(state.overheads)),
+                unitCost: state.calculatedUnitCost,
+                fixedCostTotal: state.calculatedFixedCost,
+                varCostTotal: state.calculatedVarCost,
+                sellingPrice: sellingPrice,
+                targetProfit: targetProfit,
+                tpmUnits: state.tpmUnits,
+                tpmRM: state.tpmRM,
+                targetUnits: state.targetUnits,
+                targetRM: state.targetRM
+            };
+
+            try {
+                await setDoc(doc(db, 'users', state.currentUser.uid, 'records', recordId), recordPayload);
+                state.editingFullRecordId = null;
+                if (isUpdate) {
+                    showToast(`Rekod "${recordPayload.productName}" berjaya dikemas kini di awan!`, '✅', 'biru');
+                } else {
+                    showToast(`Rekod "${recordPayload.productName}" berjaya disimpan ke awan!`, '☁️', 'biru');
+                }
+            } catch (err) {
+                console.error('Save record error:', err);
+                showToast('Gagal menyimpan rekod ke awan. Sila semak sambungan internet.', '⚠️', 'coklat');
+            }
+        }
+
+        function renderSavedRecordsList() {
+            const container = document.getElementById('saved-records-list');
+            if (!container) return;
+
+            if (!state.savedRecords || state.savedRecords.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 bg-coklat-50/70 rounded-2xl border-2 border-dashed border-coklat-300">
+                        <div class="text-4xl mb-2">📭</div>
+                        <h4 class="font-display font-bold text-base text-coklat-900">Tiada Rekod Tersimpan Lagi</h4>
+                        <p class="text-xs text-coklat-600 mt-1">Tekan butang <strong>"💾 Simpan Rekod"</strong> selepas membuat kiraan untuk menyimpannya di sini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            state.savedRecords.forEach(rec => {
+                const card = document.createElement('div');
+                card.className = 'bg-white border-2 border-coklat-200 hover:border-biru-300 rounded-2xl p-4 transition shadow-sm';
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h4 class="font-display font-bold text-base text-coklat-900 truncate">${escapeHtml(rec.productName)}</h4>
+                                <span class="text-[11px] font-bold bg-coklat-100 text-coklat-700 px-2 py-0.5 rounded-full">${escapeHtml(rec.savedAt || '')}</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5 text-xs">
+                                <div class="bg-biru-50 px-2.5 py-1.5 rounded-xl border border-biru-100">
+                                    <span class="block text-[10px] text-biru-700 font-bold">Kos Seunit</span>
+                                    <span class="font-extrabold text-biru-900">${formatRM(rec.unitCost)}</span>
+                                </div>
+                                <div class="bg-coklat-50 px-2.5 py-1.5 rounded-xl border border-coklat-200">
+                                    <span class="block text-[10px] text-coklat-700 font-bold">Harga Jual</span>
+                                    <span class="font-extrabold text-coklat-900">${formatRM(rec.sellingPrice)}</span>
+                                </div>
+                                <div class="bg-biru-50 px-2.5 py-1.5 rounded-xl border border-biru-100">
+                                    <span class="block text-[10px] text-biru-700 font-bold">TPM</span>
+                                    <span class="font-extrabold text-biru-900">${rec.tpmUnits || 0} Unit</span>
+                                </div>
+                                <div class="bg-coklat-50 px-2.5 py-1.5 rounded-xl border border-coklat-200">
+                                    <span class="block text-[10px] text-coklat-700 font-bold">Sasaran (${formatRM(rec.targetProfit)})</span>
+                                    <span class="font-extrabold text-coklat-900">${rec.targetUnits || 0} Unit</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex sm:flex-col items-center justify-end gap-1.5 shrink-0">
+                            <button type="button" data-action="load" class="btn-cute btn-biru px-3 py-1.5 rounded-xl font-bold text-xs w-full cursor-pointer">
+                                Muatkan 📥
+                            </button>
+                            <div class="flex items-center gap-1.5 w-full">
+                                <button type="button" data-action="edit" class="btn-cute btn-biru-lembut px-2.5 py-1.5 rounded-xl font-bold text-xs flex-1 cursor-pointer">
+                                    ✏️ Edit
+                                </button>
+                                <button type="button" data-action="delete" class="btn-cute btn-krim px-2.5 py-1.5 rounded-xl font-bold text-xs cursor-pointer" title="Padam Rekod">
+                                    🗑️
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                card.querySelector('[data-action="load"]').addEventListener('click', () => loadSavedRecord(rec.id));
+                card.querySelector('[data-action="edit"]').addEventListener('click', () => openEditRecordModal(rec.id));
+                card.querySelector('[data-action="delete"]').addEventListener('click', () => {
+                    state.pendingDeleteId = rec.id;
+                    document.getElementById('modal-confirm-delete').classList.remove('hidden');
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        async function loadSavedRecord(recordId) {
+            const rec = state.savedRecords.find(r => r.id === recordId);
+            if (!rec) return;
+
+            if (!state.menus.some(m => m.name === rec.productName)) {
+                const newMenuId = 'menu-' + Date.now();
+                const newMenu = { id: newMenuId, name: rec.productName, category: '', createdAt: Date.now() };
+                state.menus.push(newMenu);
+                if (state.currentUser) {
+                    setDoc(doc(db, 'users', state.currentUser.uid, 'menus', newMenuId), newMenu).catch(() => {});
+                }
+            }
+            state.productName = rec.productName;
+            renderProductDropdown();
+
+            document.getElementById('p1-units').value = rec.units || 10;
+            document.getElementById('p1-unit-label').value = rec.unitLabel || 'Set';
+            document.getElementById('p1-items-per-set').value = rec.itemsPerSet || 5;
+            document.getElementById('p1-sub-unit-label').value = rec.subUnitLabel || 'ketul';
+            const shareEl = document.getElementById('p1-menu-share-count');
+            if (shareEl) shareEl.value = rec.menuShareCount || 1;
+
+            state.materials = Array.isArray(rec.materials) && rec.materials.length > 0
+                ? JSON.parse(JSON.stringify(rec.materials))
+                : [{ id: 1, name: '', qty: '1', unit: 'Ktt', cost: '' }];
+            state.labors = Array.isArray(rec.labors) && rec.labors.length > 0
+                ? JSON.parse(JSON.stringify(rec.labors))
+                : [{ id: 1, name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' }];
+            state.overheads = Array.isArray(rec.overheads) && rec.overheads.length > 0
+                ? JSON.parse(JSON.stringify(rec.overheads))
+                : [{ id: 1, name: '', cost: '' }];
+
+            renderAllItemLists();
+            calculateTab1();
+
+            document.getElementById('p2-selling-price').value = rec.sellingPrice > 0 ? rec.sellingPrice : '';
+            document.getElementById('p3-selling-price').value = rec.sellingPrice > 0 ? rec.sellingPrice : '';
+            document.getElementById('p3-target-profit').value = rec.targetProfit > 0 ? rec.targetProfit : '';
+
+            calculateTab2();
+            calculateTab3();
+
+            document.getElementById('modal-records').classList.add('hidden');
+            showToast(`Rekod "${rec.productName}" berjaya dimuatkan!`, '📥', 'biru');
+        }
+
+        function openEditRecordModal(recordId) {
+            const rec = state.savedRecords.find(r => r.id === recordId);
+            if (!rec) return;
+
+            state.editingRecordId = recordId;
+            document.getElementById('edit-rec-name').value = rec.productName || '';
+            document.getElementById('edit-rec-units').value = rec.units || 1;
+            document.getElementById('edit-rec-price').value = rec.sellingPrice || 0;
+            document.getElementById('edit-rec-profit').value = rec.targetProfit || 0;
+
+            document.getElementById('modal-records').classList.add('hidden');
+            document.getElementById('modal-edit-record').classList.remove('hidden');
+        }
+
+        async function saveEditedRecord() {
+            const rec = state.savedRecords.find(r => r.id === state.editingRecordId);
+            if (!rec || !state.currentUser) return;
+
+            const newName = (document.getElementById('edit-rec-name').value || '').trim() || rec.productName;
+            const newUnits = Math.max(1, parseInt(document.getElementById('edit-rec-units').value, 10) || 1);
+            const newPrice = Math.max(0, parseFloat(document.getElementById('edit-rec-price').value) || 0);
+            const newProfit = Math.max(0, parseFloat(document.getElementById('edit-rec-profit').value) || 0);
+
+            const origUnits = Math.max(1, rec.units || 1);
+            const totalBatchCost = (rec.unitCost || 0) * origUnits;
+            const newUnitCost = totalBatchCost / newUnits;
+
+            const varCost = rec.varCostTotal || 0;
+            const fixedCost = rec.fixedCostTotal || 0;
+            const cm = newPrice - varCost;
+
+            let newTpmUnits = 0;
+            let newTpmRM = 0;
+            let newTargetUnits = 0;
+            let newTargetRM = 0;
+
+            if (cm > 0 && fixedCost > 0) {
+                newTpmUnits = Math.ceil(fixedCost / cm);
+                newTpmRM = newTpmUnits * newPrice;
+            }
+            if (newPrice > 0 && cm > 0 && (fixedCost > 0 || newProfit > 0)) {
+                newTargetUnits = Math.ceil((fixedCost + newProfit) / cm);
+                newTargetRM = newTargetUnits * newPrice;
+            }
+
+            const updatedRec = {
+                ...rec,
+                productName: newName,
+                units: newUnits,
+                unitCost: newUnitCost,
+                sellingPrice: newPrice,
+                targetProfit: newProfit,
+                tpmUnits: newTpmUnits,
+                tpmRM: newTpmRM,
+                targetUnits: newTargetUnits,
+                targetRM: newTargetRM,
+                savedAt: new Date().toLocaleString('ms-MY', { dateStyle: 'medium', timeStyle: 'short' }),
+                timestamp: Date.now()
+            };
+
+            try {
+                await setDoc(doc(db, 'users', state.currentUser.uid, 'records', rec.id), updatedRec);
+                state.editingRecordId = null;
+                document.getElementById('modal-edit-record').classList.add('hidden');
+                document.getElementById('modal-records').classList.remove('hidden');
+                showToast(`Rekod "${newName}" berjaya dikemas kini di awan!`, '✏️', 'biru');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal mengemas kini rekod.', '⚠️', 'coklat');
+            }
+        }
+
+        async function confirmDeleteRecord() {
+            if (!state.pendingDeleteId || !state.currentUser) return;
+            const delId = state.pendingDeleteId;
+            state.pendingDeleteId = null;
+            document.getElementById('modal-confirm-delete').classList.add('hidden');
+
+            try {
+                await deleteDoc(doc(db, 'users', state.currentUser.uid, 'records', delId));
+                showToast('Rekod telah dipadam dari awan.', '🗑️', 'coklat');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal memadam rekod.', '⚠️', 'coklat');
+            }
+        }
+
+        function resetTab(tabNum) {
+            if (tabNum === 1) {
+                state.editingFullRecordId = null;
+                document.getElementById('p1-units').value = 10;
+                document.getElementById('p1-unit-label').value = 'Set';
+                document.getElementById('p1-items-per-set').value = 5;
+                document.getElementById('p1-sub-unit-label').value = 'ketul';
+                const shareEl = document.getElementById('p1-menu-share-count');
+                if (shareEl) shareEl.value = 1;
+
+                state.materials = [
+                    { id: Date.now() + 1, name: '', qty: '1', unit: 'Ktt', cost: '' },
+                    { id: Date.now() + 2, name: '', qty: '1', unit: 'Ktt', cost: '' }
+                ];
+                state.labors = [
+                    { id: Date.now() + 3, name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' }
+                ];
+                state.overheads = [
+                    { id: Date.now() + 4, name: '', cost: '' }
+                ];
+                renderAllItemLists();
+                calculateTab1();
+                showToast('Langkah 1 telah dikosongkan semula.', '🔄', 'biru');
+            } else if (tabNum === 2) {
+                document.getElementById('p2-fixed-cost').value = '';
+                document.getElementById('p2-selling-price').value = '';
+                document.getElementById('p2-var-cost').value = '';
+                syncSharedInputs(2);
+                showToast('Langkah 2 (TPM) telah dikosongkan.', '🔄', 'coklat');
+            } else if (tabNum === 3) {
+                document.getElementById('p3-target-profit').value = '';
+                document.getElementById('p3-fixed-cost').value = '';
+                document.getElementById('p3-selling-price').value = '';
+                document.getElementById('p3-var-cost').value = '';
+                syncSharedInputs(3);
+                showToast('Langkah 3 (Sasaran Untung) telah dikosongkan.', '🔄', 'biru');
+            }
+        }
+
+        function copySummaryReport() {
+            const pName = state.productName || 'Produk / Servis Utama';
+            const uLabel = state.unitLabel || 'Set';
+            const sPrice = parseFloat(document.getElementById('p2-selling-price').value) || 0;
+            const tProfit = parseFloat(document.getElementById('p3-target-profit').value) || 0;
+
+            const summaryText = [
+                `📊 RINGKASAN KIRAAN iKIRA3`,
+                `Produk: ${pName}`,
+                `• Kos Produk Per ${uLabel}: ${formatRM(state.calculatedUnitCost)}`,
+                `• Kos Tetap Bulanan: ${formatRM(state.calculatedFixedCost)}`,
+                `• Harga Jualan Seunit: ${formatRM(sPrice)}`,
+                `• Kos Berubah Seunit: ${formatRM(state.calculatedVarCost)}`,
+                `• Titik Pulang Modal (TPM): ${state.tpmUnits} ${uLabel} (${formatRM(state.tpmRM)})`,
+                `• Sasaran Untung (${formatRM(tProfit)}): ${state.targetUnits} ${uLabel} (${formatRM(state.targetRM)})`
+            ].join('\n');
+
+            const textArea = document.createElement('textarea');
+            textArea.value = summaryText;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Ringkasan laporan berjaya disalin!', '📋', 'biru');
+            } catch (err) {
+                showToast('Gagal menyalin ringkasan.', '⚠️', 'coklat');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function syncSharedInputs(sourceTab) {
+            if (sourceTab === 2) {
+                document.getElementById('p3-fixed-cost').value = document.getElementById('p2-fixed-cost').value;
+                document.getElementById('p3-selling-price').value = document.getElementById('p2-selling-price').value;
+                document.getElementById('p3-var-cost').value = document.getElementById('p2-var-cost').value;
+            } else if (sourceTab === 3) {
+                document.getElementById('p2-fixed-cost').value = document.getElementById('p3-fixed-cost').value;
+                document.getElementById('p2-selling-price').value = document.getElementById('p3-selling-price').value;
+                document.getElementById('p2-var-cost').value = document.getElementById('p3-var-cost').value;
+            }
+            calculateTab2();
+            calculateTab3();
+        }
+
+        // =================================================================
+        // MODUL 2 & MODUL 3: KIRAAN TPM & SASARAN UNTUNG
+        // =================================================================
+        function calculateTab2() {
+            const fixedCost = Math.max(0, parseFloat(document.getElementById('p2-fixed-cost').value) || 0);
+            state.calculatedFixedCost = fixedCost;
+
+            const varCost = Math.max(0, parseFloat(document.getElementById('p2-var-cost').value) || 0);
+            state.calculatedVarCost = varCost;
+
+            const sellingPrice = Math.max(0, parseFloat(document.getElementById('p2-selling-price').value) || 0);
+            const uLabel = state.unitLabel || 'Unit';
+
+            const warningBox = document.getElementById('p2-warning');
+            const cm = sellingPrice - varCost;
+
+            document.getElementById('res-p2-cm').textContent = formatRM(cm);
+
+            if (sellingPrice > 0) {
+                const varPct = Math.min(100, Math.max(0, (varCost / sellingPrice) * 100));
+                const cmPct = Math.max(0, 100 - varPct);
+                document.getElementById('p2-var-pct').textContent = `${varPct.toFixed(0)}%`;
+                document.getElementById('p2-cm-pct').textContent = `${cmPct.toFixed(0)}%`;
+                document.getElementById('p2-bar-var').style.width = `${varPct}%`;
+                document.getElementById('p2-bar-cm').style.width = `${cmPct}%`;
+            } else {
+                document.getElementById('p2-var-pct').textContent = '0%';
+                document.getElementById('p2-cm-pct').textContent = '0%';
+                document.getElementById('p2-bar-var').style.width = '0%';
+                document.getElementById('p2-bar-cm').style.width = '0%';
+            }
+
+            if (sellingPrice > 0 && cm <= 0) {
+                warningBox.classList.remove('hidden');
+                document.getElementById('res-tpm-units').textContent = '—';
+                document.getElementById('res-tpm-exact').textContent = 'Harga perlu lebih tinggi dari kos';
+                document.getElementById('res-tpm-rm').textContent = '—';
+                document.getElementById('p2-story-box').innerHTML = `☕ <strong>Perhatian:</strong> Setiap unit yang dijual sekarang tidak menghasilkan baki untuk tampung kos tetap.`;
+                state.tpmUnits = 0;
+                state.tpmRM = 0;
+                return;
+            } else {
+                warningBox.classList.add('hidden');
+            }
+
+            if (cm > 0 && fixedCost > 0) {
+                const exactUnits = fixedCost / cm;
+                const roundedUnits = Math.ceil(exactUnits);
+                const tpmRM = roundedUnits * sellingPrice;
+
+                state.tpmUnits = roundedUnits;
+                state.tpmRM = tpmRM;
+
+                document.getElementById('res-tpm-units').textContent = `${roundedUnits.toLocaleString('en-MY')} ${uLabel}`;
+                document.getElementById('res-tpm-exact').textContent = `Tepat: ${exactUnits.toFixed(2)} ${uLabel.toLowerCase()} (dibundarkan ke atas)`;
+                document.getElementById('res-tpm-rm').textContent = formatRM(tpmRM);
+
+                const prodTitle = state.productName ? `<strong>${escapeHtml(state.productName)}</strong>` : 'produk anda';
+                document.getElementById('p2-story-box').innerHTML = `
+                    🎯 Anda perlu menjual sekurang-kurangnya <strong>${roundedUnits.toLocaleString('en-MY')} ${escapeHtml(uLabel)}</strong> ${prodTitle} (bersamaan jualan <strong>${formatRM(tpmRM)}</strong>) untuk pulang modal. Jualan ke-${(roundedUnits + 1).toLocaleString('en-MY')} dan seterusnya adalah <strong>untung bersih</strong> anda!
+                `;
+            } else {
+                state.tpmUnits = 0;
+                state.tpmRM = 0;
+                document.getElementById('res-tpm-units').textContent = `0 ${uLabel}`;
+                document.getElementById('res-tpm-exact').textContent = `Tepat: 0.00 ${uLabel.toLowerCase()}`;
+                document.getElementById('res-tpm-rm').textContent = 'RM 0.00';
+                document.getElementById('p2-story-box').innerHTML = `Masukkan <strong>Kos Tetap</strong>, <strong>Harga Jualan</strong> dan <strong>Kos Berubah</strong> untuk melihat titik pulang modal anda! ✨`;
+            }
+        }
+
+        function calculateTab3() {
+            const targetProfit = Math.max(0, parseFloat(document.getElementById('p3-target-profit').value) || 0);
+            const fixedCost = state.calculatedFixedCost;
+            const sellingPrice = Math.max(0, parseFloat(document.getElementById('p3-selling-price').value) || 0);
+            const varCost = state.calculatedVarCost;
+            const uLabel = state.unitLabel || 'Unit';
+
+            const warningBox = document.getElementById('p3-warning');
+            const cm = sellingPrice - varCost;
+
+            if (sellingPrice > 0 && cm <= 0) {
+                warningBox.classList.remove('hidden');
+                document.getElementById('res-target-units').textContent = '—';
+                document.getElementById('res-target-exact').textContent = 'Harga perlu lebih tinggi dari kos';
+                document.getElementById('res-target-rm').textContent = '—';
+                document.getElementById('p3-motivation-box').innerHTML = `☕ <strong>Perhatian:</strong> Harga Jualan Seunit (${formatRM(sellingPrice)}) mestilah lebih tinggi daripada Kos Berubah Seunit (${formatRM(varCost)}) untuk menjana keuntungan.`;
+                state.targetUnits = 0;
+                state.targetRM = 0;
+                return;
+            } else {
+                warningBox.classList.add('hidden');
+            }
+
+            if (sellingPrice > 0 && cm > 0 && (fixedCost > 0 || targetProfit > 0)) {
+                const exactUnits = (fixedCost + targetProfit) / cm;
+                const roundedUnits = Math.ceil(exactUnits);
+                const targetRM = roundedUnits * sellingPrice;
+
+                const totalVarCost = roundedUnits * varCost;
+                const actualProfit = targetRM - totalVarCost - fixedCost;
+
+                state.targetUnits = roundedUnits;
+                state.targetRM = targetRM;
+
+                document.getElementById('res-target-units').textContent = `${roundedUnits.toLocaleString('en-MY')} ${uLabel}`;
+                document.getElementById('res-target-exact').textContent = `Tepat: ${exactUnits.toFixed(2)} ${uLabel.toLowerCase()} (dibundarkan ke atas)`;
+                document.getElementById('res-target-rm').textContent = formatRM(targetRM);
+
+                document.getElementById('p3-total-rev-badge').textContent = `Jumlah: ${formatRM(targetRM)}`;
+                document.getElementById('p3-leg-units').textContent = `${roundedUnits.toLocaleString('en-MY')} ${uLabel.toLowerCase()}`;
+                document.getElementById('p3-leg-var').textContent = formatRM(totalVarCost);
+                document.getElementById('p3-leg-fix').textContent = formatRM(fixedCost);
+                document.getElementById('p3-leg-prof').textContent = formatRM(actualProfit);
+
+                if (targetRM > 0) {
+                    const pVar = (totalVarCost / targetRM) * 100;
+                    const pFix = (fixedCost / targetRM) * 100;
+                    const pProf = Math.max(0, 100 - pVar - pFix);
+
+                    document.getElementById('p3-bar-var').style.width = `${pVar}%`;
+                    document.getElementById('p3-bar-fix').style.width = `${pFix}%`;
+                    document.getElementById('p3-bar-prof').style.width = `${pProf}%`;
                 }
 
-                // 8. Pautan Kos Bahan Mentah & Kos Overhed -> TPM & Sasaran Untung
-                function applyCostsToNextSteps() {
-                    if (state.calculatedMatUnitCost > 0) {
-                        const varVal = state.calculatedMatUnitCost.toFixed(2);
-                        document.getElementById('p2-var-cost').value = varVal;
-                        document.getElementById('p3-var-cost').value = varVal;
-                    }
-                    if (state.calculatedOvhTotal > 0) {
-                        const fixVal = state.calculatedOvhTotal.toFixed(2);
-                        document.getElementById('p2-fixed-cost').value = fixVal;
-                        document.getElementById('p3-fixed-cost').value = fixVal;
-                    }
-                    calculateTab2();
-                    calculateTab3();
-                }
+                const dailyUnits = Math.ceil(roundedUnits / 30);
+                const prodTitle = state.productName ? `<strong>${escapeHtml(state.productName)}</strong>` : 'produk';
+                document.getElementById('p3-motivation-box').innerHTML = `
+                    🌟 <strong>Hebat!</strong> Untuk raih untung bersih <strong>${formatRM(targetProfit)}</strong>, sasaran anda ialah <strong>${roundedUnits.toLocaleString('en-MY')} ${escapeHtml(uLabel)}</strong> ${prodTitle}. Jika dibahagi 30 hari, anda cuma perlu jual sekitar <strong>${dailyUnits} ${escapeHtml(uLabel.toLowerCase())} sehari</strong> sahaja!
+                `;
+            } else {
+                state.targetUnits = 0;
+                state.targetRM = 0;
+                document.getElementById('res-target-units').textContent = `0 ${uLabel}`;
+                document.getElementById('res-target-exact').textContent = `Tepat: 0.00 ${uLabel.toLowerCase()}`;
+                document.getElementById('res-target-rm').textContent = 'RM 0.00';
+                document.getElementById('p3-total-rev-badge').textContent = 'Jumlah: RM 0.00';
+                document.getElementById('p3-leg-units').textContent = `0 ${uLabel.toLowerCase()}`;
+                document.getElementById('p3-leg-var').textContent = 'RM 0.00';
+                document.getElementById('p3-leg-fix').textContent = 'RM 0.00';
+                document.getElementById('p3-leg-prof').textContent = 'RM 0.00';
+                document.getElementById('p3-bar-var').style.width = '0%';
+                document.getElementById('p3-bar-fix').style.width = '0%';
+                document.getElementById('p3-bar-prof').style.width = '0%';
 
-                function applyOvhOnlyToFixedCost() {
-                    calculateTab1();
-                    if (state.calculatedOvhTotal <= 0) {
-                        showToast('Tiada kos overhed di Langkah 1 lagi. Sila isi senarai overhed dahulu.', '⚡', 'krim');
+                if (targetProfit > 0 && sellingPrice <= 0) {
+                    document.getElementById('p3-motivation-box').innerHTML = `💵 Sila masukkan <strong>Harga Jualan Seunit (RM)</strong> di sebelah kiri untuk mengira bilangan unit yang perlu dijual!`;
+                } else if (sellingPrice > 0 && targetProfit <= 0 && fixedCost <= 0) {
+                    document.getElementById('p3-motivation-box').innerHTML = `🌟 Sila masukkan <strong>Sasaran Untung Bersih Diingini (RM)</strong> di sebelah kiri untuk melihat pelan jualan anda!`;
+                } else {
+                    document.getElementById('p3-motivation-box').innerHTML = `Tetapkan <strong>Sasaran Untung</strong> dan <strong>Harga Jualan Seunit</strong> di sebelah kiri untuk melihat pelan jualan anda! 💪`;
+                }
+            }
+        }
+
+        // =================================================================
+        // SAMBUNGKAN SEMUA EVENT LISTENER & PEMANTAU FIREBASE AUTH
+        // =================================================================
+        function setAuthMode(mode) {
+            state.authMode = mode;
+            showAuthError('');
+            const tabLogin = document.getElementById('auth-tab-login');
+            const tabReg = document.getElementById('auth-tab-register');
+            const bizField = document.getElementById('business-name-field');
+            const submitText = document.getElementById('btn-submit-login-text');
+            const forgotBtn = document.getElementById('btn-forgot-password');
+
+            if (mode === 'register') {
+                tabReg.className = 'py-2 px-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-biru-600 text-white shadow-sm transition cursor-pointer';
+                tabLogin.className = 'py-2 px-3 rounded-xl font-display font-bold text-xs sm:text-sm text-coklat-800 hover:bg-white/60 transition cursor-pointer';
+                if (bizField) bizField.classList.remove('hidden');
+                if (submitText) submitText.textContent = 'Daftar Akaun & Masuk';
+                if (forgotBtn) forgotBtn.classList.add('hidden');
+            } else {
+                tabLogin.className = 'py-2 px-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-biru-600 text-white shadow-sm transition cursor-pointer';
+                tabReg.className = 'py-2 px-3 rounded-xl font-display font-bold text-xs sm:text-sm text-coklat-800 hover:bg-white/60 transition cursor-pointer';
+                if (bizField) bizField.classList.add('hidden');
+                if (submitText) submitText.textContent = 'Log Masuk ke Dashboard';
+                if (forgotBtn) forgotBtn.classList.remove('hidden');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProductDropdown();
+            renderAllItemLists();
+            calculateTab1();
+            calculateTab2();
+            calculateTab3();
+
+            // Tab Tukar Log Masuk / Daftar Akaun
+            const tabLogin = document.getElementById('auth-tab-login');
+            const tabReg = document.getElementById('auth-tab-register');
+            if (tabLogin) tabLogin.addEventListener('click', () => setAuthMode('login'));
+            if (tabReg) tabReg.addEventListener('click', () => setAuthMode('register'));
+
+            // Lupa Kata Laluan (Hantar Emel Reset)
+            const btnForgot = document.getElementById('btn-forgot-password');
+            if (btnForgot) {
+                btnForgot.addEventListener('click', async () => {
+                    const email = (document.getElementById('login-email')?.value || '').trim();
+                    if (!email) {
+                        showAuthError('Sila masukkan alamat emel anda dahulu untuk menetapkan semula kata laluan.');
                         return;
                     }
+                    try {
+                        await sendPasswordResetEmail(auth, email);
+                        showAuthError('');
+                        showToast(`Pautan tetapan semula kata laluan telah dihantar ke ${email}!`, '📧', 'biru');
+                    } catch (err) {
+                        showAuthError(translateFirebaseError(err.code));
+                    }
+                });
+            }
+
+            // 1. Borang Log Masuk / Daftar Akaun Firebase
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    showAuthError('');
+
+                    const email = (document.getElementById('login-email').value || '').trim();
+                    const password = document.getElementById('login-password').value || '';
+                    const bizName = (document.getElementById('login-business-name').value || '').trim() || 'Usahawan iKIRA3';
+                    const submitBtn = document.getElementById('btn-submit-login');
+                    const submitText = document.getElementById('btn-submit-login-text');
+
+                    if (!email || !password) {
+                        showAuthError('Sila masukkan emel dan kata laluan anda.');
+                        return;
+                    }
+
+                    if (submitBtn) submitBtn.disabled = true;
+                    const originalText = submitText ? submitText.textContent : '';
+                    if (submitText) submitText.textContent = 'Sedang menyambung... ⏳';
+
+                    try {
+                        if (state.authMode === 'register') {
+                            const cred = await createUserWithEmailAndPassword(auth, email, password);
+                            await updateProfile(cred.user, { displayName: bizName });
+                            await setDoc(doc(db, 'users', cred.user.uid, 'menus', 'def-1'), {
+                                id: 'def-1',
+                                name: 'Produk / Servis Utama',
+                                category: '',
+                                createdAt: Date.now()
+                            });
+                            showToast(`Akaun berjaya didaftarkan! Selamat datang, ${bizName}!`, '🎉', 'biru');
+                        } else {
+                            await signInWithEmailAndPassword(auth, email, password);
+                            showToast('Log masuk berjaya! Data awan disegerakkan.', '☁️', 'biru');
+                        }
+                    } catch (err) {
+                        console.error('Firebase Auth error:', err);
+                        showAuthError(translateFirebaseError(err.code));
+                    } finally {
+                        if (submitBtn) submitBtn.disabled = false;
+                        if (submitText) submitText.textContent = originalText;
+                    }
+                });
+            }
+
+            // 2. Butang Log Keluar
+            const btnLogout = document.getElementById('btn-logout');
+            if (btnLogout) {
+                btnLogout.addEventListener('click', exitToLogin);
+            }
+
+            // 3. Pantau Status Log Masuk Firebase secara automatik
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    enterDashboard(user);
+                } else {
+                    state.currentUser = null;
+                    document.getElementById('dashboard-screen').style.display = 'none';
+                    document.getElementById('login-screen').style.display = 'flex';
+                }
+            });
+
+            // 4. Navigasi Tab
+            document.getElementById('tab-btn-1').addEventListener('click', () => switchTab(1));
+            document.getElementById('tab-btn-2').addEventListener('click', () => switchTab(2));
+            document.getElementById('tab-btn-3').addEventListener('click', () => switchTab(3));
+            document.getElementById('btn-goto-tab2').addEventListener('click', () => switchTab(2));
+            document.getElementById('btn-back-tab1').addEventListener('click', () => switchTab(1));
+            document.getElementById('btn-goto-tab3').addEventListener('click', () => switchTab(3));
+            document.getElementById('btn-back-tab2').addEventListener('click', () => switchTab(2));
+
+            // 5. Dropdown Produk & Modal Tambah Menu
+            document.getElementById('p1-product-select').addEventListener('change', (e) => {
+                state.productName = e.target.value;
+                syncProductNameUI(e.target.value);
+            });
+
+            document.getElementById('btn-open-add-menu').addEventListener('click', () => {
+                document.getElementById('new-menu-name').value = '';
+                document.getElementById('modal-add-menu').classList.remove('hidden');
+                setTimeout(() => document.getElementById('new-menu-name').focus(), 50);
+            });
+            document.getElementById('btn-close-add-menu').addEventListener('click', () => {
+                document.getElementById('modal-add-menu').classList.add('hidden');
+            });
+            document.getElementById('btn-cancel-add-menu').addEventListener('click', () => {
+                document.getElementById('modal-add-menu').classList.add('hidden');
+            });
+            document.getElementById('new-menu-name').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveNewMenu();
+                }
+            });
+            document.getElementById('btn-save-new-menu').addEventListener('click', saveNewMenu);
+            document.getElementById('btn-delete-menu').addEventListener('click', deleteCurrentMenu);
+
+            // 6. Input Kuantiti & Tambah Baris Bahan / Buruh
+            ['p1-units', 'p1-unit-label', 'p1-items-per-set', 'p1-sub-unit-label', 'p1-menu-share-count'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', calculateTab1);
+            });
+
+            const btnSyncMenuCount = document.getElementById('btn-sync-menu-count');
+            if (btnSyncMenuCount) {
+                btnSyncMenuCount.addEventListener('click', () => {
+                    const totalMenus = Math.max(1, state.menus.length);
+                    const shareInput = document.getElementById('p1-menu-share-count');
+                    if (shareInput) {
+                        shareInput.value = totalMenus;
+                        calculateTab1();
+                        showToast(`Kos Buruh & Overhed dibahagikan dengan ${totalMenus} menu berdaftar!`, '🍽️', 'biru');
+                    }
+                });
+            }
+
+            document.getElementById('btn-add-mat').addEventListener('click', () => {
+                state.materials.push({ id: Date.now() + Math.random(), name: '', qty: '1', unit: 'Ktt', cost: '' });
+                renderMaterialRows();
+                calculateTab1();
+            });
+
+            document.getElementById('btn-add-lab').addEventListener('click', () => {
+                state.labors.push({ id: Date.now() + Math.random(), name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' });
+                renderLaborRows();
+                calculateTab1();
+            });
+
+            const btnAddOvh = document.getElementById('btn-add-ovh');
+            if (btnAddOvh) {
+                btnAddOvh.addEventListener('click', () => {
+                    state.overheads.push({ id: Date.now() + Math.random(), name: '', cost: '' });
+                    renderOverheadRows();
+                    calculateTab1();
+                });
+            }
+
+            // 7. Pautan Kos Bahan Mentah & Kos Overhed -> TPM & Sasaran Untung
+            function applyCostsToNextSteps() {
+                if (state.calculatedMatUnitCost > 0) {
+                    const varVal = state.calculatedMatUnitCost.toFixed(2);
+                    document.getElementById('p2-var-cost').value = varVal;
+                    document.getElementById('p3-var-cost').value = varVal;
+                }
+                if (state.calculatedOvhTotal > 0) {
                     const fixVal = state.calculatedOvhTotal.toFixed(2);
                     document.getElementById('p2-fixed-cost').value = fixVal;
                     document.getElementById('p3-fixed-cost').value = fixVal;
-                    calculateTab2();
-                    calculateTab3();
-                    showToast(`Kos Overhed (${formatRM(state.calculatedOvhTotal)}) berjaya dimasukkan sebagai Kos Tetap!`, '⚡', 'biru');
                 }
+                calculateTab2();
+                calculateTab3();
+            }
 
-                document.getElementById('btn-apply-to-next').addEventListener('click', () => {
-                    calculateTab1();
-                    if (state.calculatedMatUnitCost <= 0 && state.calculatedOvhTotal <= 0) {
-                        showToast('Sila masukkan senarai bahan mentah atau kos overhed dahulu ya!', '🤔', 'krim');
-                        return;
-                    }
-                    applyCostsToNextSteps();
-                    showToast('Kos Overhed & Bahan Mentah dipindahkan ke TPM & Untung!', '✨', 'biru');
-                    switchTab(2);
-                });
+            function applyOvhOnlyToFixedCost() {
+                calculateTab1();
+                if (state.calculatedOvhTotal <= 0) {
+                    showToast('Tiada kos overhed di Langkah 1 lagi. Sila isi senarai overhed dahulu.', '⚡', 'krim');
+                    return;
+                }
+                const fixVal = state.calculatedOvhTotal.toFixed(2);
+                document.getElementById('p2-fixed-cost').value = fixVal;
+                document.getElementById('p3-fixed-cost').value = fixVal;
+                calculateTab2();
+                calculateTab3();
+                showToast(`Kos Overhed (${formatRM(state.calculatedOvhTotal)}) berjaya dimasukkan sebagai Kos Tetap!`, '⚡', 'biru');
+            }
 
-                document.getElementById('btn-pull-tab1').addEventListener('click', () => {
+            document.getElementById('btn-apply-to-next').addEventListener('click', () => {
+                calculateTab1();
+                if (state.calculatedMatUnitCost <= 0 && state.calculatedOvhTotal <= 0) {
+                    showToast('Sila masukkan senarai bahan mentah atau kos overhed dahulu ya!', '🤔', 'krim');
+                    return;
+                }
+                applyCostsToNextSteps();
+                showToast('Kos Overhed & Bahan Mentah dipindahkan ke TPM & Untung!', '✨', 'biru');
+                switchTab(2);
+            });
+
+            document.getElementById('btn-pull-tab1').addEventListener('click', () => {
+                calculateTab1();
+                if (state.calculatedMatUnitCost <= 0) {
+                    showToast('Tiada kos bahan mentah di Langkah 1 lagi. Sila isi senarai bahan dahulu.', '🥣', 'krim');
+                    return;
+                }
+                const varVal = state.calculatedMatUnitCost.toFixed(2);
+                document.getElementById('p2-var-cost').value = varVal;
+                document.getElementById('p3-var-cost').value = varVal;
+                calculateTab2();
+                calculateTab3();
+                showToast(`Kos Bahan Mentah Seunit (${formatRM(state.calculatedMatUnitCost)}) berjaya dimasukkan!`, '✨', 'biru');
+            });
+
+            const btnPullOvhP2 = document.getElementById('btn-pull-ovh-p2');
+            if (btnPullOvhP2) btnPullOvhP2.addEventListener('click', applyOvhOnlyToFixedCost);
+
+            const btnPullOvhP3 = document.getElementById('btn-pull-ovh-p3');
+            if (btnPullOvhP3) btnPullOvhP3.addEventListener('click', applyOvhOnlyToFixedCost);
+
+            const btnPullTab1P3 = document.getElementById('btn-pull-tab1-p3');
+            if (btnPullTab1P3) {
+                btnPullTab1P3.addEventListener('click', () => {
                     calculateTab1();
                     if (state.calculatedMatUnitCost <= 0) {
                         showToast('Tiada kos bahan mentah di Langkah 1 lagi. Sila isi senarai bahan dahulu.', '🥣', 'krim');
@@ -2538,130 +2791,111 @@ Dikira menggunakan sistem iKIRA3 🧮`;
                     calculateTab3();
                     showToast(`Kos Bahan Mentah Seunit (${formatRM(state.calculatedMatUnitCost)}) berjaya dimasukkan!`, '✨', 'biru');
                 });
+            }
 
-                const btnPullOvhP2 = document.getElementById('btn-pull-ovh-p2');
-                if (btnPullOvhP2) btnPullOvhP2.addEventListener('click', applyOvhOnlyToFixedCost);
+            // 8. Input Tab 2 & Tab 3
+            document.getElementById('p2-fixed-cost').addEventListener('input', () => syncSharedInputs(2));
+            document.getElementById('p2-selling-price').addEventListener('input', () => syncSharedInputs(2));
+            document.getElementById('p2-var-cost').addEventListener('input', () => syncSharedInputs(2));
+            document.getElementById('p3-fixed-cost').addEventListener('input', () => syncSharedInputs(3));
+            document.getElementById('p3-selling-price').addEventListener('input', () => syncSharedInputs(3));
+            document.getElementById('p3-var-cost').addEventListener('input', () => syncSharedInputs(3));
+            document.getElementById('p3-target-profit').addEventListener('input', calculateTab3);
+            document.getElementById('p3-target-profit').addEventListener('change', calculateTab3);
 
-                const btnPullOvhP3 = document.getElementById('btn-pull-ovh-p3');
-                if (btnPullOvhP3) btnPullOvhP3.addEventListener('click', applyOvhOnlyToFixedCost);
-
-                const btnPullTab1P3 = document.getElementById('btn-pull-tab1-p3');
-                if (btnPullTab1P3) {
-                    btnPullTab1P3.addEventListener('click', () => {
-                        calculateTab1();
-                        if (state.calculatedMatUnitCost <= 0) {
-                            showToast('Tiada kos bahan mentah di Langkah 1 lagi. Sila isi senarai bahan dahulu.', '🥣', 'krim');
-                            return;
+            // 9. Reset & Salin Ringkasan
+            const btnFillSample = document.getElementById('btn-fill-sample-1');
+            if (btnFillSample) {
+                btnFillSample.addEventListener('click', async () => {
+                    state.productName = 'Set Ayam Goreng Rangup (5 Ketul)';
+                    if (!state.menus.some(m => m.name === state.productName)) {
+                        const sampleMenuId = 'sample-1';
+                        const sampleMenuObj = { id: sampleMenuId, name: state.productName, category: 'Makanan & Minuman ☕', createdAt: Date.now() };
+                        state.menus.push(sampleMenuObj);
+                        if (state.currentUser) {
+                            setDoc(doc(db, 'users', state.currentUser.uid, 'menus', sampleMenuId), sampleMenuObj).catch(() => {});
                         }
-                        const varVal = state.calculatedMatUnitCost.toFixed(2);
-                        document.getElementById('p2-var-cost').value = varVal;
-                        document.getElementById('p3-var-cost').value = varVal;
-                        calculateTab2();
-                        calculateTab3();
-                        showToast(`Kos Bahan Mentah Seunit (${formatRM(state.calculatedMatUnitCost)}) berjaya dimasukkan!`, '✨', 'biru');
-                    });
-                }
-
-                // 9. Input Tab 2 & Tab 3
-                document.getElementById('p2-fixed-cost').addEventListener('input', () => syncSharedInputs(2));
-                document.getElementById('p2-selling-price').addEventListener('input', () => syncSharedInputs(2));
-                document.getElementById('p2-var-cost').addEventListener('input', () => syncSharedInputs(2));
-                document.getElementById('p3-fixed-cost').addEventListener('input', () => syncSharedInputs(3));
-                document.getElementById('p3-selling-price').addEventListener('input', () => syncSharedInputs(3));
-                document.getElementById('p3-var-cost').addEventListener('input', () => syncSharedInputs(3));
-                document.getElementById('p3-target-profit').addEventListener('input', calculateTab3);
-                document.getElementById('p3-target-profit').addEventListener('change', calculateTab3);
-
-                // 10. Reset & Salin Ringkasan
-                const btnFillSample = document.getElementById('btn-fill-sample-1');
-                if (btnFillSample) {
-                    btnFillSample.addEventListener('click', () => {
-                        state.productName = 'Set Ayam Goreng Rangup (5 Ketul)';
-                        if (!state.menus.some(m => m.name === state.productName)) {
-                            state.menus.push({ id: 'sample-1', name: state.productName, category: 'Makanan & Minuman ☕' });
-                            persistMenus();
-                        }
-                        renderProductDropdown();
-                        document.getElementById('p1-units').value = 300;
-                        document.getElementById('p1-unit-label').value = 'Set';
-                        document.getElementById('p1-items-per-set').value = 5;
-                        document.getElementById('p1-sub-unit-label').value = 'ketul';
-                        const shareInput = document.getElementById('p1-menu-share-count');
-                        if (shareInput) shareInput.value = 4;
-                        state.materials = [
-                            { id: 101, name: 'Ayam Potong Segar', qty: '150', unit: 'ekor', cost: '14.50' },
-                            { id: 102, name: 'Tepung Goreng & Rempah', qty: '25', unit: 'kg', cost: '6.80' },
-                            { id: 103, name: 'Minyak Masak & Sos', qty: '15', unit: 'botol', cost: '13.00' }
-                        ];
-                        state.labors = [
-                            { id: 201, name: 'Tukang Goreng & Bungkus', mode: 'direct', cost: '1500', hours: '', rate: '', days: '26' }
-                        ];
-                        state.overheads = [
-                            { id: 301, name: 'Sewa Tapak / Kedai', cost: '800' },
-                            { id: 302, name: 'Bil Elektrik, Air & Gas', cost: '250' },
-                            { id: 303, name: 'Kotak & Pembungkusan Set', cost: '150' }
-                        ];
-                        renderAllItemLists();
-                        calculateTab1();
-                        document.getElementById('p2-fixed-cost').value = state.calculatedOvhTotal.toFixed(2);
-                        document.getElementById('p2-selling-price').value = '16.00';
-                        document.getElementById('p2-var-cost').value = state.calculatedMatUnitCost.toFixed(2);
-                        syncSharedInputs(2);
-                        document.getElementById('p3-target-profit').value = '2500';
-                        calculateTab3();
-                        showToast('Contoh kiraan Set Ayam Goreng dimuatkan!', '✨', 'biru');
-                    });
-                }
-
-                document.getElementById('btn-reset-1').addEventListener('click', () => resetTab(1));
-                document.getElementById('btn-reset-2').addEventListener('click', () => resetTab(2));
-                document.getElementById('btn-reset-3').addEventListener('click', () => resetTab(3));
-                document.getElementById('btn-copy-summary').addEventListener('click', copySummaryReport);
-
-                // 11. Simpan & Buka Rekod Tersimpan
-                document.getElementById('btn-save-record-top').addEventListener('click', saveCurrentRecord);
-                document.getElementById('btn-save-record-p1').addEventListener('click', saveCurrentRecord);
-                document.getElementById('btn-save-record-p3').addEventListener('click', saveCurrentRecord);
-
-                document.getElementById('btn-open-records').addEventListener('click', () => {
-                    renderSavedRecordsList();
-                    document.getElementById('modal-records').classList.remove('hidden');
-                });
-                document.getElementById('btn-close-records').addEventListener('click', () => {
-                    document.getElementById('modal-records').classList.add('hidden');
-                });
-                document.getElementById('btn-close-records-footer').addEventListener('click', () => {
-                    document.getElementById('modal-records').classList.add('hidden');
-                });
-
-                document.getElementById('btn-cancel-delete').addEventListener('click', () => {
-                    state.pendingDeleteId = null;
-                    document.getElementById('modal-confirm-delete').classList.add('hidden');
-                });
-                document.getElementById('btn-confirm-delete-action').addEventListener('click', confirmDeleteRecord);
-
-                // 12. Modal Edit Rekod Tersimpan
-                document.getElementById('btn-close-edit-record').addEventListener('click', () => {
-                    state.editingRecordId = null;
-                    document.getElementById('modal-edit-record').classList.add('hidden');
-                });
-                document.getElementById('btn-cancel-edit-record').addEventListener('click', () => {
-                    state.editingRecordId = null;
-                    document.getElementById('modal-edit-record').classList.add('hidden');
-                });
-                document.getElementById('btn-save-edit-record').addEventListener('click', saveEditedRecord);
-                document.getElementById('btn-edit-full-dashboard').addEventListener('click', () => {
-                    const id = state.editingRecordId;
-                    state.editingRecordId = null;
-                    document.getElementById('modal-edit-record').classList.add('hidden');
-                    if (id) {
-                        state.editingFullRecordId = id;
-                        loadSavedRecord(id);
-                        showToast('Rekod dibuka di dashboard. Tekan "💾 Simpan Rekod" selepas siap ubah.', '🧮', 'coklat');
                     }
+                    renderProductDropdown();
+                    document.getElementById('p1-units').value = 300;
+                    document.getElementById('p1-unit-label').value = 'Set';
+                    document.getElementById('p1-items-per-set').value = 5;
+                    document.getElementById('p1-sub-unit-label').value = 'ketul';
+                    const shareInput = document.getElementById('p1-menu-share-count');
+                    if (shareInput) shareInput.value = 4;
+                    state.materials = [
+                        { id: 101, name: 'Ayam Potong Segar', qty: '150', unit: 'ekor', cost: '14.50' },
+                        { id: 102, name: 'Tepung Goreng & Rempah', qty: '25', unit: 'kg', cost: '6.80' },
+                        { id: 103, name: 'Minyak Masak & Sos', qty: '15', unit: 'botol', cost: '13.00' }
+                    ];
+                    state.labors = [
+                        { id: 201, name: 'Tukang Goreng & Bungkus', mode: 'direct', cost: '1500', hours: '', rate: '', days: '26' }
+                    ];
+                    state.overheads = [
+                        { id: 301, name: 'Sewa Tapak / Kedai', cost: '800' },
+                        { id: 302, name: 'Bil Elektrik, Air & Gas', cost: '250' },
+                        { id: 303, name: 'Kotak & Pembungkusan Set', cost: '150' }
+                    ];
+                    renderAllItemLists();
+                    calculateTab1();
+                    document.getElementById('p2-fixed-cost').value = state.calculatedOvhTotal.toFixed(2);
+                    document.getElementById('p2-selling-price').value = '16.00';
+                    document.getElementById('p2-var-cost').value = state.calculatedMatUnitCost.toFixed(2);
+                    syncSharedInputs(2);
+                    document.getElementById('p3-target-profit').value = '2500';
+                    calculateTab3();
+                    showToast('Contoh kiraan Set Ayam Goreng dimuatkan!', '✨', 'biru');
                 });
+            }
+
+            document.getElementById('btn-reset-1').addEventListener('click', () => resetTab(1));
+            document.getElementById('btn-reset-2').addEventListener('click', () => resetTab(2));
+            document.getElementById('btn-reset-3').addEventListener('click', () => resetTab(3));
+            document.getElementById('btn-copy-summary').addEventListener('click', copySummaryReport);
+
+            // 10. Simpan & Buka Rekod Tersimpan
+            document.getElementById('btn-save-record-top').addEventListener('click', saveCurrentRecord);
+            document.getElementById('btn-save-record-p1').addEventListener('click', saveCurrentRecord);
+            document.getElementById('btn-save-record-p3').addEventListener('click', saveCurrentRecord);
+
+            document.getElementById('btn-open-records').addEventListener('click', () => {
+                renderSavedRecordsList();
+                document.getElementById('modal-records').classList.remove('hidden');
             });
-        })();
+            document.getElementById('btn-close-records').addEventListener('click', () => {
+                document.getElementById('modal-records').classList.add('hidden');
+            });
+            document.getElementById('btn-close-records-footer').addEventListener('click', () => {
+                document.getElementById('modal-records').classList.add('hidden');
+            });
+
+            document.getElementById('btn-cancel-delete').addEventListener('click', () => {
+                state.pendingDeleteId = null;
+                document.getElementById('modal-confirm-delete').classList.add('hidden');
+            });
+            document.getElementById('btn-confirm-delete-action').addEventListener('click', confirmDeleteRecord);
+
+            // 11. Modal Edit Rekod Tersimpan
+            document.getElementById('btn-close-edit-record').addEventListener('click', () => {
+                state.editingRecordId = null;
+                document.getElementById('modal-edit-record').classList.add('hidden');
+            });
+            document.getElementById('btn-cancel-edit-record').addEventListener('click', () => {
+                state.editingRecordId = null;
+                document.getElementById('modal-edit-record').classList.add('hidden');
+            });
+            document.getElementById('btn-save-edit-record').addEventListener('click', saveEditedRecord);
+            document.getElementById('btn-edit-full-dashboard').addEventListener('click', () => {
+                const id = state.editingRecordId;
+                state.editingRecordId = null;
+                document.getElementById('modal-edit-record').classList.add('hidden');
+                if (id) {
+                    state.editingFullRecordId = id;
+                    loadSavedRecord(id);
+                    showToast('Rekod dibuka di dashboard. Tekan "💾 Simpan Rekod" selepas siap ubah.', '🧮', 'coklat');
+                }
+            });
+        });
     </script>
 </body>
 </html>
